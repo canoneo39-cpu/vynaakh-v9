@@ -95,22 +95,62 @@ body.has-wallpaper .video-card .details{background:#10151d88;border-radius:12px;
 #backgroundPlayHelp{border-color:#45685f}
 .player-toolbar #audioMode{border-color:#477e71;color:var(--mint)}
 
-/* V9: compact browsing dock. No YouTube iframe is hidden while playing;
-   the embed is removed on minimize and restored at its saved position. */
-.mini.youtube-dock{min-height:58px;max-width:520px!important;flex-wrap:nowrap;padding:2px 4px}
-.mini.youtube-dock .player-frame,.mini.youtube-dock .player-toolbar,.mini.youtube-dock .next-countdown,.mini.youtube-dock .playback-notice{display:none}
-.mini.youtube-dock .mini-controls{padding:8px 6px;gap:8px}
-.mini .mini-caption{display:flex;flex-direction:column;flex:1;min-width:0;text-align:left;padding:0}
-.mini-caption strong{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.mini-caption small{font-size:11px;color:var(--mint)}
-.with-youtube-mini main,.with-youtube-mini:has(.next-countdown:not([hidden])) main{padding-bottom:calc(var(--nav) + 78px + env(safe-area-inset-bottom))}
-.mini:not(.youtube-dock) .player-frame{width:110px}
-.mini:not(.youtube-dock) .player-toolbar{padding:4px 8px}
-.mini:not(.youtube-dock) .player-toolbar .small-control{min-height:34px}
-.with-mini:not(.with-youtube-mini) main{padding-bottom:calc(var(--nav) + 156px + env(safe-area-inset-bottom))}
-.with-mini:not(.with-youtube-mini):has(.next-countdown:not([hidden])) main{padding-bottom:calc(var(--nav) + 238px + env(safe-area-inset-bottom))}
+/* V9.1: one persistent visible player. In browse mode the actual embed
+   stays connected and playing in a floating dock; no hidden YouTube audio. */
+#playerDock.mini{left:auto;right:10px;width:224px;max-width:calc(100vw - 20px)!important;display:flex;flex-direction:column;align-items:stretch;gap:0;overflow:hidden;border-radius:14px!important}
+#playerDock.mini .player-frame{width:100%;flex:none;aspect-ratio:16/9}
+#playerDock.mini.youtube-dock .player-frame{min-width:200px;min-height:200px;aspect-ratio:1}
+#playerDock.mini .mini-controls{display:grid;grid-template-columns:minmax(0,1fr) 36px 36px;gap:4px;padding:5px 6px}
+#playerDock.mini .mini-caption{display:flex;flex-direction:column;min-width:0;text-align:left;padding:2px 3px;gap:1px}
+.mini-caption strong{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:none}
+.mini-caption small{font-size:10px;color:var(--mint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#playerDock.mini .mini-controls .icon{width:36px;height:36px;border-radius:10px}
+#playerDock.mini .player-toolbar{display:none}
+#playerDock.mini .playback-notice{padding:5px 8px;font-size:11px;max-height:65px;overflow:auto}
+#playerDock.mini .next-countdown{padding:6px;gap:5px}
+#playerDock.mini .countdown-number{width:28px;height:28px;font-size:14px}
+#playerDock.mini .countdown-info strong{font-size:11px}
+#playerDock.mini .countdown-info span{font-size:10px}
+#playerDock.mini .countdown-actions{width:100%;justify-content:flex-end}
+#playerDock.mini .countdown-actions button{min-height:30px;padding:4px 8px}
+.with-mini main,.with-youtube-mini main,.with-mini:has(.next-countdown:not([hidden])) main,.with-youtube-mini:has(.next-countdown:not([hidden])) main{padding-bottom:calc(var(--nav) + var(--mini-height,270px) + env(safe-area-inset-bottom) + 20px)}
+@media(min-width:640px){#playerDock.mini{width:300px;right:20px}#playerDock.mini.youtube-dock .player-frame{aspect-ratio:16/9;min-height:200px}}
 #searchForm input{min-width:0}
 @media(max-width:639px){.page{padding:16px 12px 12px}.topbar{padding-left:12px;padding-right:12px}#searchForm{padding:0 12px 10px}.heading{margin:18px 0 12px}.intro{padding:19px;min-height:132px}.mini{left:8px;right:8px}}
+
+/* V9.2: widescreen viewing modes; the player iframe never changes parent. */
+#watchControls{align-items:center;gap:5px;flex-wrap:wrap}
+#watchControls .view-mode{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:6px 9px;min-height:38px;width:auto;border-radius:10px;background:var(--raised);font-size:12px;font-weight:650;white-space:nowrap}
+#watchControls .view-mode[aria-pressed=true]{background:#20443e;color:var(--mint)}
+#watchControls .view-mode svg{width:17px;height:17px}
+#desktopHint{display:none;margin:6px 0 14px;color:var(--muted);font-size:12px}
+#watchRelated{min-width:0}
+#watchDetails{min-width:0}
+#playerFrame:is(:fullscreen,:-webkit-full-screen){width:100vw!important;height:100vh!important;min-height:0!important;aspect-ratio:auto!important;background:#000}
+#playerFrame:is(:fullscreen,:-webkit-full-screen) iframe,#playerFrame:is(:fullscreen,:-webkit-full-screen) video{width:100%!important;height:100%!important;object-fit:contain}
+body.desktop-watch #playerDock:not(.mini){max-width:none;border-radius:0 0 14px 14px}
+@media(max-width:679px){
+ body.desktop-watch #desktopHint{display:block}
+ body.desktop-watch #relatedFeed{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 10px}
+ body.desktop-watch #relatedFeed .thumbbtn{border-radius:10px}
+ body.desktop-watch #relatedFeed .video-info{gap:5px}
+ body.desktop-watch #relatedFeed .avatar{display:none}
+ body.desktop-watch #relatedFeed .video-title{font-size:14px}
+}
+@media(max-width:299px){body.desktop-watch #relatedFeed{grid-template-columns:1fr}}
+@media(min-width:680px){
+ body.desktop-watch{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(220px,1fr);grid-template-rows:auto auto auto 1fr;grid-template-areas:"header header" "video related" "details related" "extra related";align-items:start;column-gap:16px;padding:0 16px calc(var(--nav) + env(safe-area-inset-bottom) + 18px)}
+ body.desktop-watch>header{grid-area:header;margin:0 -16px}
+ body.desktop-watch #playerDock:not(.mini){grid-area:video;position:relative;top:auto;width:100%;margin:0;align-self:start}
+ body.desktop-watch main,body.desktop-watch #watch{display:contents}
+ body.desktop-watch #watchDetails{grid-area:details;padding:12px 0 16px}
+ body.desktop-watch #watchExtra{grid-area:extra;min-width:0}
+ body.desktop-watch #watchRelated{grid-area:related;align-self:start;max-height:calc(100dvh - var(--header) - var(--nav) - 16px);overflow:auto;padding:0 4px 12px 0;scrollbar-width:thin}
+ body.desktop-watch #watchRelated .heading{margin:6px 0 12px}
+ body.desktop-watch #relatedFeed{grid-template-columns:1fr;gap:18px}
+ body.desktop-watch #relatedFeed .thumbbtn{border-radius:12px}
+}
+
 </style>
 </head>
 <body>
@@ -127,8 +167,8 @@ body.has-wallpaper .video-card .details{background:#10151d88;border-radius:12px;
 </header>
 <div id="playerDock" hidden>
  <div id="playerFrame" class="player-frame"></div>
- <div id="watchControls" class="watch-controls"><button id="minimize" aria-label="Minimize player" data-icon="minimize"></button><button id="closeWatch" aria-label="Close player" data-icon="close"></button></div>
- <div id="miniControls" class="mini-controls" hidden><button id="resumeMini" class="mini-caption" aria-label="បន្តមើលវីដេអូ"><strong id="miniTitle"></strong><small id="miniHint">បន្តមើល</small></button><button class="icon" id="expand" aria-label="Expand player" data-icon="expand"></button><button class="icon" id="closeMini" aria-label="Close player" data-icon="close"></button></div>
+ <div id="watchControls" class="watch-controls"><button id="desktopToggle" class="view-mode" type="button" aria-pressed="false"><span data-icon="desktop"></span><span id="desktopLabel">Desktop</span></button><button id="fullScreenToggle" class="view-mode" type="button"><span data-icon="expand"></span><span>Full screen</span></button><button id="minimize" title="បង្រួមវីដេអូ" aria-label="Minimize player" data-icon="minimize"></button><button id="closeWatch" aria-label="Close player" data-icon="close"></button></div>
+ <div id="miniControls" class="mini-controls" hidden><button id="resumeMini" class="mini-caption" aria-label="បន្តមើលវីដេអូ"><strong id="miniTitle"></strong><small id="miniHint">បន្តមើល</small></button><button class="icon" id="expand" title="ពង្រីកវីដេអូ" aria-label="Expand player" data-icon="expand"></button><button class="icon" id="closeMini" title="បិទវីដេអូ" aria-label="Close player" data-icon="close"></button></div>
  <div class="player-toolbar" id="playbackToolbar">
   <button class="small-control" id="previousTrack" aria-label="Previous track"><span data-icon="previous"></span></button>
   <button class="small-control" id="nextTrack" aria-label="Next track"><span data-icon="next"></span></button>
@@ -184,13 +224,14 @@ body.has-wallpaper .video-card .details{background:#10151d88;border-radius:12px;
   <div class="panel"><h2>Install on your phone</h2><p>Android Chrome: open the browser menu and choose Add to Home screen, if available. iOS Safari: Share, then Add to Home Screen. The installable app saves its interface after the first successful online visit. Downloaded/imported files can then play offline. YouTube search and streaming still require internet.</p><button class="secondary" id="installButton" hidden>Install app</button></div>
  </section>
  <section id="watch" class="page watch" hidden>
+  <div id="watchDetails"><p id="desktopHint">បង្វិលទូរសព្ទផ្ដេក ដើម្បីមើលបញ្ជីវីដេអូនៅចំហៀង។</p>
   <h1 id="watchTitle"></h1><p id="watchMeta" class="meta"></p>
   <div class="channel" id="watchChannel"></div>
   <div class="actionbar" id="watchActions"></div>
   <p class="status" id="watchStatus" role="status"></p>
-  <div class="heading"><h2>រឿងបន្ទាប់ · Up next</h2></div><div class="feed" id="relatedFeed"></div>
-  <details class="panel comments" id="comments"><summary><span>មតិយោបល់ · Comments <span id="commentCount" class="muted"></span></span><span data-icon="chevron"></span></summary><div id="commentFeed" class="status"></div></details>
-  <details class="panel"><summary>Description</summary><p id="description" style="white-space:pre-wrap"></p></details>
+  </div><div id="watchRelated"><div class="heading"><h2>រឿងបន្ទាប់ · Up next</h2></div><div class="feed" id="relatedFeed"></div></div>
+  <div id="watchExtra"><details class="panel comments" id="comments"><summary><span>មតិយោបល់ · Comments <span id="commentCount" class="muted"></span></span><span data-icon="chevron"></span></summary><div id="commentFeed" class="status"></div></details>
+  <details class="panel"><summary>Description</summary><p id="description" style="white-space:pre-wrap"></p></details></div>
  </section>
 </main>
 <nav class="nav" aria-label="Main navigation"><div class="nav-inner">
@@ -215,6 +256,7 @@ const $=id=>document.getElementById(id);
 const icons={wave:'<path d="M3 12h2l3-7 4 14 4-14 3 7h2"/>',home:'<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>',search:'<circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/>',settings:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5.1 5.1l2.1 2.1m9.6 9.6 2.1 2.1M5.1 18.9l2.1-2.1m9.6-9.6 2.1-2.1"/><circle cx="12" cy="12" r="8"/>',bookmark:'<path d="M6 4h12v17l-6-4-6 4z"/>',download:'<path d="M12 3v13m-5-5 5 5 5-5M4 17v4h16v-4"/>',upload:'<path d="M12 17V4m-5 5 5-5 5 5M4 17v4h16v-4"/>',like:'<path d="M7 10v11H3V10zm0 0 5-8 3 1v6h5l1 2-2 10H7"/>',share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m9 10 6-3m-6 7 6 3"/>',close:'<path d="m6 6 12 12M6 18 18 6"/>',minimize:'<path d="M4 8v12h16M9 6h11v9M20 6 9 17"/>',expand:'<path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/>',chevron:'<path d="m6 9 6 6 6-6"/>',play:'<path d="m9 5 12 7-12 7z"/>',trash:'<path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/>',video:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/>'};
 function icon(name){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+(icons[name]||icons.video)+'</svg>'}
 icons.next='<path d="m5 5 12 7-12 7zM19 5v14"/>';icons.previous='<path d="m19 5-12 7 12 7zM5 5v14"/>';icons.headphones='<path d="M3 14v-2a9 9 0 0 1 18 0v2M3 14h4v6H3zm14 0h4v6h-4z"/>';icons.pip='<rect x="3" y="4" width="18" height="16" rx="2"/><rect x="12" y="11" width="7" height="6" rx="1"/>';
+icons.desktop='<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8m-4-3v3"/>';
 document.querySelectorAll('[data-icon]').forEach(n=>n.innerHTML=icon(n.dataset.icon));
 function el(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n}
 function btn(label,ico,fn,cls='secondary'){const b=el('button',cls);if(ico)b.innerHTML=icon(ico);if(label)b.append(document.createTextNode(label));b.onclick=fn;return b}
@@ -227,7 +269,9 @@ let countdownDelay=Number(storage.read('countdownDelay',5));if(![3,5,10,15].incl
 let endMode=storage.read('endMode','next');if(!['next','repeat','loop'].includes(endMode))endMode='next';
 let preferAudio=storage.read('preferAudio',false)===true;
 let queue=[],localQueue=[],pendingNext=null,countdownTimer=null,countdownDeadline=0;
-let nativeMedia=null,ytPlayer=null,ytReady=false,ytApiPromise=null,playerGeneration=0,parkedYoutube=null;
+let nativeMedia=null,ytPlayer=null,ytReady=false,ytApiPromise=null,playerGeneration=0;
+const browseScroll=new Map();
+let desktopMode=storage.read("desktopMode",false)===true,orientationLocked=false;
 
 const ids=["_cwiRF4d6vo","QGBSselwWJw","Aj3MrICwlko","Knv06QMR8Rk","VRwJm2IPhMA","vvyKBqrKeG4","lWb9XhvE_C0","X7OUf6EOCzY","WHnSSb48zT0","U2ewzvGQIkE","gRd-q5kkssE","ShyzsUVRmpM","qtawiZdkwgM","pDILp42cz1U","d3zs1PtyXtQ","8oLi5b4w4PQ","14hR28X-zuk","R-0zT4HDFag","dTJsnUgQUpM","txNT99BT9jA","4puXNtbfLFw","y39FqRYa87Y","Ou4Zm4sVJL0","G2MgvwjZiKY","NiV7nYMOOAc","Hc7lW7VccVw","uVsy7Q7qr8s","yMINha31-uw","To9ynv7wFQc","qeZlRV5n-a8","2WBYmvut5Pk","gKVL3dD1rks","ZfG2p2gqHqE","KLpT7IwgWJM","ehVLxvOhgtA","u0JO4_op7-I","rHmnShWW848","YVs8xkJoKtI","LtFn6CT1xlI","9BgL-LAZ48s","35VYzWJLh7k","kXYPVWpuh3I","oEmus501E5Y","Kg_Z1oGvQD4","B7GYnR7leSQ","l9eamXYBd2A","Ktamu4sqTuU","mSg22Hy6PdA","HZ05yvm4Yus","rfB53yFmrmk","UJhJHmeRvVI","0KZ2J4uCQWg","rtqWyfJsFfI","rp-lfzlegpM","c4eLu4mHHH4","PTQKCs8Ysvw","9WhH8jPFO7M","7lGdWUppP44","AfZWHTpDGsA","z4lnJ-utPZ0","FtvnYYThExA","jX5r5dMXbL8","rayPbvf0Sgw","5D0qcAFnqLQ","C3ahBXzq6f4","KhYSeVWv5-8","Von92zy6cJQ","h3hLQAeJylo","BF-eM-rvEWY","so71oYItr7U","6t2dOkaCYbI","NpdTmurOXvk"];
 const seed=ids.map((id,i)=>({id,title:'បទចម្រៀង '+(i+1),channel:'VynaaKH collection',thumb:'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg',category:'10'}));
@@ -250,8 +294,8 @@ function renderSaved(){const q=$('savedFilter').value.trim().toLowerCase(),list=
 const catId={Music:'10',Comedy:'23',Gaming:'20',News:'25'};
 function renderChips(){$('categories').replaceChildren();['All','Music','Comedy','Gaming','News','Saved'].forEach(c=>{let b=btn(c,null,()=>chooseCategory(c),'pill'+(category===c?' active':''));b.setAttribute('aria-pressed',String(category===c));$('categories').append(b)})}
 function navigate(next){if(next==='watch'&&!activeVideo)return;
- if(next!=='watch'&&tab==='watch'&&activeVideo&&!activeVideo.local)parkYoutube();
-if(next!=='watch'){lastTab=next;tab=next}else tab='watch';document.querySelectorAll('main>.page').forEach(p=>p.hidden=p.id!==tab);document.querySelectorAll('.nav [data-nav]').forEach(b=>{const on=b.dataset.nav===tab||(tab==='watch'&&b.dataset.nav===lastTab);b.classList.toggle('active',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});$('searchForm').hidden=tab!=='search';$('categories').hidden=tab!=='home';updateDock();if(tab==='watch'&&parkedYoutube&&activeVideo&&!activeVideo.local)restoreYoutube();window.scrollTo({top:0,behavior:'instant'});if(tab==='saved')renderSaved();if(tab==='downloads'){renderDownloads();renderLocal()}if(tab==='settings'){$('keyInput').value=key;$('endpoint').value=endpoint}}
+ const before=tab;if(before!==next&&before!=='watch')browseScroll.set(before,window.scrollY);
+if(next!=='watch'){lastTab=next;tab=next}else tab='watch';document.querySelectorAll('main>.page').forEach(p=>p.hidden=p.id!==tab);document.querySelectorAll('.nav [data-nav]').forEach(b=>{const on=b.dataset.nav===tab||(tab==='watch'&&b.dataset.nav===lastTab);b.classList.toggle('active',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});$('searchForm').hidden=tab!=='search';$('categories').hidden=tab!=='home';updateDock();window.scrollTo({top:tab==='watch'?0:(before!==tab?browseScroll.get(tab)||0:window.scrollY),behavior:'instant'});if(tab==='saved')renderSaved();if(tab==='downloads'){renderDownloads();renderLocal()}if(tab==='settings'){$('keyInput').value=key;$('endpoint').value=endpoint}}
 document.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>navigate(b.dataset.nav));
 function chooseCategory(c){if(c==='Saved'){navigate('saved');return}category=c;renderChips();$('homeTitle').textContent=c==='All'?'បទចម្រៀងរបស់អ្នក':c;loadHome()}
 $('savedFilter').oninput=renderSaved;
@@ -291,16 +335,49 @@ function syncPlaybackOptions(){
  const local=!!activeVideo?.local;
  const isAudio=(activeVideo?.type||activeVideo?.blob?.type||'').startsWith('audio/');
  const video=nativeMedia?.tagName==='VIDEO';
+ $('fullScreenToggle').hidden=local&&!video;
  $('audioMode').hidden=!local||isAudio;$('audioMode').setAttribute('aria-pressed',String(local&&!video));
  $('audioModeLabel').textContent=local&&!video?'មើលវីដេអូ':'ស្តាប់សំឡេង';
  $('pictureInPicture').hidden=!local||!video||!(document.pictureInPictureEnabled&&nativeMedia?.requestPictureInPicture||typeof nativeMedia?.webkitSetPresentationMode==='function');
 }
+function syncViewMode(){
+ const on=desktopMode&&tab==='watch'&&!!activeVideo;
+ document.body.classList.toggle('desktop-watch',on);
+ $('desktopToggle').setAttribute('aria-pressed',String(desktopMode));
+ $('desktopLabel').textContent=desktopMode?'Desktop on':'Desktop';
+}
+$('desktopToggle').onclick=()=>{
+ desktopMode=!desktopMode;storage.write('desktopMode',desktopMode);syncViewMode();
+ if(desktopMode&&window.innerWidth<680)toast('បង្វិលទូរសព្ទផ្ដេក ដើម្បីមើលទម្រង់ពីរជួរ');
+};
+const isFullScreen=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
+function releaseOrientation(){if(orientationLocked){try{screen.orientation?.unlock()}catch{}orientationLocked=false}}
+async function fullScreenPlayer(){
+ const frame=$('playerFrame');
+ if(isFullScreen()){
+  try{if(document.exitFullscreen)await document.exitFullscreen();else document.webkitExitFullscreen?.()}catch{}
+  releaseOrientation();return;
+ }
+ try{
+  if(frame.requestFullscreen)await frame.requestFullscreen();
+  else if(frame.webkitRequestFullscreen)await frame.webkitRequestFullscreen();
+  else if(nativeMedia?.tagName==='VIDEO'&&nativeMedia.webkitEnterFullscreen){nativeMedia.webkitEnterFullscreen();return;}
+  else throw Error('unsupported');
+  if(isFullScreen()&&screen.orientation?.lock){try{await screen.orientation.lock('landscape');orientationLocked=true;if(!isFullScreen())releaseOrientation()}catch{}}
+ }catch{toast('សូមប្រើប៊ូតុង Full screen ក្នុងវីដេអូ ហើយបង្វិលទូរសព្ទផ្ដេក។')}
+}
+$('fullScreenToggle').onclick=fullScreenPlayer;
+for(const event of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(event,()=>{if(!isFullScreen())releaseOrientation()});
 function updateDock(){
  const mini=!!activeVideo&&tab!=='watch',youtube=!!activeVideo&&!activeVideo.local;
  $('playerDock').hidden=!activeVideo;$('playerDock').classList.toggle('mini',mini);$('playerDock').classList.toggle('youtube-dock',youtube);
  $('miniControls').hidden=!mini;$('watchControls').hidden=mini;
- $('miniHint').textContent=youtube?'បានផ្អាក · ចុចបន្តមើល':'ចុចបើក Player';document.body.classList.toggle('with-mini',mini);document.body.classList.toggle('with-youtube-mini',mini&&youtube);syncPlaybackOptions();
+ $('miniHint').textContent='ចុចពង្រីក Player';document.body.classList.toggle('with-mini',mini);document.body.classList.toggle('with-youtube-mini',mini&&youtube);syncViewMode();syncPlaybackOptions();
 }
+// Reserve precisely the dock's height so the last list items are never covered.
+if('ResizeObserver' in window)new ResizeObserver(()=>{
+ const dock=$('playerDock');if(dock.classList.contains('mini')&&!dock.hidden)document.body.style.setProperty('--mini-height',dock.offsetHeight+'px');
+}).observe($('playerDock'));
 function cancelNext(clearNotice=false){
  if(countdownTimer!==null){clearInterval(countdownTimer);countdownTimer=null}
  pendingNext=null;countdownDeadline=0;$('nextCountdown').hidden=true;if(clearNotice)showPlaybackNotice('');
@@ -429,18 +506,6 @@ async function attachYT(iframe,generation){
   }});
  }catch{if(generation===playerGeneration)showPlaybackNotice('Automatic YouTube playback is unavailable. Use the Next button.')}
 }
-function parkYoutube(){
- if(!activeVideo||activeVideo.local||parkedYoutube)return;
- let seconds=0;
- try{if(ytReady&&ytPlayer){seconds=Number(ytPlayer.getCurrentTime())||0;if(ytPlayer.getPlayerState()===0)seconds=0;ytPlayer.pauseVideo()}}catch{}
- parkedYoutube={id:activeVideo.id,seconds:Math.max(0,seconds)};
- releasePlayer();
-}
-function restoreYoutube(){
- const position=parkedYoutube?.id===activeVideo?.id?parkedYoutube.seconds:0;
- parkedYoutube=null;
- if(activeVideo&&!activeVideo.local)createYoutubeFrame(activeVideo,position);
-}
 function releasePlayer(){
  ++playerGeneration;cancelNext();clearMediaSession();
  if(nativeMedia){nativeMedia.pause();nativeMedia.removeAttribute('src');nativeMedia.load();nativeMedia=null}
@@ -460,7 +525,6 @@ function play(v,options={}){
  cancelNext();showPlaybackNotice('');$('resumePlayback').hidden=true;
  if(same&&!restart){if(!keepView)navigate('watch');syncPlaybackOptions();renderRelated();return}
  // Reuse the same YouTube IFrame Player and local media element on track changes.
- parkedYoutube=null;
  const reuseYT=!!old&&!old.local&&!v.local&&ytReady&&ytPlayer;
  const reuseLocal=!!old?.local&&!!v.local&&!!nativeMedia;
  if(!reuseYT&&!reuseLocal)releasePlayer();
@@ -472,7 +536,7 @@ function play(v,options={}){
  }else if(reuseYT){
   try{if(!document.hidden){if(same&&restart){ytPlayer.seekTo(0,true);ytPlayer.playVideo()}else ytPlayer.loadVideoById(v.id)}else showPlaybackNotice('Return to the page to start the next YouTube video.')}catch{releasePlayer();createYoutubeFrame(v)}
  }else createYoutubeFrame(v);
- if(!keepView||!v.local&&tab!=='watch')navigate('watch');else {updateDock();if(tab==='watch'&&!document.hidden)window.scrollTo({top:0,behavior:'instant'})}
+ if(!keepView)navigate('watch');else {updateDock();if(tab==='watch'&&!document.hidden)window.scrollTo({top:0,behavior:'instant'})}
 }
 function createYoutubeFrame(v,startSeconds=0){
  const iframe=el('iframe'),origin=location.origin==='null'?'':'&origin='+encodeURIComponent(location.origin);
@@ -486,7 +550,7 @@ document.addEventListener('visibilitychange',()=>{
   if(ytReady&&ytPlayer)try{ytPlayer.pauseVideo()}catch{}
  }else if(activeVideo?.local&&pendingNext)tickCountdown();
 });
-function renderWatch(){const v=activeVideo;$('watchTitle').textContent=v.title;$('watchMeta').textContent=[v.views!=null?count(v.views)+' views':'',date(v.published),v.local?'Local video':'YouTube'].filter(Boolean).join(' · ');$('watchChannel').replaceChildren(avatar(v),el('strong','',v.channel||'My device'));if(!v.local){const a=el('a','small link','Open on YouTube');a.href=watchURL(v);a.target='_blank';a.rel='noopener noreferrer';$('watchChannel').append(a)}$('watchStatus').textContent=v.local?'Stored on this device. Audio mode and lock-screen controls depend on your browser.':'ចុចរឿងបន្ទាប់ក្នុងបញ្ជីខាងក្រោម ដើម្បីចាក់ក្នុង VynaaKH។ ពេលបង្រួម YouTube នឹងផ្អាក។ ចុចបន្តមើលដើម្បីបើកវិញ។';$('description').textContent=v.description||'No description available.';$('commentCount').textContent=v.comments!=null?count(v.comments):'';renderWatchActions();renderRelated()}
+function renderWatch(){const v=activeVideo;$('watchTitle').textContent=v.title;$('watchMeta').textContent=[v.views!=null?count(v.views)+' views':'',date(v.published),v.local?'Local video':'YouTube'].filter(Boolean).join(' · ');$('watchChannel').replaceChildren(avatar(v),el('strong','',v.channel||'My device'));if(!v.local){const a=el('a','small link','Open on YouTube');a.href=watchURL(v);a.target='_blank';a.rel='noopener noreferrer';$('watchChannel').append(a)}$('watchStatus').textContent=v.local?'Stored on this device. Audio mode and lock-screen controls depend on your browser.':'ចុចរឿងបន្ទាប់ក្នុងបញ្ជីខាងក្រោម ដើម្បីចាក់ក្នុង VynaaKH។ ពេលបង្រួម វីដេអូនៅតែចាក់ក្នុងផ្ទាំងតូច។ ចុចពង្រីកដើម្បីមើលធំវិញ។';$('description').textContent=v.description||'No description available.';$('commentCount').textContent=v.comments!=null?count(v.comments):'';renderWatchActions();renderRelated()}
 function renderWatchActions(){const v=activeVideo;if(!v)return;let liked=likes.includes(v.id),a=$('watchActions');a.replaceChildren();const like=btn(liked?'Liked':'Like','like',()=>{const next=liked?likes.filter(x=>x!==v.id):[...likes,v.id];if(storage.write('likes',next)){likes=next;renderWatchActions();toast(liked?'Like removed':'Liked on this device')}},'action'+(liked?' on':''));like.setAttribute('aria-pressed',String(liked));a.append(like);if(!v.local){a.append(btn('Share','share',()=>shareVideo(v),'action'),btn(isSaved(v)?'Saved':'Save','bookmark',()=>toggleSave(v),'action'+(isSaved(v)?' on':'')),btn(localBySource.has(v.id)?'Download more':'Download','download',()=>requestDownload(v),'action'+(localBySource.has(v.id)?' on':'')));if(localBySource.has(v.id))a.append(btn('Play Offline','play',()=>play(localBySource.get(v.id).find(x=>!isAudioFile(x))||localBySource.get(v.id)[0]),'action on'))}else a.append(btn('Download file','download',()=>saveBlob(v.blob,v.title),'action'))}
 async function shareVideo(v){try{if(navigator.share)await navigator.share({title:v.title,url:watchURL(v)});else if(navigator.clipboard){await navigator.clipboard.writeText(watchURL(v));toast('Link copied')}else prompt('Copy video link:',watchURL(v))}catch(e){if(e.name!=='AbortError')prompt('Copy video link:',watchURL(v))}}
 function renderRelated(){
@@ -501,7 +565,7 @@ function renderRelated(){
  const list=[...new Map([...upcoming,...extra].map(x=>[x.id,x])).values()].filter(x=>x.id!==v.id);feed($('relatedFeed'),list.slice(0,12));
 }
 $('comments').ontoggle=async()=>{if(!$('comments').open||!activeVideo)return;const v=activeVideo,box=$('commentFeed');if(v.local){box.textContent='Comments are not available for local videos.';return}if(!key){box.textContent='Add your API key in Settings to read public comments.';return}box.textContent='Loading comments…';try{const d=await api('commentThreads',{part:'snippet',videoId:v.id,maxResults:'10',textFormat:'plainText'});if(activeVideo?.id!==v.id)return;box.replaceChildren();if(!d.items?.length){box.textContent='No public comments available.';return}d.items.forEach(c=>{const s=c.snippet.topLevelComment.snippet;let row=el('div','comment'),body=el('div','details');body.append(el('strong','small',s.authorDisplayName),el('p','',s.textDisplay),el('span','meta',date(s.publishedAt)+' · '+count(s.likeCount)+' likes'));row.append(avatar({channel:s.authorDisplayName,avatar:s.authorProfileImageUrl}),body);box.append(row)})}catch(e){if(activeVideo?.id===v.id)box.textContent='Comments unavailable: '+e.message}};
-$('minimize').onclick=()=>navigate(lastTab);$('expand').onclick=()=>navigate('watch');$('resumeMini').onclick=()=>navigate('watch');function closePlayer(){parkedYoutube=null;releasePlayer();activeVideo=null;queue=[];navigate(lastTab)}$('closeMini').onclick=closePlayer;$('closeWatch').onclick=closePlayer;
+$('minimize').onclick=()=>navigate(lastTab);$('expand').onclick=()=>navigate('watch');$('resumeMini').onclick=()=>navigate('watch');function closePlayer(){releasePlayer();activeVideo=null;queue=[];navigate(lastTab)}$('closeMini').onclick=closePlayer;$('closeWatch').onclick=closePlayer;
 // 4. Authorized MP4/MP3 downloads, with a persistent in-app offline library.
 const MAX_OFFLINE_BYTES=100*1024*1024;
 function chosenFormat(){return document.querySelector('input[name="mediaFormat"]:checked')?.value||'mp4'}
