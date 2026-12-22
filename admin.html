@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="km"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#10151d"><title>VynaaKH · Owner</title>
+<style>
+:root{color-scheme:dark;--bg:#10151d;--surface:#191f2b;--line:#303b4b;--text:#f5f8fc;--muted:#a5b3c4;--mint:#7ce8cc}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,sans-serif}main{max-width:900px;margin:auto;padding:20px 16px 50px}header{display:flex;align-items:center;gap:12px;padding:18px 0}.logo{display:grid;place-items:center;background:var(--mint);color:#12352f;width:46px;height:46px;border-radius:15px;font-size:26px;font-weight:800}h1,h2,h3,p{margin:0}h1{font-size:25px}h2{font-size:20px}p,.muted{color:var(--muted)}.panel{border:1px solid var(--line);padding:20px;background:var(--surface);border-radius:20px;margin:14px 0}label{display:block;color:var(--muted);font-size:14px;margin:12px 0 5px}input,select{font:inherit;width:100%;padding:12px;background:#101923;color:var(--text);border:1px solid var(--line);border-radius:12px;min-height:48px}button{font:600 15px/1.4 system-ui,sans-serif;padding:12px 16px;border:1px solid var(--line);color:var(--text);background:#253140;border-radius:12px;cursor:pointer;min-height:44px}button.primary{background:var(--mint);color:#103a33;border:0}button:disabled{opacity:.5}button.danger{color:#ffa7a7}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0}.spread{justify-content:space-between}.full{width:100%}.grid{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}.item{padding:14px;border:1px solid var(--line);border-radius:14px;margin-top:10px;overflow-wrap:anywhere}.status{color:var(--mint);font-weight:700}.status.bad{color:#ffa7a7}#newKey{font:15px/1.5 monospace;color:var(--mint);overflow-wrap:anywhere;user-select:all}a{color:var(--mint)}[hidden]{display:none!important}.small{font-size:13px}.notice{min-height:24px;margin-top:8px;color:var(--mint)}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+</style></head><body><main>
+<header><div class="logo">V</div><div><h1>VynaaKH · Owner</h1><p>គ្រប់គ្រង Access Keys</p></div></header>
+<section class="panel" id="login">
+<h2>Owner login</h2><p>សម្រាប់ម្ចាស់ប្រព័ន្ធប៉ុណ្ណោះ។</p>
+<form id="loginForm"><label for="password">Owner password</label><input id="password" type="password" autocomplete="current-password" required minlength="24" maxlength="512"><div class="row"><button class="primary full" type="submit">ចូល · Sign in</button></div></form>
+</section>
+<p id="notice" class="notice" role="status" aria-live="polite"></p>
+<section id="dashboard" hidden>
+<div class="row spread"><span class="status">Owner · No account expiry</span><button id="logout">Sign out</button></div>
+<section class="panel"><h2>បង្កើត Key ថ្មី</h2><form id="createForm">
+<label for="label">ឈ្មោះអ្នកប្រើប្រាស់ / ចំណាំ</label><input id="label" maxlength="80" placeholder="ឧ. My owner device">
+<label for="preset">រយៈពេល</label><select id="preset"><option value="1:days">១ ថ្ងៃ</option><option value="1:weeks">១ អាទិត្យ</option><option value="1:months">១ ខែ</option><option value="1:years">១ ឆ្នាំ</option><option value="1:lifetime">Lifetime · ជារៀងរហូត</option><option value="custom">Custom · កំណត់ផ្ទាល់</option></select>
+<div id="custom" class="grid" hidden><div><label for="duration">ចំនួន</label><input id="duration" type="number" min="1" max="365" value="1"></div><div><label for="unit">ឯកតា</label><select id="unit"><option value="hours">ម៉ោង</option><option value="days">ថ្ងៃ</option><option value="weeks">អាទិត្យ</option><option value="months">ខែ</option><option value="years">ឆ្នាំ</option></select></div></div>
+<p class="small">សុពលភាពចាប់ផ្ដើមនៅពេល Activate ដំបូង។ Key មួយសម្រាប់ browser មួយ។</p><div class="row"><button type="submit" class="primary full">Generate Key</button></div></form>
+<div class="item" id="created" hidden><strong>Key ថ្មី · បង្ហាញតែម្តង</strong><p id="newKey"></p><div class="row"><button id="copyKey">Copy Key</button><button id="hideKey">Hide Key</button></div><p class="small">ផ្ញើ Key នេះទៅអ្នកដែលអ្នកអនុញ្ញាតតែប៉ុណ្ណោះ។</p></div>
+</section>
+<section class="panel"><div class="row spread"><h2>Keys</h2><button id="refresh">Refresh</button></div><label for="filter">ស្វែងរកតាមឈ្មោះ / ស្ថានភាព</label><input id="filter" type="search" placeholder="Search keys"><div id="list"></div></section>
+<details class="panel"><summary>ព័ត៌មានសុវត្ថិភាព</summary><p>Owner password ស្ថិតនៅ Render Environment តែប៉ុណ្ណោះ។ Key មួយផ្ទៀងផ្ទាត់តាម browser; វាមិនមែនជា hardware ID ទេ។ Key ដើមមិនអាចបង្ហាញឡើងវិញ។ ការកែពេលវេលា ឬ Reset device ត្រូវ Activate ឡើងវិញ។ Offline អាចមានរយៈពេលអនុញ្ញាតអតិបរមា 24 ម៉ោង។</p></details>
+</section></main>
+<script>
+(()=>{"use strict";
+const $=id=>document.getElementById(id);let token="",keys=[];
+function msg(t){$("notice").textContent=t}
+async function api(path,method="GET",body){const headers={"Content-Type":"application/json"};if(token)headers.Authorization="Bearer "+token;const r=await fetch("/license"+path,{method,headers,body:body===undefined?undefined:JSON.stringify(body),cache:"no-store"});let d;try{d=await r.json()}catch{throw Error("Backend unavailable")};if(!r.ok){if(r.status===401&&token){token="";$("dashboard").hidden=true;$("login").hidden=false;$("newKey").textContent="";$("created").hidden=true}throw Error(typeof d.detail==="string"?d.detail:"Request failed")};return d}
+function busy(button,task){button.disabled=true;Promise.resolve().then(task).catch(e=>msg(e.message)).finally(()=>button.disabled=false)}
+$("loginForm").onsubmit=e=>{e.preventDefault();busy(e.submitter,async()=>{msg("Connecting…");const p=$("password").value;$("password").value="";token=(await api("/owner/login","POST",{password:p})).token;$("login").hidden=true;$("dashboard").hidden=false;msg("Owner signed in");await refresh()})};
+$("logout").onclick=()=>busy($("logout"),async()=>{try{await api("/owner/logout","POST")}finally{token="";keys=[];$("list").replaceChildren();$("created").hidden=true;$("newKey").textContent="";$("dashboard").hidden=true;$("login").hidden=false;msg("Signed out")}});
+$("preset").onchange=()=>{$("custom").hidden=$("preset").value!=="custom"};
+function duration(){const p=$("preset").value;if(p==="custom")return{duration:Number($("duration").value),unit:$("unit").value};const [n,u]=p.split(":");return{duration:Number(n),unit:u}}
+$("createForm").onsubmit=e=>{e.preventDefault();busy(e.submitter,async()=>{const d=await api("/owner/keys","POST",{label:$("label").value,...duration()});$("newKey").textContent=d.key;$("created").hidden=false;msg("Key created · Copy it now");await refresh()})};
+$("copyKey").onclick=async()=>{try{await navigator.clipboard.writeText($("newKey").textContent);msg("Key copied")}catch{msg("Select the Key and copy it manually")}};
+$("hideKey").onclick=()=>{$("newKey").textContent="";$("created").hidden=true};
+const date=s=>s==null?"—":new Date(s*1000).toLocaleString();
+function make(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e}
+function action(label,fn,cls){const b=make("button",label,cls);b.onclick=()=>busy(b,fn);return b}
+function render(){const q=$("filter").value.toLowerCase();$("list").replaceChildren();const matching=keys.filter(k=>(k.label+" "+k.id+" "+k.status).toLowerCase().includes(q));if(!matching.length)$("list").append(make("p","No keys"));for(const k of matching){const item=make("article",undefined,"item");const head=make("div",undefined,"row spread");head.append(make("strong",k.label),make("span",k.status,k.status==="revoked"||k.status==="expired"?"status bad":"status"));item.append(head,make("p",k.unit==="lifetime"?"Lifetime":k.duration+" "+k.unit),make("p","Activated: "+date(k.activated_at),"small"),make("p","Expiry: "+(k.unit==="lifetime"?"Never":k.expires_at?date(k.expires_at):"Starts on activation"),"small"),make("p",(k.bound?"Device bound":"No device")+" · "+k.id.slice(0,8),"small"));const row=make("div",undefined,"row");
+const change=async(act)=>{await api("/owner/keys/"+k.id+"/"+act,"POST");msg("Updated "+k.label);await refresh()};
+row.append(action(k.revoked?"Restore":"Revoke",async()=>{if(confirm((k.revoked?"Restore ":"Revoke ")+k.label+"?"))await change(k.revoked?"restore":"revoke")},k.revoked?"":"danger"),action("Reset device",async()=>{if(confirm("Reset browser binding? Existing session will end."))await change("reset-device")}),action("Renew",async()=>{const d=duration();if(confirm("Renew from now using the duration selected in the Create form ("+d.duration+" "+d.unit+")? Existing session will end.")){await api("/owner/keys/"+k.id+"/renew","POST",d);msg("Renewed "+k.label);await refresh()}}));item.append(row);$("list").append(item)}}
+async function refresh(){keys=(await api("/owner/keys")).keys;render()}
+$("filter").oninput=render;$("refresh").onclick=()=>busy($("refresh"),refresh);
+})();
+</script></body></html>

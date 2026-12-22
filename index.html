@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c1422">
+<meta name="description" content="VynaaGrab · Download MP4 and MP3 from authorized media sources.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="/assets/icon.svg">
+<title>VynaaGrab — Video & Audio Downloader</title>
+<style>
+:root{color-scheme:dark;--bg:#0c1422;--surface:#152235;--panel:#111e30;--line:#2b3b52;--muted:#a5b6c9;--text:#f3f7fc;--mint:#8cf4d2;--deep:#173b3c;--danger:#ffc4ad}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 74% -12%,#254b4b 0,transparent 42%),var(--bg);color:var(--text);font:16px/1.6 "Kantumruy Pro",system-ui,sans-serif;min-height:100dvh}button,input,a{-webkit-tap-highlight-color:transparent;font:inherit}button{cursor:pointer;color:inherit}button:disabled{opacity:.47;cursor:not-allowed}button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--mint);outline-offset:3px}button,a{touch-action:manipulation}a{color:var(--mint)}[hidden]{display:none!important}h1,h2,h3,p{margin:0}svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}.wrap{max-width:1080px;margin:auto;padding:0 20px}.top{padding-top:env(safe-area-inset-top);border-bottom:1px solid #ffffff14;background:#101b2bc7;backdrop-filter:blur(15px)}.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:78px}.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text)}.mark{display:grid;place-items:center;background:var(--mint);color:#163d37;width:44px;height:44px;border-radius:15px;transform:rotate(-5deg)}.logo{font-size:23px;font-weight:800;letter-spacing:-.9px}.logo span{color:var(--mint)}.topnav{display:flex;gap:8px;align-items:center}.topnav a{color:var(--muted);font-size:14px;text-decoration:none;padding:10px 12px;border-radius:10px}.topnav a:hover{background:var(--surface);color:var(--text)}.status{font-size:13px;display:flex;align-items:center;gap:6px;color:var(--muted)}.dot{width:8px;height:8px;border-radius:50%;background:#a5b6c9}.status[data-state=online] .dot{background:#8cf4d2;box-shadow:0 0 10px #8cf4d276}.status[data-state=error] .dot{background:var(--danger)}.hero{padding:54px 0 28px;max-width:770px}.hero h1{font-size:clamp(32px,6vw,60px);line-height:1.17;letter-spacing:-.05em;font-weight:800}.hero h1 span{color:var(--mint);display:block}.hero p{color:var(--muted);font-size:16px;margin-top:16px;max-width:690px}.columns{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,.9fr);align-items:start;gap:20px}.card{background:linear-gradient(145deg,#19283d,#132034);border:1px solid var(--line);border-radius:24px;padding:25px;box-shadow:0 16px 38px #0002}.card h2{font-size:21px;letter-spacing:-.3px}.label{font-size:14px;font-weight:600;display:block;margin:20px 0 7px}.inputrow{display:flex;gap:8px;align-items:center}.field{width:100%;min-width:0;color:var(--text);background:#0b1627;border:1px solid var(--line);border-radius:13px;padding:13px 12px;min-height:48px;font-size:15px}.button{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:1px solid var(--line);border-radius:13px;background:#24334b;padding:11px 14px;font-size:14px;font-weight:600;min-height:46px;text-decoration:none;white-space:nowrap}.button:hover{filter:brightness(1.1)}.primary{display:flex;width:100%;border:0;background:var(--mint);color:#102d28;font-size:16px;font-weight:800;min-height:53px;margin-top:16px;box-shadow:0 10px 26px #6ae8c71c}.formats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px}.format{cursor:pointer;min-width:0;position:relative;display:flex;align-items:center;gap:10px;padding:14px;background:#0e1a2c;border:1px solid var(--line);border-radius:15px}.format:has(input:checked){background:var(--deep);border-color:var(--mint)}.format input{accent-color:var(--mint);margin:0}.format span{min-width:0}.format strong{display:block;font-size:16px}.format small{color:var(--muted);display:block;font-size:12px}.format svg{color:var(--mint)}.tiny{color:var(--muted);font-size:13px;line-height:1.6}.permission{display:flex;gap:9px;align-items:flex-start;margin-top:14px;color:var(--muted);font-size:13px}.permission input{accent-color:var(--mint);margin-top:5px;flex-shrink:0}.message{border-radius:14px;background:#101c2b;border:1px solid var(--line);padding:12px 14px;margin-top:14px;color:var(--muted);font-size:14px;overflow-wrap:anywhere}.message[data-tone=error]{color:var(--danger);border-color:#62473f}.message[data-tone=success]{color:var(--mint);border-color:#356c5d}.preview{aspect-ratio:16/9;width:100%;background:radial-gradient(ellipse,#244648,#102038 70%);border-radius:16px;position:relative;overflow:hidden;display:grid;place-items:center;margin-top:16px}.preview:before{position:absolute;content:"";width:40%;height:70%;border:1px solid #8cf4d245;border-radius:50%;transform:rotate(-25deg)}.preview img{position:absolute;width:100%;height:100%;object-fit:cover}.preview svg{color:var(--mint);width:44px;height:44px}.preview figcaption{position:absolute;left:12px;bottom:12px;background:#091421e6;border-radius:7px;padding:5px 9px;font-size:12px}.side-info{margin-top:14px}.side-info h3{font-size:17px;overflow-wrap:anywhere}.side-info p{margin-top:4px}.side-info a{font-size:14px;display:inline-block;margin-top:10px}.divider{border-top:1px solid var(--line);margin:20px 0}.actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.actions .button{flex:1}.progress{margin-top:15px;padding:15px;border-radius:16px;background:#0c192c;border:1px solid var(--line)}.progress-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.progress-head strong{font-size:14px}progress{width:100%;height:8px;margin:12px 0 4px;accent-color:var(--mint);border:0;border-radius:10px;overflow:hidden}progress::-webkit-progress-bar{background:#26334a}progress::-webkit-progress-value{background:var(--mint)}.complete{margin-top:14px;border-radius:16px;background:#183b3b;border:1px solid #37685f;padding:15px}.complete h3{font-size:16px;color:var(--mint)}.complete p{margin:4px 0 12px}.history-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:44px 0 13px}.history-head h2{font-size:23px}.history{display:grid;gap:10px}.history-item{display:flex;align-items:center;gap:12px;padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:16px}.fileicon{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;color:var(--mint);background:#213e43;flex-shrink:0}.item-info{min-width:0;flex:1}.item-info strong{display:block;overflow-wrap:anywhere;font-size:15px}.item-info small{color:var(--muted);font-size:12px}.item-actions{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.item-actions button{min-width:42px;padding:9px;background:#25354b;border:0;border-radius:11px;color:var(--text)}.danger{color:var(--danger)!important}.empty{text-align:center;border:1px dashed var(--line);border-radius:19px;padding:35px 15px;color:var(--muted);font-size:14px}.empty svg{display:block;margin:0 auto 10px;color:var(--mint);width:34px;height:34px}.playback{margin-top:20px;border:1px solid var(--line);padding:15px;background:var(--panel);border-radius:16px}.playback video{width:100%;max-height:450px;display:block;border-radius:13px;margin-top:10px}.playback audio{width:100%;display:block;margin-top:10px}.footer{margin-top:50px;padding:23px 0 calc(30px + env(safe-area-inset-bottom));border-top:1px solid #ffffff13;color:var(--muted);font-size:13px}.footer a{color:var(--muted)}.footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:30;background:var(--mint);color:#13352e;padding:11px 16px;border-radius:13px;max-width:92%;width:max-content;font-weight:600;box-shadow:0 7px 26px #0006}.smallbutton{font-size:13px;min-height:40px;padding:8px 10px}.loading{opacity:.8}
+@media(max-width:720px){.wrap{padding:0 16px}.topbar{min-height:66px}.topnav a{display:none}.logo{font-size:21px}.hero{padding:38px 0 23px}.hero h1{letter-spacing:-.03em}.columns{grid-template-columns:1fr;gap:15px}.card{padding:18px;border-radius:20px}.hero p{font-size:15px}.format{padding:11px;gap:7px}.format svg{width:20px;height:20px}.history-head{margin:26px 0 13px}.history-item{flex-wrap:wrap}.item-actions{margin-left:56px}.status{font-size:12px}.footer{margin-top:32px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap topbar">
+ <a href="/" class="brand" aria-label="VynaaGrab home"><span class="mark" data-icon="grab"></span><span class="logo">Vynaa<span>Grab</span></span></a>
+ <nav class="topnav"><a href="#download">Download</a><a href="#history">My files</a><span class="status" id="serverStatus" data-state="pending"><span class="dot"></span><span id="serverText">Connecting…</span></span></nav>
+</div></header>
+<main class="wrap">
+ <section class="hero">
+  <h1>វីដេអូដែលអ្នកចង់បាន។<span>ទុកសម្រាប់មើល Offline.</span></h1>
+  <p>បញ្ចូលតំណ YouTube ដែលមានសិទ្ធិទាញយក ឬវីដេអូរបស់អ្នក។ ជ្រើស MP4 ឬ MP3 ហើយរក្សាទុកក្នុងទូរសព្ទរបស់អ្នក។</p>
+ </section>
+ <div class="columns" id="download">
+  <section class="card">
+   <h2>ទាញយកឯកសារ · Download</h2>
+   <form id="form">
+    <label for="url" class="label">YouTube video link / ID</label>
+    <div class="inputrow"><input id="url" class="field" placeholder="https://youtu.be/..." autocomplete="off" spellcheck="false" inputmode="url" required maxlength="2048"><button id="paste" type="button" class="button"><span data-icon="clipboard"></span> Paste</button></div>
+    <button class="button smallbutton" type="button" id="check" style="margin-top:10px">ពិនិត្យតំណ · Check link</button>
+    <label class="label">ជ្រើសទម្រង់ឯកសារ</label>
+    <div class="formats">
+     <label class="format"><input name="format" value="mp4" type="radio" checked><span data-icon="video"></span><span><strong>MP4</strong><small>Video + audio</small></span></label>
+     <label class="format"><input name="format" value="mp3" type="radio"><span data-icon="music"></span><span><strong>MP3</strong><small>Audio</small></span></label>
+    </div>
+    <label class="permission"><input id="permission" type="checkbox" required><span>ខ្ញុំមានការអនុញ្ញាតទាញយក និងប្រើប្រាស់ឯកសារនេះ។</span></label>
+    <button class="primary button" id="submit"><span data-icon="download"></span><span id="submitLabel">Download MP4</span></button>
+   </form>
+   <div class="message" id="message" role="status" hidden></div>
+   <div class="progress" id="progressPanel" hidden><div class="progress-head"><strong id="progressTitle">Preparing…</strong><button id="cancel" class="button smallbutton danger">Cancel</button></div><progress id="progressBar" max="100"></progress><p id="progressText" class="tiny" aria-live="polite"></p></div>
+   <div class="complete" id="completePanel" hidden><h3 id="completeTitle">Ready to save</h3><p class="tiny" id="completeDetails"></p><div class="actions"><button id="saveFile" class="button"><span data-icon="download"></span> Save to phone</button><button id="playFile" class="button"><span data-icon="play"></span> Preview</button></div></div>
+   <div class="message" id="fallback" hidden><p>ប្រសិនបើសេវាផ្ទុកឯកសារមិនអនុញ្ញាត CORS សូមបើកតំណដោយផ្ទាល់។</p><a id="fallbackLink" target="_blank" rel="noopener noreferrer">Open download URL</a></div>
+  </section>
+  <aside class="card">
+   <h2>Video preview</h2>
+   <figure class="preview" style="margin:16px 0 0"><span data-icon="video"></span><img id="thumbnail" alt="YouTube thumbnail" hidden><figcaption id="previewTag">No link selected</figcaption></figure>
+   <div class="side-info"><h3 id="previewTitle">បញ្ចូលតំណវីដេអូ</h3><p class="tiny" id="previewInfo">Check the link to see which file formats the server allows.</p><a id="watchLink" target="_blank" rel="noopener noreferrer" hidden>Open original video</a></div>
+   <div class="divider"></div>
+   <h3 style="font-size:16px">សាកល្បង Download</h3><p class="tiny" style="margin:5px 0 12px">Original VynaaGrab sample files. This test does not download from YouTube.</p>
+   <div class="actions"><button class="button" id="demoMp4"><span data-icon="video"></span> Test MP4</button><button class="button" id="demoMp3"><span data-icon="music"></span> Test MP3</button></div>
+  </aside>
+ </div>
+ <div class="history-head" id="history"><h2>ឯកសាររបស់ខ្ញុំ · My files</h2><span id="fileCount" class="tiny">0 files</span></div>
+ <div id="historyList" class="history"></div>
+ <div class="playback" id="playback" hidden><div class="progress-head"><strong id="playingName"></strong><button id="closePlayer" class="button smallbutton">Close</button></div><div id="player"></div></div>
+</main>
+<footer class="footer"><div class="wrap footer-inner"><span>VynaaGrab · Music & video tools for authorized content.</span><a href="/docs">API</a></div></footer>
+<div class="toast" id="toast" role="status" hidden></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const icons={grab:'<path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/>',clipboard:'<rect x="6" y="5" width="13" height="16" rx="2"/><rect x="9" y="3" width="7" height="4" rx="1"/>',video:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/>',music:'<path d="M9 18V5l12-2v13M9 10l12-2"/><ellipse cx="6" cy="18" rx="3" ry="2"/><ellipse cx="18" cy="16" rx="3" ry="2"/>',download:'<path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/>',play:'<path d="m8 5 12 7-12 7z"/>',trash:'<path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/>'};
+function icon(n){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+(icons[n]||icons.video)+'</svg>'}
+document.querySelectorAll('[data-icon]').forEach(n=>n.innerHTML=icon(n.dataset.icon));
+function el(tag,cls,txt){let n=document.createElement(tag);if(cls)n.className=cls;if(txt!=null)n.textContent=txt;return n}
+function button(ico,label,fn,cls){let b=el('button',cls);b.innerHTML=icon(ico);b.setAttribute('aria-label',label);b.title=label;b.onclick=fn;return b}
+function format(){return document.querySelector('input[name=format]:checked').value}
+let active=null,checkSequence=0,checkController=null,ready=null,previewURL=null,dbPromise=null,toastTimer;
+const MAX_BYTES=100*1024*1024;
+function message(text,tone=''){const m=$('message');m.textContent=text;m.dataset.tone=tone;m.hidden=!text}
+function toast(text){$('toast').textContent=text;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,3000)}
+function size(n){return n>=1048576?(n/1048576).toFixed(1)+' MB':Math.ceil(n/1024)+' KB'}
+async function errorText(r){let detail='HTTP '+r.status;try{let x=await r.json();if(typeof x.detail==='string')detail=x.detail}catch{}return detail}
+async function health(){try{let r=await fetch('/health',{cache:'no-store'});if(!r.ok)throw Error();const d=await r.json();if(d.status!=='ok')throw Error();$('serverStatus').dataset.state='online';$('serverText').textContent='API online'}catch{$('serverStatus').dataset.state='error';$('serverText').textContent='API unavailable'}}
+$('paste').onclick=async()=>{try{$('url').value=await navigator.clipboard.readText();resetPreview();$('url').focus()}catch{$('url').focus();toast('Long press the input to paste your link.')}};
+function resetPreview(){checkController?.abort();++checkSequence;$('thumbnail').hidden=true;$('thumbnail').removeAttribute('src');$('watchLink').hidden=true;$('previewTag').textContent='No link selected';$('previewTitle').textContent='បញ្ចូលតំណវីដេអូ';$('previewInfo').textContent='Check the link to see which file formats the server allows.'}
+$('url').oninput=()=>{resetPreview();if(!active)message('')};
+document.querySelectorAll('input[name=format]').forEach(r=>r.onchange=()=>$('submitLabel').textContent='Download '+format().toUpperCase());
+async function inspect(input,signal){let r=await fetch('/inspect?url='+encodeURIComponent(input),{signal,cache:'no-store'});if(!r.ok)throw Error(await errorText(r));let d=await r.json();if(!/^[A-Za-z0-9_-]{11}$/.test(d.videoId))throw Error('Invalid API response');return d}
+function updatePreview(d){$('previewTag').textContent=d.videoId;$('previewTitle').textContent=d.title||('YouTube video · '+d.videoId);$('previewInfo').textContent=d.availableFormats.length?[d.channel,d.duration].filter(Boolean).join(' · ')+(d.channel||d.duration?' · ':'')+'Configured formats: '+d.availableFormats.map(x=>x.toUpperCase()).join(' / ')+'. File availability is checked when downloading.':'No authorized source configured for this video.';$('thumbnail').src='https://i.ytimg.com/vi/'+d.videoId+'/hqdefault.jpg';$('thumbnail').hidden=false;$('watchLink').href='https://www.youtube.com/watch?v='+d.videoId;$('watchLink').hidden=false}
+$('thumbnail').onerror=()=>$('thumbnail').hidden=true;
+$('check').onclick=async()=>{let input=$('url').value.trim();if(!input){message('Paste a YouTube link or ID first.','error');return}checkController?.abort();checkController=new AbortController();const n=++checkSequence;message('Checking link…');try{let d=await inspect(input,checkController.signal);if(n!==checkSequence)return;updatePreview(d);message(d.message,d.availableFormats.length?'success':'error')}catch(e){if(n===checkSequence&&e.name!=='AbortError')message(e.message,'error')}};
+function setBusy(b){$('submit').disabled=b;$('demoMp4').disabled=b;$('demoMp3').disabled=b;$('check').disabled=b;$('url').disabled=b;$('paste').disabled=b;$('cancel').hidden=!b;document.querySelectorAll('input[name=format]').forEach(x=>x.disabled=b)}
+function progress(text,pct){$('progressPanel').hidden=false;$('progressText').textContent=text;if(typeof pct==='number'){$('progressBar').value=Math.min(100,pct);$('progressTitle').textContent=Math.round(Math.min(100,pct))+'%'}else{$('progressBar').removeAttribute('value');$('progressTitle').textContent='Preparing…'}}
+function openDB(){if(!dbPromise)dbPromise=new Promise((res,rej)=>{const r=indexedDB.open('VynaaGrabFiles',1);r.onupgradeneeded=()=>r.result.createObjectStore('files',{keyPath:'id',autoIncrement:true});r.onsuccess=()=>res(r.result);r.onerror=()=>{dbPromise=null;rej(r.error)}});return dbPromise}
+async function store(mode,fn){const db=await openDB();return new Promise((res,rej)=>{let tx=db.transaction('files',mode),r=fn(tx.objectStore('files'));tx.oncomplete=()=>res(r.result);tx.onerror=()=>rej(tx.error);tx.onabort=()=>rej(tx.error)})}
+async function fetchFile(path,fmt,signal){
+ const r=await fetch(path,{signal,cache:'no-store'});if(!r.ok)throw Error(await errorText(r));
+ const type=(r.headers.get('content-type')||'').split(';')[0].toLowerCase(),valid=fmt==='mp4'?['video/mp4','application/mp4','application/octet-stream','binary/octet-stream']:['audio/mpeg','audio/mp3','audio/x-mp3','application/octet-stream','binary/octet-stream'];
+ if(type&&!valid.includes(type))throw Error('The service did not return a '+fmt.toUpperCase()+' file.');
+ let total=Number(r.headers.get('content-length'))||0;if(total>MAX_BYTES){await r.body?.cancel();throw Error('This file exceeds the 100 MB browser limit. Open the download URL directly.')}
+ const mime=fmt==='mp4'?'video/mp4':'audio/mpeg';
+ if(!r.body){const b=await r.blob();if(!b.size||b.size>MAX_BYTES)throw Error('Empty or oversized file.');return new Blob([b],{type:mime})}
+ const reader=r.body.getReader(),parts=[];let bytes=0;
+ try{while(true){const {done,value}=await reader.read();if(done)break;bytes+=value.byteLength;if(bytes>MAX_BYTES){await reader.cancel();throw Error('File exceeds the 100 MB browser limit.')}parts.push(value);progress('Downloading '+size(bytes)+(total?' / '+size(total):''),total?Math.min(99,bytes/total*100):undefined)}}finally{reader.releaseLock()}
+ if(!bytes)throw Error('Empty media file.');return new Blob(parts,{type:mime});
+}
+function saveToPhone(record){const url=URL.createObjectURL(record.blob),a=el('a');a.href=url;a.download=record.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);toast('Browser download requested. Check your Downloads.')}
+function closePlayback(){if(previewURL)URL.revokeObjectURL(previewURL);previewURL=null;$('player').replaceChildren();$('playback').hidden=true}
+function play(record){closePlayback();previewURL=URL.createObjectURL(record.blob);const p=el(record.format==='mp3'?'audio':'video');p.controls=true;p.playsInline=true;p.src=previewURL;$('player').append(p);$('playingName').textContent=record.name;$('playback').hidden=false;$('playback').scrollIntoView({behavior:'smooth',block:'nearest'})}
+$('closePlayer').onclick=closePlayback;
+$('saveFile').onclick=()=>ready&&saveToPhone(ready);$('playFile').onclick=()=>ready&&play(ready);
+async function downloadJob({input,fmt,demo=false}){
+ if(active)return;const controller=new AbortController();active=controller;checkController?.abort();++checkSequence;const timer=setTimeout(()=>controller.abort(),180000);
+ let filePath=null;setBusy(true);$('completePanel').hidden=true;$('fallback').hidden=true;message('');progress('Preparing file…');
+ try{
+  let name;
+  if(demo){filePath='/demo/'+fmt;name='VynaaGrab-demo.'+fmt}
+  else {const detail=await inspect(input,controller.signal);updatePreview(detail);if(!detail.availableFormats.includes(fmt))throw Error(detail.message||'Selected format unavailable.');filePath='/download?'+new URLSearchParams({id:detail.videoId,format:fmt});name='VynaaGrab-'+detail.videoId+'.'+fmt;}
+  const blob=await fetchFile(filePath,fmt,controller.signal);
+  ready={name,format:fmt,blob,size:blob.size,date:Date.now(),demo};
+  let saved=true;try{ready.id=await store('readwrite',s=>s.add(ready))}catch{saved=false}
+  progress('Transfer complete · '+size(blob.size),100);$('completeTitle').textContent='File ready · រួចរាល់';$('completeDetails').textContent=name+' · '+size(blob.size)+(saved?' · Saved in My files':' · In-app storage unavailable; save to phone now.');
+  $('completePanel').hidden=false;$('progressPanel').hidden=true;await renderHistory();toast('File ready. Tap Save to phone.');
+ }catch(e){$('progressPanel').hidden=true;message(e.name==='AbortError'?'Download canceled or timed out. Try again.':e.message==='Failed to fetch'?'Unable to fetch file. The media host may block browser access. Use the direct link if available.':e.message,'error');if(filePath&&e.name!=='AbortError'){$('fallbackLink').href=filePath;$('fallback').hidden=false}}
+ finally{clearTimeout(timer);active=null;setBusy(false)}
+}
+$('form').onsubmit=e=>{e.preventDefault();const input=$('url').value.trim();if(!input||!$('permission').checked)return;downloadJob({input,fmt:format()})};
+$('demoMp4').onclick=()=>downloadJob({fmt:'mp4',demo:true});$('demoMp3').onclick=()=>downloadJob({fmt:'mp3',demo:true});$('cancel').onclick=()=>active?.abort();
+async function renderHistory(){const list=$('historyList');try{const files=await store('readonly',s=>s.getAll());files.sort((a,b)=>b.date-a.date);$('fileCount').textContent=files.length+' files · '+size(files.reduce((n,f)=>n+f.size,0));list.replaceChildren();if(!files.length){const empty=el('div','empty');empty.innerHTML=icon('download');empty.append(el('p','','No saved files yet. Test MP4 or download an authorized video.'));list.append(empty);return}files.forEach(f=>{const row=el('div','history-item'),fileIcon=el('span','fileicon'),info=el('div','item-info'),actions=el('div','item-actions');fileIcon.innerHTML=icon(f.format==='mp3'?'music':'video');info.append(el('strong','',f.name),el('small','',f.format.toUpperCase()+' · '+size(f.size)+' · '+new Date(f.date).toLocaleDateString()));actions.append(button('play','Play file',()=>play(f)),button('download','Save to phone',()=>saveToPhone(f)),button('trash','Remove file',async()=>{if(!confirm('Remove this file from VynaaGrab?'))return;await store('readwrite',s=>s.delete(f.id));if(ready?.id===f.id){ready=null;$('completePanel').hidden=true}closePlayback();renderHistory()},'danger'));row.append(fileIcon,info,actions);list.append(row)})}catch(e){list.textContent='Local storage unavailable: '+e.message}}
+health();renderHistory();
+</script>
+</body>
+</html>

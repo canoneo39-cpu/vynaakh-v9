@@ -1,0 +1,742 @@
+<!doctype html>
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10151d">
+<meta name="description" content="VynaaKH — ស្តាប់តន្ត្រី រក្សាទុក និងស្វែងរកវីដេអូ">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="VynaaKH">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>VynaaKH · Member</title>
+<script src="config.js"></script>
+<script src="membership-client.js"></script>
+<style>
+/* Original VynaaKH visual system: ink, mint, warm coral, and generous spacing. */
+:root{color-scheme:dark;--bg:#10151d;--surface:#191f2b;--raised:#222b39;--line:#303b4b;--text:#f5f8fc;--muted:#a5b3c4;--mint:#7ce8cc;--coral:#ffa992;--nav:76px;--header:66px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--text);background:var(--bg);font:16px/1.55 "Kantumruy Pro",system-ui,sans-serif}button,input,a{-webkit-tap-highlight-color:transparent}button,input{font:inherit}button{color:inherit;cursor:pointer;border:0;background:none}button:disabled{cursor:not-allowed;opacity:.5}a{color:var(--mint)}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--mint);outline-offset:3px}button:active{transform:scale(.98)}[hidden]{display:none!important}svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}h1,h2,h3,p{margin:0}h1{font-size:26px;line-height:1.35}h2{font-size:22px}h3{font-size:17px}.muted{color:var(--muted)}.small{font-size:14px}.icon{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--surface)}.icon:hover,.pill:hover,.action:hover{background:var(--raised)}.primary{background:var(--mint);color:#102a26;font-weight:700;border-radius:14px;min-height:46px;padding:10px 16px;display:inline-flex;justify-content:center;align-items:center;gap:8px}.secondary{background:var(--raised);border:1px solid var(--line);border-radius:14px;padding:11px 15px;min-height:46px;display:inline-flex;gap:8px;align-items:center;justify-content:center}.danger{color:var(--coral)}.row{display:flex;align-items:center;gap:10px}.spread{justify-content:space-between}.wrap{max-width:1440px;margin:auto}header{position:sticky;top:0;z-index:20;background:rgba(16,21,29,.96);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}.topbar{height:var(--header);padding:0 16px;display:flex;align-items:center;gap:10px}.brand{display:flex;align-items:center;gap:10px;text-align:left;padding:0;flex:1;min-width:0}.mark{width:42px;height:42px;border-radius:15px;display:grid;place-items:center;background:var(--mint);color:#14372f;transform:rotate(-5deg)}.mark svg{width:26px;height:26px;stroke-width:2.4}.brand strong{font-size:21px;letter-spacing:-.7px;display:block;line-height:1.15}.brand small{color:var(--muted);font-size:12px;letter-spacing:.4px}.searchbar{display:flex;align-items:center;gap:8px;padding:0 16px 13px}.searchbar input,.field{background:#111822;border:1px solid var(--line);border-radius:14px;padding:12px 14px;color:var(--text);min-width:0;width:100%}.searchbar input{flex:1}.chips{display:flex;overflow:auto;scrollbar-width:none;gap:8px;padding:12px 16px 14px}.chips::-webkit-scrollbar,.actionbar::-webkit-scrollbar{display:none}.pill{white-space:nowrap;background:var(--surface);border:1px solid var(--line);border-radius:40px;padding:8px 17px;min-height:40px;font-size:14px;font-weight:600}.pill.active{background:var(--mint);color:#102b25;border-color:var(--mint)}
+main{padding-bottom:calc(var(--nav) + env(safe-area-inset-bottom) + 24px);min-height:70vh}.page{padding:20px 16px 12px}.intro{border:1px solid #31483f;background:linear-gradient(125deg,#172d2f,#1c2738 70%);border-radius:24px;padding:24px;position:relative;overflow:hidden;min-height:148px;display:flex;flex-direction:column;justify-content:center;background-position:center;background-size:cover}.intro h1{max-width:340px}.intro p{margin-top:8px;color:#d1e4e1;max-width:460px}.intro .eyebrow{color:var(--mint);font-size:13px;font-weight:700;letter-spacing:1px;margin-bottom:7px}.intro .decoration svg{width:100%;height:100%}.intro .decoration{position:absolute;right:20px;bottom:-28px;color:#7ce8cc;opacity:.13;width:150px;height:150px;transform:rotate(-14deg);pointer-events:none}.heading{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:24px 0 14px}.heading span{font-size:14px;color:var(--muted)}.feed{display:grid;grid-template-columns:minmax(0,1fr);gap:25px 18px}.video-card{min-width:0}.thumbbtn{display:block;padding:0;width:100%;border-radius:18px;overflow:hidden;position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,#253c43,#1b2130)}.thumbbtn img{width:100%;height:100%;object-fit:cover;display:block}.thumbbtn .play{position:absolute;inset:0;display:grid;place-items:center;background:#0000;opacity:0;transition:.2s}.thumbbtn:hover .play,.thumbbtn:focus-visible .play{background:#0005;opacity:1}.play svg{width:48px;height:48px;color:white;fill:#ffffff25}.duration{position:absolute;right:9px;bottom:9px;padding:3px 8px;background:#0b0d13e6;color:white;border:1px solid #ffffff25;border-radius:7px;font-size:13px;font-variant-numeric:tabular-nums}.video-info{display:flex;align-items:flex-start;gap:11px;padding:11px 2px 0}.avatar{position:relative;width:40px;height:40px;border-radius:50%;background:#344b52;color:var(--mint);display:grid;place-items:center;overflow:hidden;flex-shrink:0;font-weight:700}.avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.details{min-width:0;flex:1}.video-title{display:block;text-align:left;padding:0;font-weight:700;font-size:16px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.meta{font-size:13px;color:var(--muted);margin-top:4px}.savebtn{width:39px;height:39px;display:grid;place-items:center;border-radius:12px;flex-shrink:0;color:var(--muted)}.savebtn.on,.action.on{color:var(--mint);background:#20443e}.savebtn.on svg{fill:#7ce8cc33}.status{margin:12px 0;color:var(--muted);font-size:14px;white-space:pre-wrap}.empty{border:1px dashed var(--line);background:var(--surface);border-radius:20px;padding:32px 20px;text-align:center;color:var(--muted);grid-column:1/-1}.empty svg{width:40px;height:40px;color:var(--mint);margin-bottom:10px}.empty h3{color:var(--text);margin-bottom:5px}.empty button{margin-top:16px}.panel{border:1px solid var(--line);background:var(--surface);border-radius:20px;padding:18px;margin:14px 0}.panel h2,.panel h3{margin-bottom:10px}.panel p{margin:7px 0 14px;color:var(--muted);font-size:14px}.field{margin:7px 0 12px}.label{display:block;font-weight:600;font-size:14px}.actions{display:flex;flex-wrap:wrap;gap:9px}.nav{position:fixed;bottom:0;left:0;right:0;z-index:30;background:#171e28f5;border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom));backdrop-filter:blur(18px)}.nav-inner{max-width:760px;margin:auto;display:grid;grid-template-columns:repeat(5,1fr)}.nav button{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;color:var(--muted);font-size:12px;font-weight:600;padding:4px}.nav button .navicon{display:grid;place-items:center;width:46px;height:32px;border-radius:12px}.nav button.active{color:var(--mint)}.nav button.active .navicon{background:#25443f}.nav button svg{width:22px;height:22px}.download-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.download-row img{width:100px;aspect-ratio:16/9;object-fit:cover;border-radius:10px}.download-row:last-child{border:none}.download-row .details{overflow-wrap:anywhere}.download-row .icon{flex-shrink:0}
+ /* Watch view uses one persistent iframe: CSS changes its position for mini playback. */
+#playerDock{z-index:23;background:#090c11;position:sticky;top:calc(var(--header) + env(safe-area-inset-top));max-width:1000px;margin:0 auto;border-radius:0 0 18px 18px;overflow:hidden}.player-frame{aspect-ratio:16/9;background:#090c11}.player-frame iframe,.player-frame video{width:100%;height:100%;display:block;border:none}.mini{position:fixed!important;left:12px;right:12px;bottom:calc(var(--nav) + env(safe-area-inset-bottom) + 5px);top:auto!important;max-width:520px!important;margin-left:auto!important;border:1px solid var(--line);border-radius:16px!important;background:#222c38!important;display:flex;align-items:center;box-shadow:0 12px 30px #0008}.mini .player-frame{width:160px;flex-shrink:0}.mini-controls{display:flex;flex:1;min-width:0;gap:5px;align-items:center;padding:8px}.mini-controls strong{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}.mini-controls .icon{width:34px;height:35px}.mini-controls svg{width:18px;height:18px}.watch-controls{position:absolute;top:7px;right:7px;background:#111b;border-radius:12px;display:flex;gap:3px}.watch-controls button{width:38px;height:38px;display:grid;place-items:center}.watch{max-width:1000px;margin:auto}.watch h1{font-size:23px}.channel{margin:16px 0;display:flex;align-items:center;gap:10px}.actionbar{display:flex;overflow:auto;gap:8px;scrollbar-width:none;padding-bottom:3px}.action{display:flex;align-items:center;gap:8px;white-space:nowrap;background:var(--raised);border:1px solid var(--line);border-radius:12px;min-height:45px;padding:10px 15px;font-size:14px;font-weight:600}.action svg{width:20px;height:20px}.comments summary{cursor:pointer;display:flex;justify-content:space-between;align-items:center;list-style:none;min-height:36px;font-weight:700}.comments summary::-webkit-details-marker{display:none}.comment{padding:12px 0;border-top:1px solid var(--line);display:flex;gap:10px;align-items:flex-start}.comment .avatar{width:32px;height:32px}.comment p{margin:4px 0;color:var(--text);overflow-wrap:anywhere}.toast{position:fixed;z-index:50;bottom:calc(var(--nav) + env(safe-area-inset-bottom) + 16px);left:50%;transform:translateX(-50%);width:min(90vw,480px);border-radius:14px;padding:13px 16px;background:#bceee0;color:#102e28;box-shadow:0 8px 30px #0007;text-align:center;font-weight:600}.with-mini main{padding-bottom:calc(var(--nav) + 120px + env(safe-area-inset-bottom))}.with-mini .toast{bottom:calc(var(--nav) + 110px + env(safe-area-inset-bottom))}.settings{max-width:760px;margin:auto}.file{display:inline-flex;cursor:pointer}.file input{position:absolute;width:1px;height:1px;opacity:0}.file:focus-within{outline:2px solid var(--mint)}.offline{padding:9px 16px;text-align:center;background:#583f33;color:#ffe3d9;font-size:14px}.link{display:inline-block;font-weight:600}
+@media(min-width:640px){.feed{grid-template-columns:repeat(2,minmax(0,1fr))}.page{padding:24px 24px 12px}.topbar,.chips,.searchbar{padding-left:24px;padding-right:24px}.intro{min-height:176px}.watch .feed{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1080px){.feed{grid-template-columns:repeat(3,minmax(0,1fr))}.page{padding:30px 36px 12px}.topbar,.chips,.searchbar{padding-left:36px;padding-right:36px}.intro{min-height:190px}.watch .feed{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* Added download options, progress and offline library; existing visual system retained. */
+dialog{width:min(92vw,460px);max-height:90dvh;overflow:auto;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:0 20px 80px #000b}
+dialog::backdrop{background:#080d15b8;backdrop-filter:blur(4px)}
+dialog h2{margin-bottom:8px}
+dialog p{color:var(--muted);margin:8px 0 15px;font-size:14px}
+.format-options{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0}
+.format-options label{padding:13px;border:1px solid var(--line);border-radius:14px;background:var(--raised);cursor:pointer;display:flex;gap:8px;align-items:center}
+.format-options label:has(input:checked){border-color:var(--mint);background:#20443e;color:var(--mint)}
+input[type=radio]{accent-color:var(--mint)}
+progress{width:100%;height:9px;border:0;border-radius:12px;overflow:hidden;accent-color:var(--mint)}
+progress::-webkit-progress-bar{background:var(--raised);border-radius:12px}progress::-webkit-progress-value{background:var(--mint)}
+.download-tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.download-tools button,.download-tools a{min-height:42px;font-size:13px;padding:7px 12px}
+.download-row .icon{width:43px;height:43px}.download-row .details{min-width:0}.download-row .video-title{overflow-wrap:anywhere}
+#jobPanel{border-color:#45685f}.media-note{font-size:14px;color:var(--muted);margin-top:8px}.player-frame audio{width:100%;max-width:420px}.audio-player{width:100%;height:100%;display:grid;justify-items:center;align-content:center;gap:12px;background:linear-gradient(135deg,#173834,#202a3c);padding:15px}.audio-player svg{width:38px;height:38px;color:var(--mint)}
+.mini .audio-player{gap:0;padding:4px}.mini .audio-player svg{display:none}.mini .audio-player audio{max-width:100%}
+/* Player update: controls live BELOW the embedded player, never over YouTube controls. */
+.watch-controls{position:static;justify-content:flex-end;border-radius:0;background:#191f2b;padding:4px 8px;border-top:1px solid var(--line)}
+.player-toolbar{display:flex;align-items:center;gap:7px;overflow:auto;scrollbar-width:none;padding:8px;background:var(--surface);border-top:1px solid var(--line)}
+.player-toolbar::-webkit-scrollbar{display:none}
+.player-toolbar .small-control{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:40px;min-height:39px;padding:7px 11px;white-space:nowrap;border-radius:12px;background:var(--raised);border:1px solid var(--line);font-size:13px;font-weight:600}
+.player-toolbar .small-control[aria-pressed=true]{background:#20443e;color:var(--mint);border-color:#456c61}
+.player-toolbar .small-control svg{width:18px;height:18px}
+.playback-notice{background:#1c293b;color:var(--muted);font-size:13px;line-height:1.5;padding:8px 13px;overflow-wrap:anywhere}
+.next-countdown{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:11px 12px;background:#203b3b;border-top:1px solid #467169}
+.countdown-number{width:44px;height:44px;border-radius:50%;background:var(--mint);color:#102e28;display:grid;place-items:center;font-weight:800;font-variant-numeric:tabular-nums;font-size:19px;flex-shrink:0}
+.countdown-info{min-width:0;flex:1}.countdown-info strong{font-size:14px;display:block}.countdown-info span{font-size:12px;color:#d5e5e0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.countdown-actions{display:flex;gap:6px}.countdown-actions button{font-size:12px;min-height:38px;border-radius:10px;padding:7px 9px;white-space:nowrap}
+.mini{flex-wrap:wrap}.mini .player-toolbar,.mini .next-countdown,.mini .playback-notice{flex:0 0 100%;width:100%}
+.youtube-dock .player-frame{min-height:200px}.youtube-dock.mini .player-frame{width:200px;min-height:200px;aspect-ratio:1}
+.with-mini main{padding-bottom:calc(var(--nav) + 180px + env(safe-area-inset-bottom))}
+.with-youtube-mini main{padding-bottom:calc(var(--nav) + 280px + env(safe-area-inset-bottom))}
+.with-mini:has(.next-countdown:not([hidden])) main{padding-bottom:calc(var(--nav) + 250px + env(safe-area-inset-bottom))}
+.with-youtube-mini:has(.next-countdown:not([hidden])) main{padding-bottom:calc(var(--nav) + 360px + env(safe-area-inset-bottom))}
+.playback-options{display:grid;gap:13px}.playback-options select{background:#111822;border:1px solid var(--line);border-radius:12px;color:var(--text);padding:11px;font:inherit;width:100%}.playback-options input[type=checkbox]{accent-color:var(--mint);width:19px;height:19px}
+.queue-row{display:flex;align-items:center;gap:12px;border:1px solid var(--line);background:var(--surface);border-radius:15px;padding:13px;grid-column:1/-1}.queue-row button{text-align:left;flex:1;min-width:0;overflow-wrap:anywhere}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+.offline-ready{display:flex;align-items:center;gap:9px;color:var(--mint);font-size:14px;margin:0 0 12px}
+.offline-ready::before{content:"";width:8px;height:8px;background:currentColor;border-radius:50%;flex:none}
+.offline-meter{display:grid;gap:6px;margin:12px 0}
+.offline-meter progress{height:7px}
+.offline-source{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+.offline-source summary{cursor:pointer;font-weight:600;color:var(--mint)}
+.permission{display:flex;align-items:flex-start;gap:10px;font-size:14px;color:var(--text);margin:12px 0}
+.permission input{accent-color:var(--mint);width:20px;height:20px;flex:none}
+.offline-tag{color:var(--mint);font-weight:600;font-size:12px}
+.offline-shortcut{margin:12px 0 4px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px;border:1px solid #38534e;border-radius:15px;background:var(--surface)}
+.offline-shortcut button{flex:none}
+
+/* V8: personal appearance is stored locally; the video cards stay unchanged. */
+body{isolation:isolate;min-height:100dvh}
+#appWallpaper{position:fixed;inset:0;z-index:-1;pointer-events:none;background-position:center;background-size:cover;background-repeat:no-repeat}
+#appWallpaper::after{content:"";position:absolute;inset:0;background:rgba(16,21,29,var(--wall-dim,.65))}
+body.has-wallpaper .video-card .details{background:#10151d88;border-radius:12px;padding:8px}
+.brand .mark.custom-mark{transform:none;overflow:hidden;background:#17232b}
+.custom-mark img{width:100%;height:100%;object-fit:cover;display:block}
+.appearance-preview{position:relative;display:flex;align-items:center;gap:13px;min-height:136px;padding:18px;border:1px solid var(--line);border-radius:17px;background:#141d29 center/cover;overflow:hidden;isolation:isolate;margin:12px 0}
+.appearance-preview::before{content:"";position:absolute;inset:0;background:rgba(16,21,29,var(--wall-dim,.65));z-index:-1}
+.appearance-preview img{width:60px;height:60px;border-radius:18px;object-fit:cover;background:var(--mint)}
+.appearance-controls{display:grid;gap:13px}
+.appearance-control{padding-top:12px;border-top:1px solid var(--line)}
+.appearance-control h3{margin-bottom:5px}
+.appearance-control .actions{margin:8px 0}
+#wallDim{width:100%;accent-color:var(--mint)}
+.appearance-control .file{cursor:pointer}
+#appearanceStatus{min-height:1.5em;color:var(--mint)}
+#backgroundPlayHelp{border-color:#45685f}
+.player-toolbar #audioMode{border-color:#477e71;color:var(--mint)}
+
+/* V9: compact browsing dock. No YouTube iframe is hidden while playing;
+   the embed is removed on minimize and restored at its saved position. */
+.mini.youtube-dock{min-height:58px;max-width:520px!important;flex-wrap:nowrap;padding:2px 4px}
+.mini.youtube-dock .player-frame,.mini.youtube-dock .player-toolbar,.mini.youtube-dock .next-countdown,.mini.youtube-dock .playback-notice{display:none}
+.mini.youtube-dock .mini-controls{padding:8px 6px;gap:8px}
+.mini .mini-caption{display:flex;flex-direction:column;flex:1;min-width:0;text-align:left;padding:0}
+.mini-caption strong{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mini-caption small{font-size:11px;color:var(--mint)}
+.with-youtube-mini main,.with-youtube-mini:has(.next-countdown:not([hidden])) main{padding-bottom:calc(var(--nav) + 78px + env(safe-area-inset-bottom))}
+.mini:not(.youtube-dock) .player-frame{width:110px}
+.mini:not(.youtube-dock) .player-toolbar{padding:4px 8px}
+.mini:not(.youtube-dock) .player-toolbar .small-control{min-height:34px}
+.with-mini:not(.with-youtube-mini) main{padding-bottom:calc(var(--nav) + 156px + env(safe-area-inset-bottom))}
+.with-mini:not(.with-youtube-mini):has(.next-countdown:not([hidden])) main{padding-bottom:calc(var(--nav) + 238px + env(safe-area-inset-bottom))}
+#searchForm input{min-width:0}
+@media(max-width:639px){.page{padding:16px 12px 12px}.topbar{padding-left:12px;padding-right:12px}#searchForm{padding:0 12px 10px}.heading{margin:18px 0 12px}.intro{padding:19px;min-height:132px}.mini{left:8px;right:8px}}
+</style>
+</head>
+<body>
+<div id="appWallpaper" aria-hidden="true" hidden></div>
+<header>
+ <div class="topbar wrap">
+  <button class="brand" data-nav="home" aria-label="VynaaKH Home"><span class="mark" id="brandMark" data-icon="wave"></span><span><strong>VynaaKH</strong><small>តន្ត្រី & វីដេអូ</small></span></button>
+  <button class="icon" data-nav="search" aria-label="Search" data-icon="search"></button>
+  <button class="icon" data-nav="settings" aria-label="Settings" data-icon="settings"></button>
+ </div>
+ <form class="searchbar wrap" id="searchForm" hidden><input id="searchInput" type="search" autocomplete="off" placeholder="ស្វែងរកវីដេអូ · Search videos" aria-label="Search videos"><button class="icon" type="submit" aria-label="Submit search" data-icon="search"></button></form>
+ <div id="categories" class="chips wrap" aria-label="Video categories"></div>
+ <div id="offline" class="offline" hidden>Offline · <button data-nav="downloads" style="color:var(--mint);text-decoration:underline">បើក Downloads</button></div>
+</header>
+<div id="playerDock" hidden>
+ <div id="playerFrame" class="player-frame"></div>
+ <div id="watchControls" class="watch-controls"><button id="minimize" aria-label="Minimize player" data-icon="minimize"></button><button id="closeWatch" aria-label="Close player" data-icon="close"></button></div>
+ <div id="miniControls" class="mini-controls" hidden><button id="resumeMini" class="mini-caption" aria-label="បន្តមើលវីដេអូ"><strong id="miniTitle"></strong><small id="miniHint">បន្តមើល</small></button><button class="icon" id="expand" aria-label="Expand player" data-icon="expand"></button><button class="icon" id="closeMini" aria-label="Close player" data-icon="close"></button></div>
+ <div class="player-toolbar" id="playbackToolbar">
+  <button class="small-control" id="previousTrack" aria-label="Previous track"><span data-icon="previous"></span></button>
+  <button class="small-control" id="nextTrack" aria-label="Next track"><span data-icon="next"></span></button>
+  <button class="small-control" id="autoToggle" aria-pressed="true">Autoplay on</button>
+  <button class="small-control" id="resumePlayback" hidden><span data-icon="play"></span> Play</button>
+  <button class="small-control" id="audioMode" hidden aria-pressed="false"><span data-icon="headphones"></span><span id="audioModeLabel">Audio mode</span></button>
+  <button class="small-control" id="pictureInPicture" hidden><span data-icon="pip"></span> PiP</button>
+ </div>
+ <div id="playbackNotice" class="playback-notice" role="status" hidden></div>
+ <div id="nextCountdown" class="next-countdown" hidden>
+  <span class="countdown-number" id="countdownSeconds">5</span>
+  <div class="countdown-info"><strong id="countdownLabel">បទបន្ទាប់ · Up next</strong><span id="countdownTitle"></span></div>
+  <div class="countdown-actions"><button class="secondary" id="cancelCountdown">Cancel</button><button class="primary" id="playNextNow">Play now</button></div>
+ </div>
+</div>
+<main class="wrap">
+ <section id="home" class="page">
+  <div id="intro" class="intro"><span class="eyebrow">VYNAAKH MUSIC</span><h1>តន្ត្រីដែលអ្នកស្រឡាញ់</h1><p>Explore your music, discover new videos and build your own collection.</p><span class="decoration" data-icon="wave"></span></div>
+  <div class="offline-shortcut"><div><strong>មើលដោយគ្មានអ៊ីនធឺណិត</strong><div class="meta" id="homeOfflineCount">0 files · Offline library</div></div><button class="secondary" data-nav="downloads">Downloads</button></div><div class="heading"><h2 id="homeTitle">បទចម្រៀងរបស់អ្នក</h2><span id="homeCount"></span></div>
+  <p id="homeStatus" class="status" role="status"></p><div id="homeFeed" class="feed"></div>
+ </section>
+ <section id="search" class="page" hidden><div class="heading"><h1>ស្វែងរក · Search</h1></div><div id="searchStatus" class="status" role="status">Enter a keyword above to discover videos.</div><div id="searchFeed" class="feed"></div><button id="more" class="secondary" hidden style="margin:24px auto;display:flex">Load more</button></section>
+ <section id="saved" class="page" hidden><div class="heading"><h1>វីដេអូដែលបានរក្សាទុក</h1><span id="savedCount"></span></div><input id="savedFilter" class="field" type="search" placeholder="Filter saved videos…" aria-label="Filter saved videos"><div id="savedFeed" class="feed"></div></section>
+ <section id="downloads" class="page" hidden>
+  <div class="heading"><h1>Downloads · Offline</h1></div><div class="offline-ready" id="shellStatus" role="status">កំពុងរៀបចំ Offline…</div>
+  <div class="panel" id="jobPanel" hidden><div class="row spread"><h3 id="jobTitle">កំពុងទាញយក</h3><button id="cancelDownload" class="secondary danger">Cancel</button></div><progress id="jobProgress" max="100" aria-label="Download progress"></progress><p id="jobStatus" role="status" aria-live="polite"></p></div>
+  <div class="panel"><div class="row spread"><h3>វីដេអូ និងតន្ត្រី Offline</h3><span class="small muted" id="storageCount">0 files</span></div><p>ចាក់វីដេអូ និង MP3 ដែលបានរក្សាទុក ទោះគ្មានអ៊ីនធឺណិត។ ឯកសារស្ថិតក្នុងឧបករណ៍នេះ។</p><div class="actions"><label class="primary file"><span data-icon="upload"></span> Import media<input type="file" id="importFiles" accept="video/*,audio/*,.mp4,.mp3,.m4a,.webm" multiple></label><button id="keepStorage" class="secondary">Keep offline files</button></div><div class="offline-meter"><span class="meta" id="quotaStatus">Device storage</span><progress id="quotaBar" max="100" value="0" hidden aria-label="Browser storage usage"></progress></div><p id="importStatus" role="status"></p><input class="field" id="localFilter" type="search" placeholder="ស្វែងរកឯកសារ Offline…" aria-label="Filter offline files"><div id="localFiles"></div></div>
+  <div class="panel"><h3>បន្ថែមពីតំណឯកសារ · Direct media</h3><p>បញ្ចូលតំណ HTTPS ទៅឯកសារ MP4 ឬ MP3 ដែលអ្នកមានសិទ្ធិរក្សាទុក (មិនមែនតំណ YouTube)។</p><label for="directURL" class="label">File URL</label><input class="field" type="url" id="directURL" placeholder="https://…/video.mp4"><label class="label" for="directTitle">ឈ្មោះឯកសារ</label><input class="field" id="directTitle" placeholder="Video title"><label class="label" for="directFormat">Format</label><select id="directFormat" class="field"><option value="mp4">MP4 · Video</option><option value="mp3">MP3 · Audio</option></select><label class="permission"><input id="directPermission" type="checkbox">ខ្ញុំមានសិទ្ធិទាញយក និងរក្សាទុកឯកសារនេះ</label><div class="actions"><button class="primary" id="directSave">Save Offline</button><button class="secondary" id="demoSave">Test offline · MP4</button></div><p class="media-note">Test offline ប្រើវីដេអូគំរូខ្លីរបស់ VynaaKH មិនមែន YouTube ទេ។</p></div>
+  <div class="panel"><h3>Download links</h3><p>តំណទាញយកពីសេវាកម្មដែលមានសិទ្ធិ។ បើមិនអាច Save Offline បាន សូមចុច Open file ដើម្បីទាញយកតាម Browser រួច Import ចូលវិញ។</p><div id="downloadList"></div></div>
+ </section>
+ <section id="settings" class="page settings" hidden>
+  <h1>ការកំណត់ · Settings</h1>
+  <div class="panel" id="appearancePanel">
+   <h2>រូបរាងកម្មវិធី · Appearance</h2>
+   <div class="appearance-preview" id="appearancePreview"><img id="brandPreview" src="icon-192.png" alt="រូបតំណាង"><div><strong>VynaaKH</strong><p>តន្ត្រី &amp; វីដេអូ</p></div></div>
+   <div class="appearance-controls">
+    <div class="appearance-control"><h3>រូបផ្ទៃខាងក្រោយ</h3><p>ជ្រើសរូបពីទូរសព្ទ ដើម្បីដាក់នៅពីក្រោយផ្ទាំងកម្មវិធីទាំងមូល។</p><div class="actions"><label class="primary file"><span data-icon="upload"></span> ជ្រើសរូបផ្ទៃក្រោយ<input id="wallFile" type="file" accept="image/*"></label><button class="secondary" id="resetWall">ដាក់ដូចដើម</button></div><label class="label" for="wallDim">កម្រិតងងឹត <output id="wallDimValue">65%</output></label><input type="range" id="wallDim" min="35" max="90" step="5" value="65"></div>
+    <div class="appearance-control"><h3>រូបតំណាងកម្មវិធី</h3><p>ផ្លាស់ប្ដូររូប Logo ក្នុង VynaaKH និងរូបតំណាងផ្ទាំង Browser។</p><div class="actions"><label class="primary file"><span data-icon="upload"></span> ជ្រើសរូប Logo<input id="brandFile" type="file" accept="image/*"></label><button class="secondary" id="resetBrand">ដាក់ដូចដើម</button></div><div class="actions" id="iconExports" hidden><button class="secondary" id="exportIcon192">PNG 192</button><button class="secondary" id="exportIcon512">PNG 512</button><button class="secondary" id="exportMaskable">PNG Maskable</button></div><p class="media-note">រូបតំណាងនៅលើ Home Screen របស់អេបដែលបានដំឡើងរួច មិនផ្លាស់ប្ដូរភ្លាមទេ។ សម្រាប់អ្នកគ្រប់គ្រង៖ អាចទាញយក PNG ទាំងបី ហើយជំនួស icon files នៅ Netlify រួចដំឡើងអេបឡើងវិញ។</p></div>
+   </div><p class="media-note">រូបដែលជ្រើសត្រូវបានរក្សាទុកក្នុងឧបករណ៍នេះ មិនផ្ញើទៅ Server ទេ។</p><p id="appearanceStatus" role="status" aria-live="polite"></p>
+  </div>
+  <div class="panel" id="backgroundPlayHelp"><h2>ស្តាប់នៅផ្ទៃក្រោយ</h2><p>សម្រាប់ MP4/MP3 ដែលអ្នកមានសិទ្ធិ និងបាន Import ឬរក្សាទុកក្នុង Downloads៖ ចាក់ឯកសារ រួចចុច «ស្តាប់សំឡេង»។ បន្ទាប់មកអាចប្តូរទៅកម្មវិធីផ្សេង ឬចាក់សោអេក្រង់ ប្រសិនបើទូរសព្ទអនុញ្ញាត។</p><div class="actions"><button class="primary" data-nav="downloads"><span data-icon="headphones"></span> បើកឯកសារ Offline</button><button class="secondary" id="jumpPlayback">កំណត់ការចាក់សំឡេង</button></div><p class="media-note">មិនគាំទ្រការចាក់ YouTube នៅផ្ទៃក្រោយ។ កុំបិទកម្មវិធីទាំងស្រុង ឬ Force stop។</p></div>
+  <div class="panel"><h2>Membership · សមាជិក</h2><p id="memberStatus" role="status">Checking…</p><div class="actions"><button class="secondary" id="memberLogout">Sign out · ចាកចេញ</button><a class="secondary" id="ownerAdminLink" href="https://vynaakh-v9.onrender.com/license/admin" target="_blank" rel="noopener">Owner Admin</a></div><p class="media-note">សិទ្ធិ Offline អតិបរមា 24 ម៉ោងចាប់ពីការផ្ទៀងផ្ទាត់ចុងក្រោយ និងមិនលើសថ្ងៃផុតកំណត់ Key។</p></div>
+  <div class="panel"><h2>YouTube Data API v3</h2><p>Enter your own browser-restricted API key. It stays in localStorage on this device and is sent to Google when you search.</p><label for="keyInput" class="label">API key</label><input class="field" id="keyInput" type="password" autocomplete="off" spellcheck="false" placeholder="Paste your API key"><div class="actions"><button id="saveKey" class="primary">Save API key</button><button id="clearKey" class="secondary danger">Remove key</button><button id="showKey" class="secondary">Show</button></div><p id="keyStatus" role="status"></p><a class="link" href="https://console.cloud.google.com/apis/library/youtube.googleapis.com" target="_blank" rel="noopener">Enable YouTube Data API v3</a><p>Restrict the key to YouTube Data API v3 and your Netlify domain (HTTP referrers). A browser-stored key is visible to the person using that browser; do not use a private server key.</p></div>
+  <div class="panel"><h2>Download integration</h2><p>ភ្ជាប់ VynaaKH Backend API ដែលអ្នកបាន Deploy លើ Render។ វាផ្តល់ MP4/MP3 សម្រាប់វីដេអូដែលមានសិទ្ធិទាញយក។</p><label class="label" for="endpoint">HTTPS endpoint</label><input id="endpoint" class="field" type="url" placeholder="https://vynaakh-v9.onrender.com/download"><div class="actions"><button id="saveEndpoint" class="primary">Save endpoint</button><button id="testEndpoint" class="secondary">Test connection</button></div><p id="endpointStatus" role="status"></p><p>API របស់អ្នកត្រូវអនុញ្ញាត CORS សម្រាប់ domain វេបសាយថ្មី។ គ្មាន URL ពិតប្រាកដរហូតទាល់តែអ្នក Deploy Backend រួច។</p></div>
+  <div class="panel" id="playbackSettings"><h2>Playback · ការចាក់បទ</h2><div class="playback-options">
+  <label class="row"><input type="checkbox" id="autoEnabled" checked> Autoplay បទបន្ទាប់ដោយស្វ័យប្រវត្តិ</label>
+  <label class="label" for="autoDelay">ពេលរាប់ថយក្រោយ · Countdown</label><select id="autoDelay"><option value="3">3 វិនាទី</option><option value="5" selected>5 វិនាទី</option><option value="10">10 វិនាទី</option><option value="15">15 វិនាទី</option></select>
+  <label class="label" for="endMode">ពេលបទចប់</label><select id="endMode"><option value="next">ចាក់បទបន្ទាប់ · Next</option><option value="repeat">ចាក់បទដដែលម្ដងទៀត · Repeat one</option><option value="loop">ចាក់បន្តជុំវិញបញ្ជី · Loop queue</option></select>
+  <label class="row"><input type="checkbox" id="preferAudio"> បើកស្តាប់សំឡេងជាមុនសម្រាប់វីដេអូ Offline</label>
+  <p class="media-note">Background Audio និង PiP សម្រាប់ឯកសារ MP4/MP3 ដែលបានរក្សាទុកប៉ុណ្ណោះ។ Browser និងប្រព័ន្ធទូរសព្ទជាអ្នកកំណត់ថាតើចាក់បានពេលចាក់សោអេក្រង់ឬចេញពីកម្មវិធី។ វីដេអូ YouTube ត្រូវការកម្មវិធីដែលមើលឃើញ និងគោរពលក្ខខណ្ឌ YouTube។</p>
+  </div></div>
+  <div class="panel"><h2>រូបភាព · Cover image</h2><p>Personalize your VynaaKH home cover. Stored on this device.</p><div class="actions"><label class="secondary file">Choose image<input id="coverFile" type="file" accept="image/*"></label><button id="resetCover" class="secondary">Reset cover</button></div></div>
+  <div class="panel"><h2>Install on your phone</h2><p>Android Chrome: open the browser menu and choose Add to Home screen, if available. iOS Safari: Share, then Add to Home Screen. The installable app saves its interface after the first successful online visit. Downloaded/imported files can then play offline. YouTube search and streaming still require internet.</p><button class="secondary" id="installButton" hidden>Install app</button></div>
+ </section>
+ <section id="watch" class="page watch" hidden>
+  <h1 id="watchTitle"></h1><p id="watchMeta" class="meta"></p>
+  <div class="channel" id="watchChannel"></div>
+  <div class="actionbar" id="watchActions"></div>
+  <p class="status" id="watchStatus" role="status"></p>
+  <div class="heading"><h2>រឿងបន្ទាប់ · Up next</h2></div><div class="feed" id="relatedFeed"></div>
+  <details class="panel comments" id="comments"><summary><span>មតិយោបល់ · Comments <span id="commentCount" class="muted"></span></span><span data-icon="chevron"></span></summary><div id="commentFeed" class="status"></div></details>
+  <details class="panel"><summary>Description</summary><p id="description" style="white-space:pre-wrap"></p></details>
+ </section>
+</main>
+<nav class="nav" aria-label="Main navigation"><div class="nav-inner">
+ <button data-nav="home"><span class="navicon" data-icon="home"></span>Home</button>
+ <button data-nav="search"><span class="navicon" data-icon="search"></span>Search</button>
+ <button data-nav="saved"><span class="navicon" data-icon="bookmark"></span>Saved</button>
+ <button data-nav="downloads"><span class="navicon" data-icon="download"></span>Downloads</button>
+ <button data-nav="settings"><span class="navicon" data-icon="settings"></span>Settings</button>
+</div></nav>
+<dialog id="downloadDialog" aria-labelledby="downloadDialogTitle">
+ <div class="row spread"><h2 id="downloadDialogTitle">ទាញយក · Download</h2><button id="closeDownloadDialog" class="icon" data-icon="close" aria-label="Close download options"></button></div>
+ <p id="downloadVideoTitle"></p>
+ <div class="format-options"><label><input type="radio" name="mediaFormat" value="mp4" checked> MP4 · Video</label><label><input type="radio" name="mediaFormat" value="mp3"> MP3 · Audio</label></div>
+ <label class="permission"><input type="checkbox" id="downloadPermission">ខ្ញុំមានសិទ្ធិទាញយក និងរក្សាទុកវីដេអូនេះ។</label><p id="downloadHint" role="status"></p><details class="offline-source"><summary>ប្រភពឯកសារផ្ទាល់ខ្លួន</summary><p>ប្រើតំណ HTTPS ទៅ MP4/MP3 ដែលមានសិទ្ធិ ឬ Import ឯកសារពីទូរស័ព្ទ។</p><input id="watchDirectURL" type="url" class="field" placeholder="https://…/file.mp4" aria-label="Authorized media file URL"><div class="actions"><label class="secondary file">Import file<input id="watchImport" type="file" accept="video/*,audio/*,.mp4,.mp3,.m4a,.webm"></label><button id="dialogSettings" class="secondary">API Settings</button></div></details>
+ <div class="actions"><button id="startOfflineDownload" class="primary">Save Offline</button><button id="startLinkDownload" class="secondary">Get file link</button></div>
+</dialog>
+<div id="toast" class="toast" role="status" hidden></div>
+<script>
+'use strict';
+// 1. Helpers and browser-local state. External metadata is inserted with textContent.
+const $=id=>document.getElementById(id);
+const icons={wave:'<path d="M3 12h2l3-7 4 14 4-14 3 7h2"/>',home:'<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>',search:'<circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/>',settings:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5.1 5.1l2.1 2.1m9.6 9.6 2.1 2.1M5.1 18.9l2.1-2.1m9.6-9.6 2.1-2.1"/><circle cx="12" cy="12" r="8"/>',bookmark:'<path d="M6 4h12v17l-6-4-6 4z"/>',download:'<path d="M12 3v13m-5-5 5 5 5-5M4 17v4h16v-4"/>',upload:'<path d="M12 17V4m-5 5 5-5 5 5M4 17v4h16v-4"/>',like:'<path d="M7 10v11H3V10zm0 0 5-8 3 1v6h5l1 2-2 10H7"/>',share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m9 10 6-3m-6 7 6 3"/>',close:'<path d="m6 6 12 12M6 18 18 6"/>',minimize:'<path d="M4 8v12h16M9 6h11v9M20 6 9 17"/>',expand:'<path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/>',chevron:'<path d="m6 9 6 6 6-6"/>',play:'<path d="m9 5 12 7-12 7z"/>',trash:'<path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/>',video:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/>'};
+function icon(name){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+(icons[name]||icons.video)+'</svg>'}
+icons.next='<path d="m5 5 12 7-12 7zM19 5v14"/>';icons.previous='<path d="m19 5-12 7 12 7zM5 5v14"/>';icons.headphones='<path d="M3 14v-2a9 9 0 0 1 18 0v2M3 14h4v6H3zm14 0h4v6h-4z"/>';icons.pip='<rect x="3" y="4" width="18" height="16" rx="2"/><rect x="12" y="11" width="7" height="6" rx="1"/>';
+document.querySelectorAll('[data-icon]').forEach(n=>n.innerHTML=icon(n.dataset.icon));
+function el(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n}
+function btn(label,ico,fn,cls='secondary'){const b=el('button',cls);if(ico)b.innerHTML=icon(ico);if(label)b.append(document.createTextNode(label));b.onclick=fn;return b}
+const storage={read(k,f){try{return JSON.parse(localStorage.getItem('vynaa3:'+k))??f}catch{return f}},write(k,v){try{localStorage.setItem('vynaa3:'+k,JSON.stringify(v));return true}catch{toast('Storage is full or disabled.');return false}}};
+let key=storage.read('apiKey',''),endpoint=storage.read('endpoint',window.VynaaMembership?.backend?window.VynaaMembership.backend+'/download':''),saved=storage.read('saved',[]),likes=storage.read('likes',[]),downloads=storage.read('downloads',[]),homeVideos=[],results=[],activeVideo=null,tab='home',lastTab='home',category='All',searchToken=0,homeToken=0,moreToken='',timer,toastTimer,installEvent,localURL,db;
+let downloadChoice=null, activeJob=null, localBySource=new Map(), localRenderVersion=0;
+// Persistent user preferences; the existing vynaa3 data namespace remains unchanged.
+let autoplayEnabled=storage.read('autoplayEnabled',true)!==false;
+let countdownDelay=Number(storage.read('countdownDelay',5));if(![3,5,10,15].includes(countdownDelay))countdownDelay=5;
+let endMode=storage.read('endMode','next');if(!['next','repeat','loop'].includes(endMode))endMode='next';
+let preferAudio=storage.read('preferAudio',false)===true;
+let queue=[],localQueue=[],pendingNext=null,countdownTimer=null,countdownDeadline=0;
+let nativeMedia=null,ytPlayer=null,ytReady=false,ytApiPromise=null,playerGeneration=0,parkedYoutube=null;
+
+const ids=["_cwiRF4d6vo","QGBSselwWJw","Aj3MrICwlko","Knv06QMR8Rk","VRwJm2IPhMA","vvyKBqrKeG4","lWb9XhvE_C0","X7OUf6EOCzY","WHnSSb48zT0","U2ewzvGQIkE","gRd-q5kkssE","ShyzsUVRmpM","qtawiZdkwgM","pDILp42cz1U","d3zs1PtyXtQ","8oLi5b4w4PQ","14hR28X-zuk","R-0zT4HDFag","dTJsnUgQUpM","txNT99BT9jA","4puXNtbfLFw","y39FqRYa87Y","Ou4Zm4sVJL0","G2MgvwjZiKY","NiV7nYMOOAc","Hc7lW7VccVw","uVsy7Q7qr8s","yMINha31-uw","To9ynv7wFQc","qeZlRV5n-a8","2WBYmvut5Pk","gKVL3dD1rks","ZfG2p2gqHqE","KLpT7IwgWJM","ehVLxvOhgtA","u0JO4_op7-I","rHmnShWW848","YVs8xkJoKtI","LtFn6CT1xlI","9BgL-LAZ48s","35VYzWJLh7k","kXYPVWpuh3I","oEmus501E5Y","Kg_Z1oGvQD4","B7GYnR7leSQ","l9eamXYBd2A","Ktamu4sqTuU","mSg22Hy6PdA","HZ05yvm4Yus","rfB53yFmrmk","UJhJHmeRvVI","0KZ2J4uCQWg","rtqWyfJsFfI","rp-lfzlegpM","c4eLu4mHHH4","PTQKCs8Ysvw","9WhH8jPFO7M","7lGdWUppP44","AfZWHTpDGsA","z4lnJ-utPZ0","FtvnYYThExA","jX5r5dMXbL8","rayPbvf0Sgw","5D0qcAFnqLQ","C3ahBXzq6f4","KhYSeVWv5-8","Von92zy6cJQ","h3hLQAeJylo","BF-eM-rvEWY","so71oYItr7U","6t2dOkaCYbI","NpdTmurOXvk"];
+const seed=ids.map((id,i)=>({id,title:'បទចម្រៀង '+(i+1),channel:'VynaaKH collection',thumb:'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg',category:'10'}));
+homeVideos=seed.slice();
+function toast(s){$('toast').textContent=s;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,3300)}
+function validURL(s){try{const u=new URL(s);return u.protocol==='https:'?u.href:''}catch{return ''}}
+function watchURL(v){return 'https://www.youtube.com/watch?v='+encodeURIComponent(v.id)}
+function count(v){return v==null?'':Intl.NumberFormat('en',{notation:'compact',maximumFractionDigits:1}).format(Number(v))}
+function date(s){if(!s)return '';const d=new Date(s);return isNaN(d)?'':d.toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'})}
+function duration(s){if(!s)return '';const m=s.match(/^PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/);if(!m)return '';const h=+m[1]||0,mm=+m[2]||0,ss=+m[3]||0;return(h?h+':'+String(mm).padStart(2,'0'):mm)+':'+String(ss).padStart(2,'0')}
+function image(src,alt=''){let n=el('img');n.alt=alt;n.loading='lazy';n.decoding='async';if(validURL(src))n.src=src;n.onerror=()=>{n.hidden=true};return n}
+function avatar(v){let n=el('span','avatar',(v.channel||'?').slice(0,1).toUpperCase());if(v.avatar)n.append(image(v.avatar));return n}
+function empty(target,title,desc,action){target.replaceChildren();const n=el('div','empty');n.innerHTML=icon('video');n.append(el('h3','',title),el('p','',desc));if(action)n.append(btn(action[0],null,action[1],'primary'));target.append(n)}
+function isSaved(v){return saved.some(x=>x.id===v.id)}
+function toggleSave(v){if(v.local)return;const next=isSaved(v)?saved.filter(x=>x.id!==v.id):[v,...saved];if(storage.write('saved',next)){saved=next;toast(isSaved(v)?'Saved to your library':'Removed from saved');refreshLists();if(activeVideo)renderWatchActions()}}
+function card(v){const a=el('article','video-card'),t=btn('',null,()=>play(v),'thumbbtn');t.setAttribute('aria-label','Play '+v.title);t.append(image(v.thumb),el('span','play'));t.lastChild.innerHTML=icon('play');if(v.duration)t.append(el('span','duration',v.duration));const info=el('div','video-info'),d=el('div','details'),title=btn(v.title,null,()=>play(v),'video-title');d.append(title,el('div','meta',[v.channel,v.views!=null?count(v.views)+' views':'',date(v.published)].filter(Boolean).join(' · ')));const save=btn('', 'bookmark',()=>toggleSave(v),'savebtn'+(isSaved(v)?' on':''));save.setAttribute('aria-label',isSaved(v)?'Remove saved video':'Save video');save.setAttribute('aria-pressed',String(isSaved(v)));info.append(avatar(v),d,save);a.append(t,info);return a}
+function feed(target,list){const frag=document.createDocumentFragment();list.forEach(v=>frag.append(card(v)));target.replaceChildren(frag)}
+function refreshLists(){const list=category==='All'?homeVideos:category==='Music'?homeVideos.filter(v=>v.category==='10'):homeVideos.filter(v=>v.category===catId[category]);$('homeCount').textContent=list.length+' videos';list.length?feed($('homeFeed'),list):empty($('homeFeed'),'No videos yet','Choose another category or search with your API key.',['Search',()=>navigate('search')]);if(results.length)feed($('searchFeed'),results);renderSaved();if(activeVideo&&!activeVideo.local)renderRelated()}
+function renderSaved(){const q=$('savedFilter').value.trim().toLowerCase(),list=saved.filter(v=>(v.title+' '+v.channel).toLowerCase().includes(q));$('savedCount').textContent=saved.length+' saved';list.length?feed($('savedFeed'),list):empty($('savedFeed'),q?'No matches':'Your library is empty',q?'Try another search.':'Tap the bookmark icon on any video to save it.',['Explore',()=>navigate('home')])}
+const catId={Music:'10',Comedy:'23',Gaming:'20',News:'25'};
+function renderChips(){$('categories').replaceChildren();['All','Music','Comedy','Gaming','News','Saved'].forEach(c=>{let b=btn(c,null,()=>chooseCategory(c),'pill'+(category===c?' active':''));b.setAttribute('aria-pressed',String(category===c));$('categories').append(b)})}
+function navigate(next){if(next==='watch'&&!activeVideo)return;
+ if(next!=='watch'&&tab==='watch'&&activeVideo&&!activeVideo.local)parkYoutube();
+if(next!=='watch'){lastTab=next;tab=next}else tab='watch';document.querySelectorAll('main>.page').forEach(p=>p.hidden=p.id!==tab);document.querySelectorAll('.nav [data-nav]').forEach(b=>{const on=b.dataset.nav===tab||(tab==='watch'&&b.dataset.nav===lastTab);b.classList.toggle('active',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});$('searchForm').hidden=tab!=='search';$('categories').hidden=tab!=='home';updateDock();if(tab==='watch'&&parkedYoutube&&activeVideo&&!activeVideo.local)restoreYoutube();window.scrollTo({top:0,behavior:'instant'});if(tab==='saved')renderSaved();if(tab==='downloads'){renderDownloads();renderLocal()}if(tab==='settings'){$('keyInput').value=key;$('endpoint').value=endpoint}}
+document.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>navigate(b.dataset.nav));
+function chooseCategory(c){if(c==='Saved'){navigate('saved');return}category=c;renderChips();$('homeTitle').textContent=c==='All'?'បទចម្រៀងរបស់អ្នក':c;loadHome()}
+$('savedFilter').oninput=renderSaved;
+// 2. YouTube Data API v3. Search is debounced; details and avatars are batched.
+async function api(resource,params){if(!key)throw Error('Add your YouTube API key in Settings.');const u=new URL('https://www.googleapis.com/youtube/v3/'+resource);Object.entries(params).forEach(([k,v])=>u.searchParams.set(k,v));u.searchParams.set('key',key);const res=await fetch(u);let data=await res.json();if(!res.ok)throw Error(data.error?.message||'YouTube API error');return data}
+function normalize(x){const s=x.snippet||{};return{id:typeof x.id==='string'?x.id:x.id.videoId,title:s.title||'Untitled video',channel:s.channelTitle||'',channelId:s.channelId,thumb:s.thumbnails?.high?.url||s.thumbnails?.medium?.url||s.thumbnails?.default?.url,published:s.publishedAt,description:s.description,category:s.categoryId,duration:duration(x.contentDetails?.duration),views:x.statistics?.viewCount,comments:x.statistics?.commentCount}}
+async function avatars(videos){const channelIds=[...new Set(videos.map(v=>v.channelId).filter(Boolean))];if(!channelIds.length)return videos;try{const map={};for(let i=0;i<channelIds.length;i+=50){let d=await api('channels',{part:'snippet',id:channelIds.slice(i,i+50).join(',')});d.items?.forEach(c=>map[c.id]=c.snippet?.thumbnails?.default?.url)}return videos.map(v=>({...v,avatar:map[v.channelId]}))}catch{return videos}}
+async function getDetails(videoIds){let items=[];for(let i=0;i<videoIds.length;i+=50){let d=await api('videos',{part:'snippet,contentDetails,statistics',id:videoIds.slice(i,i+50).join(',')});items.push(...(d.items||[]).map(normalize))}const map=new Map(items.map(v=>[v.id,v]));return avatars(videoIds.map(id=>map.get(id)).filter(Boolean))}
+async function loadHome(){const token=++homeToken;const selected=category;const status=$('homeStatus');homeVideos=seed.slice();refreshLists();if(!key){status.textContent=selected==='All'||selected==='Music'?'Add your API key in Settings to load real video titles, durations and channel details.':'Add an API key to browse this category.';return}status.textContent='Loading videos…';try{let list;if(selected==='All'||selected==='Music'){const fetched=await getDetails(ids);let map=new Map(fetched.map(v=>[v.id,v]));list=seed.map(v=>map.get(v.id)||v)}else{const d=await api('videos',{part:'snippet,contentDetails,statistics',chart:'mostPopular',regionCode:'KH',videoCategoryId:catId[selected],maxResults:'24'});list=await avatars((d.items||[]).map(normalize))}if(token!==homeToken)return;homeVideos=list;status.textContent='';refreshLists()}catch(e){if(token===homeToken)status.textContent='Could not load details: '+e.message}}
+async function searchVideos(append=false){clearTimeout(timer);const q=$('searchInput').value.trim(),token=++searchToken;if(!append){results=[];moreToken='';$('searchFeed').replaceChildren();$('more').hidden=true}if(!q){$('searchStatus').textContent='Enter a keyword to discover videos.';return}if(!key){$('searchStatus').textContent='Add an API key to search within VynaaKH.';empty($('searchFeed'),'Connect YouTube','Save your YouTube Data API v3 key in Settings.',['Open settings',()=>navigate('settings')]);return}$('searchStatus').textContent='Searching…';$('more').disabled=true;try{const params={part:'snippet',type:'video',q,maxResults:'24',videoEmbeddable:'true'};if(append&&moreToken)params.pageToken=moreToken;const d=await api('search',params);let raw=(d.items||[]).map(normalize);let enriched;try{enriched=await getDetails(raw.map(v=>v.id))}catch{enriched=raw}if(token!==searchToken)return;const map=new Map(enriched.map(v=>[v.id,v]));let page=raw.map(v=>map.get(v.id)||v);results=[...new Map((append?[...results,...page]:page).map(v=>[v.id,v])).values()];moreToken=d.nextPageToken||'';$('searchStatus').textContent=results.length+' videos found';$('more').hidden=!moreToken;results.length?feed($('searchFeed'),results):empty($('searchFeed'),'No results','Try a different keyword.')}catch(e){if(token===searchToken)$('searchStatus').textContent='Search failed: '+e.message}finally{if(token===searchToken)$('more').disabled=false}}
+$('searchForm').onsubmit=e=>{e.preventDefault();searchVideos()};$('searchInput').oninput=()=>{clearTimeout(timer);++searchToken;$('more').hidden=true;if(!$('searchInput').value.trim()){results=[];$('searchFeed').replaceChildren();$('searchStatus').textContent='Enter a keyword to discover videos.';return}if($('searchInput').value.trim().length>=2)timer=setTimeout(()=>searchVideos(),850)};$('more').onclick=()=>searchVideos(true);
+// 3. Playback controller. Uses official YouTube IFrame events and native local media.
+function sourceQueue(v){
+ let items;
+ if(v.local)items=localQueue;
+ else if(tab==='search')items=results;
+ else if(tab==='saved'){const q=$('savedFilter').value.trim().toLowerCase();items=saved.filter(x=>(x.title+' '+x.channel).toLowerCase().includes(q))}
+ else if(tab==='watch'&&queue.some(x=>x.id===v.id))items=queue;
+ else if(tab==='home')items=category==='All'?homeVideos:homeVideos.filter(x=>x.category===catId[category]);
+ else items=[...results,...homeVideos,...saved];
+ const unique=[...new Map(items.filter(x=>!!x.local===!!v.local).map(x=>[x.id,x])).values()];
+ return unique.some(x=>x.id===v.id)?unique.map(x=>x.id===v.id?v:x):[v,...unique];
+}
+function nextInQueue(direction=1,automatic=false){
+ if(!activeVideo)return null;
+ if(automatic&&endMode==='repeat')return activeVideo;
+ const index=queue.findIndex(v=>v.id===activeVideo.id);if(index<0)return null;
+ let target=index+direction;
+ if(endMode==='loop'&&queue.length)target=(target+queue.length)%queue.length;
+ return queue[target]||null;
+}
+function showPlaybackNotice(text=''){const n=$('playbackNotice');n.textContent=text;n.hidden=!text}
+function syncPlaybackOptions(){
+ $('autoEnabled').checked=autoplayEnabled;$('autoDelay').value=String(countdownDelay);$('endMode').value=endMode;$('preferAudio').checked=preferAudio;
+ $('autoToggle').textContent=autoplayEnabled?'Autoplay on':'Autoplay off';$('autoToggle').setAttribute('aria-pressed',String(autoplayEnabled));
+ $('previousTrack').disabled=!nextInQueue(-1);$('nextTrack').disabled=!nextInQueue(1);
+ const local=!!activeVideo?.local;
+ const isAudio=(activeVideo?.type||activeVideo?.blob?.type||'').startsWith('audio/');
+ const video=nativeMedia?.tagName==='VIDEO';
+ $('audioMode').hidden=!local||isAudio;$('audioMode').setAttribute('aria-pressed',String(local&&!video));
+ $('audioModeLabel').textContent=local&&!video?'មើលវីដេអូ':'ស្តាប់សំឡេង';
+ $('pictureInPicture').hidden=!local||!video||!(document.pictureInPictureEnabled&&nativeMedia?.requestPictureInPicture||typeof nativeMedia?.webkitSetPresentationMode==='function');
+}
+function updateDock(){
+ const mini=!!activeVideo&&tab!=='watch',youtube=!!activeVideo&&!activeVideo.local;
+ $('playerDock').hidden=!activeVideo;$('playerDock').classList.toggle('mini',mini);$('playerDock').classList.toggle('youtube-dock',youtube);
+ $('miniControls').hidden=!mini;$('watchControls').hidden=mini;
+ $('miniHint').textContent=youtube?'បានផ្អាក · ចុចបន្តមើល':'ចុចបើក Player';document.body.classList.toggle('with-mini',mini);document.body.classList.toggle('with-youtube-mini',mini&&youtube);syncPlaybackOptions();
+}
+function cancelNext(clearNotice=false){
+ if(countdownTimer!==null){clearInterval(countdownTimer);countdownTimer=null}
+ pendingNext=null;countdownDeadline=0;$('nextCountdown').hidden=true;if(clearNotice)showPlaybackNotice('');
+}
+function playPending(){
+ const target=pendingNext;cancelNext();
+ if(!target)return;
+ if(!target.local&&document.hidden){showPlaybackNotice('Autoplay paused while YouTube is not visible. Tap Next to continue.');return}
+ play(target,{keepView:true,continueQueue:true,restart:target.id===activeVideo?.id});
+}
+function tickCountdown(){
+ if(!pendingNext)return;
+ if(!pendingNext.local&&document.hidden){cancelNext();showPlaybackNotice('Autoplay paused while YouTube is not visible.');return}
+ const seconds=Math.max(0,Math.ceil((countdownDeadline-Date.now())/1000));
+ $('countdownSeconds').textContent=String(seconds);
+ if(seconds===0)playPending();
+}
+function onTrackEnded(){
+ if(!activeVideo||pendingNext)return;
+ $('resumePlayback').hidden=false;
+ if(!autoplayEnabled){showPlaybackNotice('Playback ended · Autoplay is off.');return}
+ if(!activeVideo.local&&document.hidden){showPlaybackNotice('YouTube autoplay resumes only when you are viewing the player.');return}
+ const target=nextInQueue(1,true);
+ if(!target){showPlaybackNotice('End of playlist · Choose another video or enable Loop queue.');return}
+ pendingNext=target;countdownDeadline=Date.now()+countdownDelay*1000;
+ $('countdownLabel').textContent=target.id===activeVideo.id?'ចាក់ម្ដងទៀត · Replay':'បទបន្ទាប់ · Up next';$('countdownTitle').textContent=target.title;$('nextCountdown').hidden=false;showPlaybackNotice('');
+ tickCountdown();if(pendingNext)countdownTimer=setInterval(tickCountdown,200);
+}
+function setAutoplay(on){autoplayEnabled=!!on;storage.write('autoplayEnabled',autoplayEnabled);if(!autoplayEnabled)cancelNext();syncPlaybackOptions()}
+function skipTrack(dir){const target=nextInQueue(dir);if(!target)return;cancelNext();play(target,{keepView:true,continueQueue:true,restart:target.id===activeVideo?.id})}
+$('previousTrack').onclick=()=>skipTrack(-1);$('nextTrack').onclick=()=>skipTrack(1);
+$('cancelCountdown').onclick=()=>{cancelNext();showPlaybackNotice('Autoplay canceled for this track.')};$('playNextNow').onclick=playPending;
+$('autoToggle').onclick=()=>setAutoplay(!autoplayEnabled);$('autoEnabled').onchange=e=>setAutoplay(e.target.checked);
+$('autoDelay').onchange=e=>{countdownDelay=Number(e.target.value);storage.write('countdownDelay',countdownDelay);cancelNext();syncPlaybackOptions()};
+$('endMode').onchange=e=>{endMode=e.target.value;storage.write('endMode',endMode);cancelNext();syncPlaybackOptions()};
+$('preferAudio').onchange=e=>{preferAudio=e.target.checked;storage.write('preferAudio',preferAudio);if(activeVideo?.local&&!isAudioFile(activeVideo))switchAudioMode(preferAudio);syncPlaybackOptions()};
+// Native local-media controls and lock-screen metadata. The OS/browser decides
+// whether background playback and action handlers are allowed.
+function setSessionState(state){try{if(navigator.mediaSession)navigator.mediaSession.playbackState=state}catch{}}
+function clearMediaSession(){
+ const session=navigator.mediaSession;if(!session)return;
+ try{session.metadata=null;session.playbackState='none'}catch{}
+ for(const action of ['play','pause','stop','previoustrack','nexttrack','seekbackward','seekforward','seekto'])try{session.setActionHandler(action,null)}catch{}
+}
+function updatePosition(media){try{if(media===nativeMedia&&navigator.mediaSession&&Number.isFinite(media.duration)&&media.duration>0){navigator.mediaSession.setPositionState({duration:media.duration,playbackRate:media.playbackRate||1,position:Math.max(0,Math.min(media.currentTime,media.duration))})}}catch{}}
+function configureMediaSession(v,media){
+ const session=navigator.mediaSession;if(!session)return;
+ try{if('MediaMetadata' in window)session.metadata=new MediaMetadata({title:v.title,artist:'VynaaKH · Offline',album:'My local library',artwork:[{src:storage.read('customBrand','')||new URL('icon-512.png',location.href).href,sizes:storage.read('customBrand','')?'384x384':'512x512',type:storage.read('customBrand','').startsWith('data:image/jpeg')?'image/jpeg':storage.read('customBrand','').startsWith('data:image/webp')?'image/webp':'image/png'}]})}catch{}
+ const handlers={play:()=>{cancelNext();tryPlayNative(media)},pause:()=>{cancelNext();media.pause()},stop:()=>{cancelNext();media.pause();media.currentTime=0},previoustrack:()=>skipTrack(-1),nexttrack:()=>skipTrack(1),seekbackward:d=>{media.currentTime=Math.max(0,media.currentTime-(d.seekOffset||10))},seekforward:d=>{media.currentTime=Math.min(Number.isFinite(media.duration)?media.duration:media.currentTime+10,media.currentTime+(d.seekOffset||10))},seekto:d=>{if(Number.isFinite(d.seekTime))media.currentTime=d.seekTime}};
+ for(const [action,fn] of Object.entries(handlers))try{session.setActionHandler(action,d=>{if(nativeMedia===media)fn(d||{})})}catch{}
+ setSessionState(media.paused?'paused':'playing');
+}
+function tryPlayNative(media){
+ if(!media)return;
+ try{const p=media.play();p?.catch(()=>{if(nativeMedia===media){$('resumePlayback').hidden=false;showPlaybackNotice('Browser blocked autoplay. Tap Play to continue.')}})}catch{if(nativeMedia===media){$('resumePlayback').hidden=false;showPlaybackNotice('Tap Play to continue.')}}
+}
+function isAudioFile(v){return (v.type||v.blob?.type||'').startsWith('audio/')}
+function mountNative(v,position=0,playNow=true){
+ const audio=isAudioFile(v)||preferAudio,tag=audio?'AUDIO':'VIDEO';
+ let media=nativeMedia;
+ if(!media||media.tagName!==tag){
+  if(media){media.pause();media.removeAttribute('src');media.load()}
+  media=el(tag.toLowerCase());nativeMedia=media;
+  media.controls=true;media.playsInline=true;media.setAttribute('playsinline','');media.preload='auto';
+  if(audio){const panel=el('div','audio-player'),mark=el('span');mark.innerHTML=icon('wave');panel.append(mark,media);$('playerFrame').replaceChildren(panel)}else $('playerFrame').replaceChildren(media);
+ }else media.pause();
+ const oldURL=localURL;localURL=URL.createObjectURL(v.blob);
+ media.onended=()=>{if(media===nativeMedia&&media.ended){setSessionState('paused');onTrackEnded()}};
+ media.onplay=()=>{if(media===nativeMedia){cancelNext(true);$('resumePlayback').hidden=true;setSessionState('playing')}};
+ media.onpause=()=>{if(media===nativeMedia)setSessionState('paused')};
+ media.ontimeupdate=()=>updatePosition(media);
+ media.onloadedmetadata=()=>{if(media!==nativeMedia)return;if(position>0&&Number.isFinite(media.duration))try{media.currentTime=Math.min(position,Math.max(0,media.duration-.05))}catch{}updatePosition(media);syncPlaybackOptions()};
+ media.onerror=()=>{if(media===nativeMedia){$('resumePlayback').hidden=false;showPlaybackNotice('This local format may not be supported. Try MP4 or MP3.')}};
+ media.src=localURL;if(oldURL)URL.revokeObjectURL(oldURL);configureMediaSession(v,media);
+ if(playNow){tryPlayNative(media);if(audio)showPlaybackNotice('ស្តាប់សំឡេង · ចាក់នៅផ្ទៃក្រោយប្រសិនបើឧបករណ៍អនុញ្ញាត។')}else showPlaybackNotice(audio?'បានបើករបៀបស្តាប់សំឡេង។ ចុច Play ដើម្បីចាប់ផ្ដើម។':'បានបើករបៀបមើលវីដេអូ។');
+ syncPlaybackOptions();
+}
+function switchAudioMode(on){
+ const v=activeVideo,media=nativeMedia;if(!v?.local||!media||isAudioFile(v))return;
+ cancelNext();const position=media.currentTime||0,wasPlaying=!media.paused&&!media.ended;
+ preferAudio=!!on;storage.write('preferAudio',preferAudio);
+ mountNative(v,position,wasPlaying);syncPlaybackOptions();
+ if(preferAudio)showPlaybackNotice('របៀបស្តាប់សំឡេង · អាចប្ដូរទៅកម្មវិធីផ្សេង ឬចាក់សោអេក្រង់ ប្រសិនបើឧបករណ៍អនុញ្ញាត។');
+}
+$('audioMode').onclick=()=>switchAudioMode(nativeMedia?.tagName==='VIDEO');
+$('pictureInPicture').onclick=async()=>{
+ const video=nativeMedia;if(!activeVideo?.local||video?.tagName!=='VIDEO')return;
+ try{if(document.pictureInPictureEnabled&&video.requestPictureInPicture){await video.requestPictureInPicture()}else if(typeof video.webkitSetPresentationMode==='function'){if(video.webkitSupportsPresentationMode&&!video.webkitSupportsPresentationMode('picture-in-picture'))throw Error('Unsupported');video.webkitSetPresentationMode('picture-in-picture')}else throw Error('Unsupported')}
+ catch{showPlaybackNotice('Picture-in-Picture is unavailable or blocked on this device.')}
+};
+// YouTube player state tracking uses documented IFrame API; no background bypass.
+function loadYTApi(){
+ if(window.YT?.Player)return Promise.resolve(window.YT);
+ if(ytApiPromise)return ytApiPromise;
+ ytApiPromise=new Promise((resolve,reject)=>{
+  const previous=window.onYouTubeIframeAPIReady;let timeout;
+  window.onYouTubeIframeAPIReady=()=>{clearTimeout(timeout);if(typeof previous==='function')previous();resolve(window.YT)};
+  const script=el('script');script.src='https://www.youtube.com/iframe_api';script.async=true;
+  script.onerror=()=>{clearTimeout(timeout);script.remove();ytApiPromise=null;reject(Error('YouTube API unavailable'))};
+  timeout=setTimeout(()=>{script.remove();ytApiPromise=null;reject(Error('YouTube API timed out'))},15000);document.head.append(script);
+ });
+ return ytApiPromise;
+}
+function resumeCurrent(){
+ cancelNext();
+ if(activeVideo?.local&&nativeMedia){if(nativeMedia.ended)nativeMedia.currentTime=0;tryPlayNative(nativeMedia)}
+ else if(ytReady&&ytPlayer&&!document.hidden){try{ytPlayer.playVideo()}catch{showPlaybackNotice('Tap Play inside the YouTube player.')}}
+ else showPlaybackNotice('Tap Play inside the YouTube video.');
+}
+$('resumePlayback').onclick=resumeCurrent;
+function handleYTState(event){
+ if(event.target!==ytPlayer||!activeVideo||activeVideo.local)return;
+ let id;try{id=event.target.getVideoData()?.video_id}catch{}
+ if(id&&id!==activeVideo.id)return;
+ if(event.data===0){onTrackEnded()}
+ else if(event.data===1){cancelNext(true);$('resumePlayback').hidden=true;if(document.hidden)try{event.target.pauseVideo()}catch{}}
+}
+async function attachYT(iframe,generation){
+ try{
+  const YT=await loadYTApi();if(generation!==playerGeneration||!iframe.isConnected||!activeVideo||activeVideo.local)return;
+  ytPlayer=new YT.Player(iframe,{events:{
+   onReady:e=>{if(generation!==playerGeneration||e.target!==ytPlayer)return;ytReady=true;if(document.hidden)try{e.target.pauseVideo()}catch{}},
+   onStateChange:e=>{if(generation===playerGeneration)handleYTState(e)},
+   onAutoplayBlocked:e=>{if(generation===playerGeneration&&e.target===ytPlayer){$('resumePlayback').hidden=false;showPlaybackNotice('Browser blocked autoplay. Tap Play inside the video or the Play button.')}},
+   onError:e=>{if(generation===playerGeneration&&e.target===ytPlayer){cancelNext();showPlaybackNotice('This YouTube video cannot play here. Open on YouTube or select Next.')}}
+  }});
+ }catch{if(generation===playerGeneration)showPlaybackNotice('Automatic YouTube playback is unavailable. Use the Next button.')}
+}
+function parkYoutube(){
+ if(!activeVideo||activeVideo.local||parkedYoutube)return;
+ let seconds=0;
+ try{if(ytReady&&ytPlayer){seconds=Number(ytPlayer.getCurrentTime())||0;if(ytPlayer.getPlayerState()===0)seconds=0;ytPlayer.pauseVideo()}}catch{}
+ parkedYoutube={id:activeVideo.id,seconds:Math.max(0,seconds)};
+ releasePlayer();
+}
+function restoreYoutube(){
+ const position=parkedYoutube?.id===activeVideo?.id?parkedYoutube.seconds:0;
+ parkedYoutube=null;
+ if(activeVideo&&!activeVideo.local)createYoutubeFrame(activeVideo,position);
+}
+function releasePlayer(){
+ ++playerGeneration;cancelNext();clearMediaSession();
+ if(nativeMedia){nativeMedia.pause();nativeMedia.removeAttribute('src');nativeMedia.load();nativeMedia=null}
+ if(localURL){URL.revokeObjectURL(localURL);localURL=null}
+ const old=ytPlayer;ytReady=false;ytPlayer=null;if(old)try{old.destroy()}catch{}
+ $('playerFrame').replaceChildren();showPlaybackNotice('');$('resumePlayback').hidden=true;
+}
+function play(v,options={}){
+ if(!v.local&&!navigator.onLine){
+  const copies=localBySource.get(v.id);
+  if(copies?.length){play(copies.find(x=>!isAudioFile(x))||copies[0]);return}
+  toast('គ្មានអ៊ីនធឺណិត · សូមជ្រើសឯកសារក្នុង Downloads');navigate('downloads');return;
+ }
+ const {keepView=false,continueQueue=false,restart=false}=options;
+ const old=activeVideo,same=old?.id===v.id;
+ if(!continueQueue)queue=sourceQueue(v);
+ cancelNext();showPlaybackNotice('');$('resumePlayback').hidden=true;
+ if(same&&!restart){if(!keepView)navigate('watch');syncPlaybackOptions();renderRelated();return}
+ // Reuse the same YouTube IFrame Player and local media element on track changes.
+ parkedYoutube=null;
+ const reuseYT=!!old&&!old.local&&!v.local&&ytReady&&ytPlayer;
+ const reuseLocal=!!old?.local&&!!v.local&&!!nativeMedia;
+ if(!reuseYT&&!reuseLocal)releasePlayer();
+ activeVideo=v;$('miniTitle').textContent=v.title;$('comments').open=false;$('commentFeed').replaceChildren();
+ renderWatch();
+ if(v.local){
+  if(same&&restart&&nativeMedia){nativeMedia.currentTime=0;tryPlayNative(nativeMedia)}
+  else mountNative(v,0,true);
+ }else if(reuseYT){
+  try{if(!document.hidden){if(same&&restart){ytPlayer.seekTo(0,true);ytPlayer.playVideo()}else ytPlayer.loadVideoById(v.id)}else showPlaybackNotice('Return to the page to start the next YouTube video.')}catch{releasePlayer();createYoutubeFrame(v)}
+ }else createYoutubeFrame(v);
+ if(!keepView||!v.local&&tab!=='watch')navigate('watch');else {updateDock();if(tab==='watch'&&!document.hidden)window.scrollTo({top:0,behavior:'instant'})}
+}
+function createYoutubeFrame(v,startSeconds=0){
+ const iframe=el('iframe'),origin=location.origin==='null'?'':'&origin='+encodeURIComponent(location.origin);
+ iframe.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(v.id)+'?autoplay='+(document.hidden?'0':'1')+'&playsinline=1&enablejsapi=1&rel=0'+(startSeconds>0?'&start='+Math.floor(startSeconds):'')+origin;
+ iframe.title=v.title;iframe.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';iframe.allowFullscreen=true;iframe.referrerPolicy='strict-origin-when-cross-origin';
+ $('playerFrame').replaceChildren(iframe);attachYT(iframe,playerGeneration);
+}
+document.addEventListener('visibilitychange',()=>{
+ if(activeVideo&&!activeVideo.local&&document.hidden){
+  if(pendingNext){cancelNext();showPlaybackNotice('YouTube autoplay paused while the app is not visible.')}
+  if(ytReady&&ytPlayer)try{ytPlayer.pauseVideo()}catch{}
+ }else if(activeVideo?.local&&pendingNext)tickCountdown();
+});
+function renderWatch(){const v=activeVideo;$('watchTitle').textContent=v.title;$('watchMeta').textContent=[v.views!=null?count(v.views)+' views':'',date(v.published),v.local?'Local video':'YouTube'].filter(Boolean).join(' · ');$('watchChannel').replaceChildren(avatar(v),el('strong','',v.channel||'My device'));if(!v.local){const a=el('a','small link','Open on YouTube');a.href=watchURL(v);a.target='_blank';a.rel='noopener noreferrer';$('watchChannel').append(a)}$('watchStatus').textContent=v.local?'Stored on this device. Audio mode and lock-screen controls depend on your browser.':'ចុចរឿងបន្ទាប់ក្នុងបញ្ជីខាងក្រោម ដើម្បីចាក់ក្នុង VynaaKH។ ពេលបង្រួម YouTube នឹងផ្អាក។ ចុចបន្តមើលដើម្បីបើកវិញ។';$('description').textContent=v.description||'No description available.';$('commentCount').textContent=v.comments!=null?count(v.comments):'';renderWatchActions();renderRelated()}
+function renderWatchActions(){const v=activeVideo;if(!v)return;let liked=likes.includes(v.id),a=$('watchActions');a.replaceChildren();const like=btn(liked?'Liked':'Like','like',()=>{const next=liked?likes.filter(x=>x!==v.id):[...likes,v.id];if(storage.write('likes',next)){likes=next;renderWatchActions();toast(liked?'Like removed':'Liked on this device')}},'action'+(liked?' on':''));like.setAttribute('aria-pressed',String(liked));a.append(like);if(!v.local){a.append(btn('Share','share',()=>shareVideo(v),'action'),btn(isSaved(v)?'Saved':'Save','bookmark',()=>toggleSave(v),'action'+(isSaved(v)?' on':'')),btn(localBySource.has(v.id)?'Download more':'Download','download',()=>requestDownload(v),'action'+(localBySource.has(v.id)?' on':'')));if(localBySource.has(v.id))a.append(btn('Play Offline','play',()=>play(localBySource.get(v.id).find(x=>!isAudioFile(x))||localBySource.get(v.id)[0]),'action on'))}else a.append(btn('Download file','download',()=>saveBlob(v.blob,v.title),'action'))}
+async function shareVideo(v){try{if(navigator.share)await navigator.share({title:v.title,url:watchURL(v)});else if(navigator.clipboard){await navigator.clipboard.writeText(watchURL(v));toast('Link copied')}else prompt('Copy video link:',watchURL(v))}catch(e){if(e.name!=='AbortError')prompt('Copy video link:',watchURL(v))}}
+function renderRelated(){
+ const v=activeVideo;if(!v)return;
+ const at=queue.findIndex(x=>x.id===v.id),upcoming=at>=0?queue.slice(at+1):[];
+ if(v.local){
+  const list=$('relatedFeed');list.replaceChildren();
+  if(!upcoming.length){list.append(el('p','muted','End of offline queue.'));return}
+  upcoming.slice(0,12).forEach(f=>{const row=el('div','queue-row'),mark=el('span','avatar');mark.innerHTML=icon('play');row.append(mark,btn(f.title,null,()=>play(f,{continueQueue:true}),'video-title'));list.append(row)});return;
+ }
+ const extra=[...new Map([...results,...homeVideos,...saved].map(x=>[x.id,x])).values()].filter(x=>x.id!==v.id);extra.sort((a,b)=>Number(b.category===v.category)-Number(a.category===v.category));
+ const list=[...new Map([...upcoming,...extra].map(x=>[x.id,x])).values()].filter(x=>x.id!==v.id);feed($('relatedFeed'),list.slice(0,12));
+}
+$('comments').ontoggle=async()=>{if(!$('comments').open||!activeVideo)return;const v=activeVideo,box=$('commentFeed');if(v.local){box.textContent='Comments are not available for local videos.';return}if(!key){box.textContent='Add your API key in Settings to read public comments.';return}box.textContent='Loading comments…';try{const d=await api('commentThreads',{part:'snippet',videoId:v.id,maxResults:'10',textFormat:'plainText'});if(activeVideo?.id!==v.id)return;box.replaceChildren();if(!d.items?.length){box.textContent='No public comments available.';return}d.items.forEach(c=>{const s=c.snippet.topLevelComment.snippet;let row=el('div','comment'),body=el('div','details');body.append(el('strong','small',s.authorDisplayName),el('p','',s.textDisplay),el('span','meta',date(s.publishedAt)+' · '+count(s.likeCount)+' likes'));row.append(avatar({channel:s.authorDisplayName,avatar:s.authorProfileImageUrl}),body);box.append(row)})}catch(e){if(activeVideo?.id===v.id)box.textContent='Comments unavailable: '+e.message}};
+$('minimize').onclick=()=>navigate(lastTab);$('expand').onclick=()=>navigate('watch');$('resumeMini').onclick=()=>navigate('watch');function closePlayer(){parkedYoutube=null;releasePlayer();activeVideo=null;queue=[];navigate(lastTab)}$('closeMini').onclick=closePlayer;$('closeWatch').onclick=closePlayer;
+// 4. Authorized MP4/MP3 downloads, with a persistent in-app offline library.
+const MAX_OFFLINE_BYTES=100*1024*1024;
+function chosenFormat(){return document.querySelector('input[name="mediaFormat"]:checked')?.value||'mp4'}
+function requestDownload(v){
+ if(activeJob){toast('A download is already active.');navigate('downloads');return}
+ downloadChoice=v;$('downloadVideoTitle').textContent=v.title;
+ $('downloadPermission').checked=false;$('watchDirectURL').value='';
+ $('downloadHint').textContent=endpoint?'ជ្រើស MP4 ឬ MP3 រួច Save Offline។':'មិនទាន់ភ្ជាប់ Download API។ អាចប្រើតំណឯកសារផ្ទាល់ខ្លួន ឬ Import file ខាងក្រោម។';
+ $('downloadDialog').showModal();
+}
+$('closeDownloadDialog').onclick=()=>$('downloadDialog').close();
+$('downloadDialog').addEventListener('click',e=>{if(e.target===$('downloadDialog')){const r=$('downloadDialog').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('downloadDialog').close()}});
+async function apiError(response){
+ let message='HTTP '+response.status;try{const d=await response.json();if(typeof d.detail==='string')message=d.detail;else if(typeof d.message==='string')message=d.message;else if(typeof d.error==='string')message=d.error}catch{}return message;
+}
+async function resolveDownload(v,format,signal){
+ if(v.directURL){const url=validURL(v.directURL);if(!url)throw Error('សូមបញ្ចូលតំណ HTTPS ទៅឯកសារ MP4/MP3។');return url}
+ if(v.demo)return new URL('offline-demo.mp4',location.href).href;
+ if(format==='mp4'&&v.downloadUrl&&validURL(v.downloadUrl))return validURL(v.downloadUrl);
+ if(!endpoint)throw Error('Configure your authorized download endpoint in Settings.');
+ const r=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({videoId:v.id,sourceUrl:watchURL(v),title:v.title,format}),signal,cache:'no-store'});
+ if(!r.ok){const message=await apiError(r);throw Error(/authorized|allowlist|configured|permitted/i.test(message)?'Backend មិនមានប្រភពវីដេអូដែលអនុញ្ញាត។ សូមប្រើ MP4/MP3 ផ្ទាល់ខ្លួន ឬ Import media។ ('+message+')':message)}
+ const d=await r.json(),url=validURL(d.url);
+ if(!url)throw Error('Download service must return a valid HTTPS url.');
+ return url;
+}
+function updateJob(status,percent){
+ $('jobPanel').hidden=false;$('jobStatus').textContent=status;
+ $('jobProgress').hidden=false;
+ if(typeof percent==='number')$('jobProgress').value=Math.max(0,Math.min(100,percent));else $('jobProgress').removeAttribute('value');
+}
+function rememberLink(v,format,url){
+ const item={id:v.id,title:v.title,thumb:v.thumb,url,format,direct:!!v.directURL,added:Date.now()};
+ const next=[item,...downloads.filter(x=>x.id!==v.id||(x.format||'mp4')!==format)].slice(0,100);
+ if(storage.write('downloads',next))downloads=next;renderDownloads();
+}
+function safeFilename(title,format){return (String(title).replace(/[\\\/:*?"<>|\x00-\x1f]/g,' ').trim().slice(0,100)||'VynaaKH')+'.'+format}
+async function fetchMediaBlob(url,format,signal){
+ const r=await fetch(url,{signal,cache:'no-store',credentials:'omit'});
+ if(!r.ok)throw Error(await apiError(r));
+ const mime=(r.headers.get('content-type')||'').split(';')[0].toLowerCase();
+ const expected=format==='mp3'?'audio/mpeg':'video/mp4';
+ const allowed=format==='mp3'?['audio/mpeg','audio/mp3','audio/x-mp3','application/octet-stream','binary/octet-stream']:['video/mp4','application/mp4','application/octet-stream','binary/octet-stream'];
+ if(mime&&!allowed.includes(mime))throw Error('The server did not return a '+format.toUpperCase()+' file. Received '+mime+'.');
+ let total=Number(r.headers.get('content-length'))||0;
+ if(total>MAX_OFFLINE_BYTES){await r.body?.cancel();throw Error('File exceeds the 100 MB in-app limit. Use Open file instead.')}
+ if(!r.body){const blob=await r.blob();if(!blob.size||blob.size>MAX_OFFLINE_BYTES)throw Error('File is empty or exceeds 100 MB.');return new Blob([blob],{type:expected})}
+ const reader=r.body.getReader();let bytes=0,chunks=[];
+ try{while(true){const {done,value}=await reader.read();if(done)break;bytes+=value.byteLength;if(bytes>MAX_OFFLINE_BYTES){await reader.cancel();throw Error('File exceeds 100 MB. Use Open file instead.')}chunks.push(value);updateJob('Downloading… '+(bytes/1048576).toFixed(1)+' MB'+(total?' / '+(total/1048576).toFixed(1)+' MB':''),total?Math.min(98,bytes/total*100):undefined)}}finally{reader.releaseLock()}
+ if(!bytes)throw Error('The server returned an empty file.');
+ return new Blob(chunks,{type:expected});
+}
+async function beginDownload(v,format,saveOffline){
+ if(!v||activeJob)return;
+ $('downloadDialog').close();const controller=new AbortController();activeJob=controller;
+ const limit=setTimeout(()=>controller.abort(),180000);
+ $('jobTitle').textContent=format.toUpperCase()+' · '+v.title;$('cancelDownload').hidden=false;
+ navigate('downloads');updateJob('Preparing download… Render may take a moment to start.');
+ try{
+  if(saveOffline){const records=await localStore('readonly',s=>s.getAll());if(records.some(f=>f.sourceId===v.id&&f.format===format)){updateJob('Already saved in your offline library.',100);toast('Already downloaded');return}}
+  if(!navigator.onLine)throw Error('គ្មានអ៊ីនធឺណិត។ សូមភ្ជាប់អ៊ីនធឺណិតដើម្បីទាញយកឯកសារថ្មី។');
+  const url=await resolveDownload(v,format,controller.signal);if(!v.demo)rememberLink(v,format,url);
+  if(!saveOffline){updateJob('Download link ready. Tap Open file below.',100);toast('Download link ready');return}
+  updateJob('Preparing the file… please keep the app open.');
+  const blob=await fetchMediaBlob(url,format,controller.signal);
+  if(controller.signal.aborted)throw new DOMException('Aborted','AbortError');
+  updateJob('Saving to this device…',99);$('cancelDownload').hidden=true;
+  await localStore('readwrite',s=>s.add({name:safeFilename(v.title,format),blob,size:blob.size,type:blob.type,added:Date.now(),sourceId:v.id,format}));
+  await renderLocal();updateJob('បានរក្សាទុក! អាចមើលដោយគ្មានអ៊ីនធឺណិត។',100);toast('Saved offline successfully');
+ }catch(e){$('jobProgress').hidden=true;$('jobStatus').textContent=e.name==='AbortError'?'Download canceled or timed out. Try again.':(e.message==='Failed to fetch'?'Could not access the API or file. Check internet, endpoint and CORS. If a link was created, tap Open file below.':e.message);toast(e.name==='AbortError'?'Download stopped':'Download not completed');}
+ finally{clearTimeout(limit);activeJob=null;$('cancelDownload').hidden=true}
+}
+function fromWatch(saveOffline){
+ if(!$('downloadPermission').checked){$('downloadHint').textContent='សូមធីកប្រអប់បញ្ជាក់សិទ្ធិទាញយកជាមុន។';return}
+ const direct=$('watchDirectURL').value.trim();
+ if(direct&&!validURL(direct)){$('downloadHint').textContent='តំណឯកសារត្រូវជា HTTPS។';return}
+ if(!direct&&!endpoint){$('downloadHint').textContent='សូមភ្ជាប់ Download API ឬបញ្ចូលតំណឯកសារផ្ទាល់ខ្លួន។';return}
+ beginDownload({...downloadChoice,...(direct?{directURL:direct}:{})},chosenFormat(),saveOffline);
+}
+$('startOfflineDownload').onclick=()=>fromWatch(true);
+$('startLinkDownload').onclick=()=>fromWatch(false);
+$('dialogSettings').onclick=()=>{$('downloadDialog').close();navigate('settings')};
+$('directSave').onclick=()=>{
+ const url=validURL($('directURL').value.trim());
+ if(!url||!$('directPermission').checked){toast('សូមបញ្ចូល HTTPS file URL និងបញ្ជាក់សិទ្ធិ។');return}
+ const title=$('directTitle').value.trim()||(new URL(url).pathname.split('/').pop()||'Media').replace(/\.(mp4|mp3)$/i,'');
+ beginDownload({id:'direct:'+url,title,directURL:url},$('directFormat').value,true);
+};
+$('demoSave').onclick=()=>beginDownload({id:'vynaa-demo-v1',title:'VynaaKH Offline Test',demo:true},'mp4',true);
+$('watchImport').onchange=async e=>{
+ const f=e.target.files[0];e.target.value='';if(!f)return;
+ if(!$('downloadPermission').checked){$('downloadHint').textContent='សូមធីកប្រអប់បញ្ជាក់សិទ្ធិជាមុន។';return}
+ if(!/^(video|audio)\//.test(f.type)&&!/\.(mp4|mp3|m4a|webm|mov)$/i.test(f.name)){toast('Choose a video or audio file');return}
+ const source=downloadChoice;const mime=f.type||(/\.(mp3|m4a)$/i.test(f.name)?'audio/mpeg':'video/mp4');
+ try{await localStore('readwrite',s=>s.add({name:f.name,blob:f,size:f.size,type:mime,added:Date.now(),sourceId:source.id,format:mime.startsWith('audio/')?'mp3':'mp4'}));$('downloadDialog').close();navigate('downloads');toast('Saved offline successfully')}catch(err){$('downloadHint').textContent='Storage failed: '+err.message}
+};
+$('cancelDownload').onclick=()=>activeJob?.abort();
+function renderDownloads(){
+ const b=$('downloadList');b.replaceChildren();
+ if(!downloads.length){b.append(el('p','','No download links yet.'));return}
+ downloads.forEach(d=>{
+  const row=el('div','download-row'),detail=el('div','details'),format=d.format||'mp4';
+  detail.append(el('strong','',d.title),el('div','meta',format.toUpperCase()+' · '+date(d.added)));
+  const tools=el('div','download-tools'),a=el('a','secondary','Open file');a.href=validURL(d.url)||'#';a.target='_blank';a.rel='noopener noreferrer';a.download='';tools.append(a,btn('Save Offline',null,()=>beginDownload({id:d.id,title:d.title,thumb:d.thumb,...(d.direct||String(d.id).startsWith('direct:')?{directURL:d.url}:{})},format,true),'secondary'));
+  detail.append(tools);
+  let rm=btn('','trash',()=>{let next=downloads.filter(x=>!(x.id===d.id&&(x.format||'mp4')===format));if(storage.write('downloads',next)){downloads=next;renderDownloads()}},'icon danger');rm.setAttribute('aria-label','Remove download link');row.append(image(d.thumb),detail,rm);b.append(row);
+ });
+}
+function saveBlob(blob,name){const u=URL.createObjectURL(blob),a=el('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000)}
+// 5. Local owned videos (IndexedDB is suitable for video blobs; localStorage is not).
+function openDB(){return new Promise((resolve,reject)=>{const r=indexedDB.open('VynaaKHStore',1);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains('videos'))r.result.createObjectStore('videos',{keyPath:'id',autoIncrement:true})};r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
+async function localStore(mode,fn){db=db||await openDB();return new Promise((resolve,reject)=>{const tx=db.transaction('videos',mode),req=fn(tx.objectStore('videos'));tx.oncomplete=()=>resolve(req.result);tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error)})}
+async function renderLocal(){
+ const target=$('localFiles'),version=++localRenderVersion;
+ try{
+  let files=await localStore('readonly',s=>s.getAll());
+  if(version!==localRenderVersion)return;
+  files.sort((a,b)=>(b.added||0)-(a.added||0));
+  localQueue=files.map(f=>({id:'local-'+f.id,local:true,blob:f.blob,title:f.name,type:f.type||f.blob.type,channel:'My device',published:f.added,sourceId:f.sourceId}));
+  localBySource=new Map();for(const v of localQueue)if(v.sourceId){const group=localBySource.get(v.sourceId)||[];group.push(v);localBySource.set(v.sourceId,group)}
+  $('homeOfflineCount').textContent=files.length+' files · Offline library';if(activeVideo&&!activeVideo.local)renderWatchActions();updateQuota();
+  if(activeVideo?.local){queue=localQueue.slice();syncPlaybackOptions();renderRelated()}
+  $('storageCount').textContent=files.length+' files · '+(files.reduce((sum,f)=>sum+(f.size||0),0)/1048576).toFixed(1)+' MB';
+  const q=$('localFilter').value.trim().toLowerCase();files=files.filter(f=>String(f.name).toLowerCase().includes(q));
+  target.replaceChildren();if(!files.length){target.append(el('p','',q?'រកមិនឃើញឯកសារ។':'មិនទាន់មានឯកសារ Offline។ ចុច Import media ឬ Test offline ដើម្បីសាកល្បង។'));return}
+  files.forEach(f=>{
+   const row=el('div','download-row'),d=el('div','details'),v=localQueue.find(x=>x.id==='local-'+f.id);
+   d.append(btn(f.name,null,()=>play(v),'video-title'),el('div','meta',(f.format||((v.type||'').startsWith('audio/')?'Audio':'Video')).toUpperCase()+' · '+(f.size/1048576).toFixed(1)+' MB · Offline'));
+   const tools=el('div','download-tools');tools.append(btn('Save to phone','download',()=>saveBlob(f.blob,f.name),'secondary'));d.append(tools);
+   let rm=btn('','trash',async()=>{if(!confirm('Remove this offline file from VynaaKH?'))return;try{if(activeVideo?.id===v.id)closePlayer();if(pendingNext?.id===v.id)cancelNext();await localStore('readwrite',s=>s.delete(f.id));renderLocal()}catch{toast('Could not remove file.')}},'icon danger');rm.setAttribute('aria-label','Delete local file');
+   row.append(btn('','play',()=>play(v),'icon'),d,rm);row.firstChild.setAttribute('aria-label','Play offline media');target.append(row);
+  })
+ }catch(e){target.textContent='Local storage unavailable: '+e.message}
+}
+$('localFilter').oninput=renderLocal;
+$('keepStorage').onclick=async()=>{try{if(!navigator.storage?.persist){$('importStatus').textContent='Persistent storage is not supported by this browser.';return}const granted=await navigator.storage.persist();$('importStatus').textContent=granted?'Persistent storage granted. Keep a separate backup for important files.':'Browser did not grant persistent storage. Files may be cleared by the device.'}catch(e){$('importStatus').textContent='Unable to request persistent storage.'}};
+$('importFiles').onchange=async e=>{
+ let files=[...e.target.files],n=0;$('importStatus').textContent='Importing…';
+ try{for(const f of files){if(!(/^(video|audio)\//.test(f.type)||/\.(mp4|webm|mov|m4v|ogv|mp3|m4a|wav|ogg|aac)$/i.test(f.name)))continue;
+ const mime=f.type||(/\.(mp3|m4a|wav|ogg|aac)$/i.test(f.name)?'audio/mpeg':'video/mp4');
+ await localStore('readwrite',s=>s.add({name:f.name,blob:f,size:f.size,type:mime,added:Date.now()}));n++}
+ $('importStatus').textContent=n+' media files stored locally.'
+ }catch(err){$('importStatus').textContent=n+' stored. Import stopped: '+err.message}e.target.value='';renderLocal()
+};
+// 6. Settings, cover customization and mobile installation metadata.
+$('saveKey').onclick=()=>{const value=$('keyInput').value.trim();if(!value){$('keyStatus').textContent='Enter an API key first.';return}if(storage.write('apiKey',value)){key=value;++searchToken;$('keyStatus').textContent='Key saved on this device.';toast('API key saved');loadHome()}};
+$('clearKey').onclick=()=>{if(storage.write('apiKey','')){key='';++searchToken;$('keyInput').value='';$('keyStatus').textContent='Key removed.';loadHome()}};
+$('showKey').onclick=()=>{let show=$('keyInput').type==='password';$('keyInput').type=show?'text':'password';$('showKey').textContent=show?'Hide':'Show'};
+$('saveEndpoint').onclick=()=>{const s=$('endpoint').value.trim(),url=s?validURL(s):'';if(s&&!url){toast('Enter a valid HTTPS endpoint.');return}if(storage.write('endpoint',url)){endpoint=url;toast(url?'Endpoint saved':'Endpoint removed');$('endpointStatus').textContent=url?'Endpoint saved. Tap Test connection.':'Endpoint removed.'}};
+$('testEndpoint').onclick=async()=>{
+ const input=$('endpoint').value.trim(),url=validURL(input);
+ if(!url){$('endpointStatus').textContent='Enter your deployed HTTPS /download endpoint.';return}
+ const control=new AbortController();const timeout=setTimeout(()=>control.abort(),90000);
+ $('testEndpoint').disabled=true;$('endpointStatus').textContent='Connecting… a free Render instance may need time to wake.';
+ try{const health=new URL(url);health.pathname=health.pathname.replace(/\/download\/?$/,'/health');health.search='';health.hash='';
+ const r=await fetch(health,{signal:control.signal,cache:'no-store'});if(!r.ok)throw Error(await apiError(r));const d=await r.json();if(d.status!=='ok')throw Error('Health check did not return the expected status.');
+ $('endpointStatus').textContent='Connected · '+(d.extraction_enabled?'Extraction enabled':'Extraction disabled')+' · '+(d.authorized_video_count??0)+' authorized videos · '+(d.hosted_video_count??0)+' hosted files.';
+ }catch(e){$('endpointStatus').textContent='Connection failed. Check deployed service URL, CORS and Render logs.'}
+ finally{clearTimeout(timeout);$('testEndpoint').disabled=false}
+};
+// Use bounded, decoded raster images rather than arbitrary data URLs or SVGs.
+let wallImage=storage.read('wallImage',''),brandImage=storage.read('customBrand','');
+let wallDim=Math.max(35,Math.min(90,Number(storage.read('wallDim',65))||65));
+function renderAppearance(){
+ const wall=$('appWallpaper'),preview=$('appearancePreview'),mark=$('brandMark');
+ wall.hidden=!wallImage;document.body.classList.toggle('has-wallpaper',!!wallImage);
+ document.body.style.setProperty('--wall-dim',wallDim/100);
+ wall.style.backgroundImage=wallImage?'url("'+wallImage+'")':'';
+ preview.style.backgroundImage=wallImage?'url("'+wallImage+'")':'';
+ $('wallDim').value=wallDim;$('wallDimValue').textContent=wallDim+'%';
+ mark.classList.toggle('custom-mark',!!brandImage);
+ if(brandImage){const img=el('img');img.alt='';img.src=brandImage;mark.replaceChildren(img)}
+ else{const img=el('img');img.alt='';img.src='icon-192.png';mark.classList.add('custom-mark');mark.replaceChildren(img)}
+ $('brandPreview').src=brandImage||'icon-192.png';
+ document.querySelector('link[rel="icon"]').href=brandImage||'icon-192.png';
+ $('iconExports').hidden=!brandImage;
+ if(activeVideo?.local&&nativeMedia)configureMediaSession(activeVideo,nativeMedia);
+}
+function loadRaster(source){return new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=()=>reject(Error('Invalid image'));img.src=source})}
+async function resizeRaster(file,kind){
+ if(!file.type.startsWith('image/')||file.type==='image/svg+xml'||file.size>25*1024*1024)throw Error('សូមជ្រើស JPG, PNG ឬ WebP ក្រោម 25 MB។');
+ const url=URL.createObjectURL(file);
+ try{
+  const im=await loadRaster(url),c=el('canvas');
+  if(kind==='brand'){c.width=c.height=384;const n=Math.min(im.naturalWidth,im.naturalHeight);c.getContext('2d').drawImage(im,(im.naturalWidth-n)/2,(im.naturalHeight-n)/2,n,n,0,0,384,384)}
+  else{const scale=Math.min(1,1600/Math.max(im.naturalWidth,im.naturalHeight));c.width=Math.max(1,Math.round(im.naturalWidth*scale));c.height=Math.max(1,Math.round(im.naturalHeight*scale));c.getContext('2d').drawImage(im,0,0,c.width,c.height)}
+  let data=c.toDataURL('image/webp',.84);
+  if(data.length>800000)data=c.toDataURL('image/jpeg',.65);
+  if(data.length>1000000)throw Error('រូបធំពេក សូមជ្រើសរូបតូចជាងនេះ។');
+  return data;
+ }finally{URL.revokeObjectURL(url)}
+}
+function appearanceStatus(msg){$('appearanceStatus').textContent=msg;toast(msg)}
+function bindImage(input,kind){
+ $(input).onchange=async e=>{const file=e.target.files[0];if(!file)return;const field=e.target;field.disabled=true;
+ try{const data=await resizeRaster(file,kind);if(!storage.write(kind==='brand'?'customBrand':'wallImage',data))throw Error('មិនអាចរក្សាទុករូបបាន។');
+  if(kind==='brand')brandImage=data;else wallImage=data;renderAppearance();appearanceStatus('បានផ្លាស់ប្ដូររូបភាពរួចរាល់។');
+ }catch(err){appearanceStatus(err.message==='Invalid image'?'មិនអាចបើករូបនេះ។ សូមជ្រើស JPG ឬ PNG។':err.message)}finally{field.value='';field.disabled=false}};
+}
+bindImage('wallFile','wall');bindImage('brandFile','brand');
+$('resetWall').onclick=()=>{if(storage.write('wallImage','')){wallImage='';renderAppearance();appearanceStatus('បានដាក់ផ្ទៃក្រោយដូចដើម។')}};
+$('resetBrand').onclick=()=>{if(storage.write('customBrand','')){brandImage='';renderAppearance();appearanceStatus('បានដាក់ Logo ដូចដើម។')}};
+$('wallDim').oninput=e=>{wallDim=Number(e.target.value);document.body.style.setProperty('--wall-dim',wallDim/100);$('wallDimValue').textContent=wallDim+'%'};
+$('wallDim').onchange=()=>storage.write('wallDim',wallDim);
+$('jumpPlayback').onclick=()=>$('playbackSettings').scrollIntoView({behavior:'smooth',block:'center'});
+async function exportBrand(size,maskable=false){
+ if(!brandImage)return;
+ try{const im=await loadRaster(brandImage),c=el('canvas');c.width=c.height=size;const ctx=c.getContext('2d');ctx.fillStyle='#10151d';ctx.fillRect(0,0,size,size);
+  const pad=maskable?Math.round(size*.22):0;ctx.drawImage(im,pad,pad,size-2*pad,size-2*pad);const a=el('a');a.download=maskable?'icon-maskable.png':'icon-'+size+'.png';a.href=c.toDataURL('image/png');a.click();
+ }catch{appearanceStatus('មិនអាចបង្កើត PNG បាន។')}
+}
+$('exportIcon192').onclick=()=>exportBrand(192);$('exportIcon512').onclick=()=>exportBrand(512);$('exportMaskable').onclick=()=>exportBrand(512,true);
+function cover(s){$('intro').style.backgroundImage=s?'linear-gradient(90deg,#14272bee,#15252d88),url("'+s+'")':''}
+$('coverFile').onchange=e=>{const f=e.target.files[0];if(!f)return;if(!/^image\/(png|jpeg|webp|gif|avif)$/.test(f.type)||f.size>2*1024*1024){toast('Choose a JPG, PNG, GIF, AVIF or WebP under 2 MB.');return}const reader=new FileReader();reader.onload=()=>{if(storage.write('cover',reader.result)){cover(reader.result);toast('Cover updated')}};reader.readAsDataURL(f)};
+$('resetCover').onclick=()=>{if(storage.write('cover',''))cover('')};
+// Real PWA manifest + service worker. Only the local app shell is cached.
+// The service worker never caches YouTube streams or API responses.
+if('serviceWorker' in navigator && window.isSecureContext){
+ window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('Offline setup failed',e)));
+}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvent=e;$('installButton').hidden=false});$('installButton').onclick=async()=>{if(installEvent){await installEvent.prompt();installEvent=null;$('installButton').hidden=true}};
+async function updateQuota(){
+ try{const info=await navigator.storage?.estimate();if(!info?.quota)return;
+ const mb=n=>(n/1048576).toFixed(1)+' MB';
+ $('quotaStatus').textContent='Browser storage · '+mb(info.usage||0)+' / '+mb(info.quota);
+ $('quotaBar').hidden=false;$('quotaBar').value=Math.min(100,(info.usage||0)/info.quota*100);
+ }catch{}
+}
+function online(){$('offline').hidden=navigator.onLine;if(!navigator.onLine&&tab!=='watch')navigate('downloads')}
+window.addEventListener('online',online);window.addEventListener('offline',online);
+async function verifyShell(){
+ if(!('serviceWorker' in navigator)||!window.isSecureContext){$('shellStatus').textContent='Browser មិនគាំទ្រ Offline app shell។';return}
+ try{await navigator.serviceWorker.ready;const hit=await caches.match(new URL('index.html',location.href),{cacheName:'vynaa-app-shell-v9-access'});$('shellStatus').textContent=hit?'Offline ready · អាចបើកកម្មវិធីដោយគ្មានអ៊ីនធឺណិត':'សូម Refresh ម្ដងទៀត ដើម្បីរៀបចំ Offline។'}catch{$('shellStatus').textContent='Offline setup failed · សូម Refresh'}
+}
+if(window.VynaaMembership?.backend)$('ownerAdminLink').href=window.VynaaMembership.backend+'/license/admin';window.VynaaMembership?.monitor();renderAppearance();cover(storage.read('cover',''));renderChips();navigate(navigator.onLine?'home':'downloads');online();renderLocal();verifyShell();navigator.serviceWorker?.addEventListener('controllerchange',verifyShell);if(navigator.onLine)loadHome();
+</script>
+</body>
+</html>
