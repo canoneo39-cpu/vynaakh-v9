@@ -390,6 +390,22 @@ def download(
         raise HTTPException(500, "Download could not be completed.")
 
 
+
+# V10: serve a separate, credential-free Telegram browser client.
+# Login and MTProto connections occur on the user's device, not on this API.
+@app.get("/telegram-chat", include_in_schema=False)
+async def telegram_chat():
+    return FileResponse(
+        BASE_DIR / "telegram-chat.html", media_type="text/html",
+        headers={
+            "Cache-Control": "no-store, private",
+            "X-Content-Type-Options": "nosniff",
+            "Referrer-Policy": "no-referrer",
+            "Content-Security-Policy": "frame-ancestors https://vynaakh-v9.netlify.app",
+            "Permissions-Policy": "microphone=(self), camera=(), geolocation=()",
+        },
+    )
+
 # Invitation-based VynaaKH membership; existing download API is unchanged.
 from membership import router as membership_router
 app.include_router(membership_router)

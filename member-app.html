@@ -14,7 +14,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>VynaaKH V9.4 · Member</title>
+<title>VynaaKH V10 · Member</title>
 <script src="config.js"></script>
 <script src="membership-client.js"></script>
 <style>
@@ -199,6 +199,16 @@ body.desktop-watch #playerDock:not(.mini){max-width:none;border-radius:0 0 14px 
  #playerDock:is(:fullscreen,:-webkit-full-screen).quick-open .quick-video{flex:auto;min-height:0}
  #playerDock:is(:fullscreen,:-webkit-full-screen).quick-open #vynaaFullBar{grid-column:1/-1}
 }
+
+/* V10: isolated Telegram panel; keep existing video and dock alive. */
+.nav-inner{grid-template-columns:repeat(6,minmax(0,1fr))}
+.nav button{font-size:11px}.nav button .navicon{max-width:100%}
+#telegramPage{max-width:1050px;margin:auto;padding-top:12px}
+#telegramFrame{display:block;width:100%;height:max(420px,calc(100dvh - var(--header) - var(--nav) - 112px));border:1px solid var(--line);border-radius:16px;background:#10161e}
+body.telegram-open.with-mini #playerDock.mini{position:sticky!important;top:calc(var(--header) + env(safe-area-inset-top))!important;bottom:auto!important;left:auto!important;right:auto!important;margin:0 auto!important;max-width:520px!important}
+body.telegram-open.with-mini main{padding-bottom:calc(var(--nav) + env(safe-area-inset-bottom) + 15px)!important}
+body.telegram-open.with-mini #telegramFrame{height:max(340px,calc(100dvh - var(--header) - var(--nav) - var(--mini-height,250px) - 100px))}
+@media(min-width:1000px){body.telegram-open.with-mini{display:grid;grid-template-columns:minmax(340px,42%) minmax(0,1fr);gap:12px;padding:0 12px}body.telegram-open.with-mini>header{grid-column:1/-1;margin:0 -12px}body.telegram-open.with-mini #playerDock.mini{grid-column:1;align-self:start;width:100%;max-width:100%!important}body.telegram-open.with-mini main{grid-column:2;width:100%;min-width:0}body.telegram-open.with-mini #telegramFrame{height:max(500px,calc(100dvh - var(--header) - var(--nav) - 105px))}}
 </style>
 </head>
 <body>
@@ -207,6 +217,7 @@ body.desktop-watch #playerDock:not(.mini){max-width:none;border-radius:0 0 14px 
  <div class="topbar wrap">
   <button class="brand" data-nav="home" aria-label="VynaaKH Home"><span class="mark" id="brandMark" data-icon="wave"></span><span><strong>VynaaKH</strong><small>តន្ត្រី & វីដេអូ</small></span></button>
   <button class="icon" data-nav="search" aria-label="Search" data-icon="search"></button>
+  <button class="icon" data-nav="telegramPage" aria-label="Telegram chat" data-icon="chat"></button>
   <button class="icon" data-nav="settings" aria-label="Settings" data-icon="settings"></button>
  </div>
  <form class="searchbar wrap" id="searchForm" hidden><input id="searchInput" type="search" autocomplete="off" placeholder="ស្វែងរកវីដេអូ · Search videos" aria-label="Search videos"><button class="icon" type="submit" aria-label="Submit search" data-icon="search"></button></form>
@@ -224,7 +235,7 @@ body.desktop-watch #playerDock:not(.mini){max-width:none;border-radius:0 0 14px 
  <div class="player-toolbar" id="playbackToolbar">
   <button class="small-control" id="previousTrack" aria-label="Previous track"><span data-icon="previous"></span></button>
   <button class="small-control" id="nextTrack" aria-label="Next track"><span data-icon="next"></span></button>
-  <button class="small-control" id="vynaaRecToggle" aria-expanded="false">វីដេអូបន្ទាប់</button>
+  <button class="small-control" data-nav="telegramPage"><span data-icon="chat"></span>Chat</button><button class="small-control" id="vynaaRecToggle" aria-expanded="false">វីដេអូបន្ទាប់</button>
   <button class="small-control" id="autoToggle" aria-pressed="true">Autoplay on</button>
   <button class="small-control" id="resumePlayback" hidden><span data-icon="play"></span> Play</button>
   <button class="small-control" id="audioMode" hidden aria-pressed="false"><span data-icon="headphones"></span><span id="audioModeLabel">Audio mode</span></button>
@@ -259,8 +270,9 @@ body.desktop-watch #playerDock:not(.mini){max-width:none;border-radius:0 0 14px 
   <div class="panel"><h3>បន្ថែមពីតំណឯកសារ · Direct media</h3><p>បញ្ចូលតំណ HTTPS ទៅឯកសារ MP4 ឬ MP3 ដែលអ្នកមានសិទ្ធិរក្សាទុក (មិនមែនតំណ YouTube)។</p><label for="directURL" class="label">File URL</label><input class="field" type="url" id="directURL" placeholder="https://…/video.mp4"><label class="label" for="directTitle">ឈ្មោះឯកសារ</label><input class="field" id="directTitle" placeholder="Video title"><label class="label" for="directFormat">Format</label><select id="directFormat" class="field"><option value="mp4">MP4 · Video</option><option value="mp3">MP3 · Audio</option></select><label class="permission"><input id="directPermission" type="checkbox">ខ្ញុំមានសិទ្ធិទាញយក និងរក្សាទុកឯកសារនេះ</label><div class="actions"><button class="primary" id="directSave">Save Offline</button><button class="secondary" id="demoSave">Test offline · MP4</button></div><p class="media-note">Test offline ប្រើវីដេអូគំរូខ្លីរបស់ VynaaKH មិនមែន YouTube ទេ។</p></div>
   <div class="panel"><h3>Download links</h3><p>តំណទាញយកពីសេវាកម្មដែលមានសិទ្ធិ។ បើមិនអាច Save Offline បាន សូមចុច Open file ដើម្បីទាញយកតាម Browser រួច Import ចូលវិញ។</p><div id="downloadList"></div></div>
  </section>
+<section id="telegramPage" class="page" hidden><div class="row spread"><h1>Telegram</h1><a id="tgExternal" href="https://web.telegram.org/" target="_blank" rel="noopener noreferrer" class="secondary">បើក Telegram Web ↗</a></div><p class="meta" style="margin:8px 0">មើលវីដេអូ និងតបសារផ្ទាល់ខ្លួន។ ខលសំឡេង និងវីដេអូតាម Telegram ផ្លូវការ។</p><iframe id="telegramFrame" title="Telegram personal chat" allow="microphone https://vynaakh-v9.onrender.com" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-downloads allow-modals" referrerpolicy="no-referrer"></iframe><p class="meta">ប្រសិនបើផ្ទាំងមិនបើក សូមពិនិត្យថា Render បាន Deploy V10 រួចរាល់។</p></section>
  <section id="settings" class="page settings" hidden>
-  <h1>ការកំណត់ · Settings</h1><p class="meta">VynaaKH V9.4</p>
+  <h1>ការកំណត់ · Settings</h1><p class="meta">VynaaKH V10</p>
   <div class="panel" id="appearancePanel">
    <h2>រូបរាងកម្មវិធី · Appearance</h2>
    <div class="appearance-preview" id="appearancePreview"><img id="brandPreview" src="icon-192.png" alt="រូបតំណាង"><div><strong>VynaaKH</strong><p>តន្ត្រី &amp; វីដេអូ</p></div></div>
@@ -299,6 +311,7 @@ body.desktop-watch #playerDock:not(.mini){max-width:none;border-radius:0 0 14px 
  <button data-nav="search"><span class="navicon" data-icon="search"></span>Search</button>
  <button data-nav="saved"><span class="navicon" data-icon="bookmark"></span>Saved</button>
  <button data-nav="downloads"><span class="navicon" data-icon="download"></span>Downloads</button>
+ <button data-nav="telegramPage"><span class="navicon" data-icon="chat"></span>Chat</button>
  <button data-nav="settings"><span class="navicon" data-icon="settings"></span>Settings</button>
 </div></nav>
 <dialog id="downloadDialog" aria-labelledby="downloadDialogTitle">
@@ -318,6 +331,7 @@ function icon(name){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+(icons
 icons.next='<path d="m5 5 12 7-12 7zM19 5v14"/>';icons.previous='<path d="m19 5-12 7 12 7zM5 5v14"/>';icons.headphones='<path d="M3 14v-2a9 9 0 0 1 18 0v2M3 14h4v6H3zm14 0h4v6h-4z"/>';icons.pip='<rect x="3" y="4" width="18" height="16" rx="2"/><rect x="12" y="11" width="7" height="6" rx="1"/>';
 icons.moon='<path d="M20 15a9 9 0 0 1-11-11 9 9 0 1 0 11 11z"/><path d="M17 4v4m-2-2h4"/>';icons.move='<path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/>';
 icons.desktop='<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8m-4-3v3"/>';
+icons.chat='<path d="M21 12a8.5 8.5 0 0 1-8.5 8.5H4l2-5a8.5 8.5 0 1 1 15-3.5Z"/><path d="M9 12h6m-6 4h4"/>';
 document.querySelectorAll('[data-icon]').forEach(n=>n.innerHTML=icon(n.dataset.icon));
 function el(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n}
 function btn(label,ico,fn,cls='secondary'){const b=el('button',cls);if(ico)b.innerHTML=icon(ico);if(label)b.append(document.createTextNode(label));b.onclick=fn;return b}
@@ -358,6 +372,9 @@ function renderSaved(){const q=$('savedFilter').value.trim().toLowerCase(),list=
 const catId={Music:'10',Comedy:'23',Gaming:'20',News:'25'};
 function renderChips(){$('categories').replaceChildren();['All','Music','Comedy','Gaming','News','Saved'].forEach(c=>{let b=btn(c,null,()=>chooseCategory(c),'pill'+(category===c?' active':''));b.setAttribute('aria-pressed',String(category===c));$('categories').append(b)})}
 function navigate(next){if(next==='watch'&&!activeVideo)return;
+ document.body.classList.toggle('telegram-open',next==='telegramPage');
+ if(next==='telegramPage'&&!$('telegramFrame').getAttribute('src')){$('telegramFrame').src='https://vynaakh-v9.onrender.com/telegram-chat';}
+
  const before=tab;if(before!==next&&before!=='watch')browseScroll.set(before,window.scrollY);
 if(next!=='watch'){lastTab=next;tab=next}else tab='watch';document.querySelectorAll('main>.page').forEach(p=>p.hidden=p.id!==tab);document.querySelectorAll('.nav [data-nav]').forEach(b=>{const on=b.dataset.nav===tab||(tab==='watch'&&b.dataset.nav===lastTab);b.classList.toggle('active',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});$('searchForm').hidden=tab!=='search';$('categories').hidden=tab!=='home';updateDock();window.scrollTo({top:tab==='watch'?0:(before!==tab?browseScroll.get(tab)||0:window.scrollY),behavior:'instant'});if(tab==='saved')renderSaved();if(tab==='downloads'){renderDownloads();renderLocal()}if(tab==='settings'){$('keyInput').value=key;$('endpoint').value=endpoint}if(tab==='home'||tab==='search'||tab==='channelPage')schedulePaging()}
 document.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>navigate(b.dataset.nav));
