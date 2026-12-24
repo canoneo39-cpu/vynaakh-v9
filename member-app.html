@@ -14,7 +14,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>VynaaKH V10.3 · Member</title>
+<title>VynaaKH V10.4 · Member</title>
 <script src="config.js"></script>
 <script src="membership-client.js"></script>
 <style>
@@ -215,6 +215,20 @@ body.telegram-open.with-mini #telegramFrame{height:max(340px,calc(100dvh - var(-
 .subscription-controls .subscribe-external{font-size:13px;text-decoration:underline;color:var(--accent,#79dbc8);padding:7px}
 #watchChannel{flex-wrap:wrap}.follow-row{display:flex;align-items:center;gap:10px;padding:12px;border-radius:14px;border:1px solid #34414a;margin:8px 0;flex-wrap:wrap}.follow-row .channel-open{flex:1;min-width:100px}.follow-row .avatar{flex:none}
 #refreshDiscovery{padding:7px 11px;font-size:13px;white-space:nowrap}#home .heading{flex-wrap:wrap;gap:8px}#homeCount{margin-left:auto}
+/* Recent searches follow VynaaKH's own panel and mint-accent visual language. */
+.search-history{margin:0 0 20px;border:1px solid var(--line);background:var(--panel,#192430);border-radius:18px;overflow:hidden}
+.history-heading{padding:12px 14px 8px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.history-heading h2{font-size:16px;line-height:1.5;margin:0}
+.history-clear,.history-more{background:transparent;border:0;color:var(--mint,#79dbc8);font-size:13px;padding:9px;cursor:pointer}
+.history-row{display:flex;gap:6px;align-items:stretch;min-height:49px;border-top:1px solid var(--line)}
+.history-query{display:flex;flex:1;min-width:0;align-items:center;gap:12px;border:0;background:transparent;color:var(--text);text-align:start;padding:10px 14px;cursor:pointer;font-size:15px}
+.history-query span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.history-query svg,.history-remove svg{width:20px;height:20px;flex:none}
+.history-query svg{color:var(--muted,#a9b6bd)}
+.history-query:hover,.history-remove:hover,.history-query:focus-visible,.history-remove:focus-visible{background:#213440;outline:1px solid var(--mint)}
+.history-remove{border:0;background:transparent;color:var(--muted,#a9b6bd);width:48px;flex:none;display:grid;place-items:center;cursor:pointer}
+.history-more{width:100%;border-top:1px solid var(--line);padding:12px}
+.history-setting{gap:10px;align-items:center;margin:8px 0}
 </style>
 </head>
 <body>
@@ -226,7 +240,7 @@ body.telegram-open.with-mini #telegramFrame{height:max(340px,calc(100dvh - var(-
   <button class="icon" data-nav="telegramPage" aria-label="Telegram chat" data-icon="chat"></button>
   <button class="icon" data-nav="settings" aria-label="Settings" data-icon="settings"></button>
  </div>
- <form class="searchbar wrap" id="searchForm" hidden><input id="searchInput" type="search" autocomplete="off" placeholder="ស្វែងរកវីដេអូ · Search videos" aria-label="Search videos"><button class="icon" type="submit" aria-label="Submit search" data-icon="search"></button></form>
+ <form class="searchbar wrap" id="searchForm" hidden><input id="searchInput" type="search" autocomplete="off" enterkeyhint="search" maxlength="200" placeholder="ស្វែងរកវីដេអូ · Search videos" aria-label="Search videos"><button class="icon" type="submit" aria-label="Submit search" data-icon="search"></button></form>
  <div id="categories" class="chips wrap" aria-label="Video categories"></div>
  <div id="offline" class="offline" hidden>Offline · <button data-nav="downloads" style="color:var(--mint);text-decoration:underline">បើក Downloads</button></div>
 </header>
@@ -260,7 +274,11 @@ body.telegram-open.with-mini #telegramFrame{height:max(340px,calc(100dvh - var(-
   <div class="offline-shortcut"><div><strong>មើលដោយគ្មានអ៊ីនធឺណិត</strong><div class="meta" id="homeOfflineCount">0 files · Offline library</div></div><button class="secondary" data-nav="downloads">Downloads</button></div><div class="heading"><h2 id="homeTitle">វីដេអូណែនាំសម្រាប់អ្នក</h2><span id="homeCount"></span><button id="refreshDiscovery" class="secondary" type="button">⟳ វីដេអូថ្មី</button></div>
   <p id="homeStatus" class="status" role="status"></p><div id="homeFeed" class="feed"></div><p id="homeTail" class="status" role="status"></p><button id="homeMore" class="secondary" hidden style="margin:24px auto;display:flex">មើលបន្ថែម · Load more</button>
  </section>
- <section id="search" class="page" hidden><div class="heading"><h1>ស្វែងរក · Search</h1></div><div id="searchStatus" class="status" role="status">វីដេអូណែនាំ · អ្នកអាចស្វែងរកនៅខាងលើ។</div><div id="searchFeed" class="feed"></div><p id="searchTail" class="status" role="status"></p><button id="more" class="secondary" hidden style="margin:24px auto;display:flex">Load more</button></section>
+ <section id="search" class="page" hidden><div class="heading"><h1>ស្វែងរក · Search</h1></div><section id="searchHistoryPanel" class="search-history" aria-labelledby="historyHeading" hidden>
+ <div class="history-heading"><h2 id="historyHeading">ប្រវត្តិស្វែងរក</h2><button id="clearSearchHistory" class="history-clear" type="button">លុបទាំងអស់</button></div>
+ <div id="searchHistoryList" role="list"></div>
+ <button id="searchHistoryMore" class="history-more" type="button" hidden>មើលប្រវត្តិបន្ថែម</button>
+ </section><div id="searchStatus" class="status" role="status">វីដេអូណែនាំ · អ្នកអាចស្វែងរកនៅខាងលើ។</div><div id="searchFeed" class="feed"></div><p id="searchTail" class="status" role="status"></p><button id="more" class="secondary" hidden style="margin:24px auto;display:flex">Load more</button></section>
  <section id="channelPage" class="page" hidden>
   <div class="heading"><button id="channelBack" class="secondary">← ត្រឡប់ក្រោយ</button><span id="channelCount"></span></div>
   <div class="panel"><div class="channel-profile" id="channelProfile"></div><details id="channelDescriptionBox" hidden><summary>អំពី Channel</summary><p id="channelDescription" style="white-space:pre-wrap"></p></details><div id="channelSubscriptions" class="subscription-controls"></div><a id="channelExternal" class="link" target="_blank" rel="noopener">Channel on YouTube</a></div>
@@ -278,7 +296,7 @@ body.telegram-open.with-mini #telegramFrame{height:max(340px,calc(100dvh - var(-
  </section>
 <section id="telegramPage" class="page" hidden><div class="row spread"><h1>Telegram</h1><a id="tgExternal" href="https://web.telegram.org/" target="_blank" rel="noopener noreferrer" class="secondary">បើក Telegram Web ↗</a></div><p class="meta" style="margin:8px 0">មើលវីដេអូ និងតបសារផ្ទាល់ខ្លួន។ ខលសំឡេង និងវីដេអូតាម Telegram ផ្លូវការ។</p><iframe id="telegramFrame" title="Telegram personal chat" allow="microphone https://vynaakh-v9.onrender.com" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-downloads allow-modals" referrerpolicy="no-referrer"></iframe><p class="meta">ប្រសិនបើផ្ទាំងមិនបើក សូមពិនិត្យថា Render បាន Deploy V10 រួចរាល់។</p></section>
  <section id="settings" class="page settings" hidden>
-  <h1>ការកំណត់ · Settings</h1><p class="meta">VynaaKH V10.3</p>
+  <h1>ការកំណត់ · Settings</h1><p class="meta">VynaaKH V10.4</p>
   <div class="panel" id="appearancePanel">
    <h2>រូបរាងកម្មវិធី · Appearance</h2>
    <div class="appearance-preview" id="appearancePreview"><img id="brandPreview" src="icon-192.png" alt="រូបតំណាង"><div><strong>VynaaKH</strong><p>តន្ត្រី &amp; វីដេអូ</p></div></div>
@@ -289,6 +307,7 @@ body.telegram-open.with-mini #telegramFrame{height:max(340px,calc(100dvh - var(-
   </div>
   <div class="panel" id="backgroundPlayHelp"><h2>ស្តាប់នៅផ្ទៃក្រោយ</h2><p>សម្រាប់ MP4/MP3 ដែលអ្នកមានសិទ្ធិ និងបាន Import ឬរក្សាទុកក្នុង Downloads៖ ចាក់ឯកសារ រួចចុច «ស្តាប់សំឡេង»។ បន្ទាប់មកអាចប្តូរទៅកម្មវិធីផ្សេង ឬចាក់សោអេក្រង់ ប្រសិនបើទូរសព្ទអនុញ្ញាត។</p><div class="actions"><button class="primary" data-nav="downloads"><span data-icon="headphones"></span> បើកឯកសារ Offline</button><button class="secondary" id="jumpPlayback">កំណត់ការចាក់សំឡេង</button></div><p class="media-note">មិនគាំទ្រការចាក់ YouTube នៅផ្ទៃក្រោយ។ កុំបិទកម្មវិធីទាំងស្រុង ឬ Force stop។</p></div>
   <div class="panel"><h2>Membership · សមាជិក</h2><p id="memberStatus" role="status">Checking…</p><div class="actions"><button class="secondary" id="memberLogout">Sign out · ចាកចេញ</button><a class="secondary" id="ownerAdminLink" href="https://vynaakh-v9.onrender.com/license/admin" target="_blank" rel="noopener">Owner Admin</a></div><p class="media-note">សិទ្ធិ Offline អតិបរមា 24 ម៉ោងចាប់ពីការផ្ទៀងផ្ទាត់ចុងក្រោយ និងមិនលើសថ្ងៃផុតកំណត់ Key។</p></div>
+  <div class="panel" id="searchHistorySettings"><h2>ប្រវត្តិស្វែងរក</h2><label class="row history-setting"><input type="checkbox" id="keepSearchHistory" checked> រក្សាប្រវត្តិស្វែងរក</label><p class="media-note">ប្រវត្តិរក្សាទុកក្នុង Browser លើឧបករណ៍នេះប៉ុណ្ណោះ។ មិនផ្ញើទៅ Render ឬ Netlify និងមិនធ្វើសមកាលកម្មជាមួយ YouTube ទេ។</p><button type="button" class="secondary danger" id="clearHistorySettings">លុបប្រវត្តិទាំងអស់</button></div>
   <div class="panel"><h2>YouTube Data API v3</h2><p>Enter your own browser-restricted API key. It stays in localStorage on this device and is sent to Google when you search.</p><label for="keyInput" class="label">API key</label><input class="field" id="keyInput" type="password" autocomplete="off" spellcheck="false" placeholder="Paste your API key"><div class="actions"><button id="saveKey" class="primary">Save API key</button><button id="clearKey" class="secondary danger">Remove key</button><button id="showKey" class="secondary">Show</button></div><p id="keyStatus" role="status"></p><a class="link" href="https://console.cloud.google.com/apis/library/youtube.googleapis.com" target="_blank" rel="noopener">Enable YouTube Data API v3</a><p>Restrict the key to YouTube Data API v3 and your Netlify domain (HTTP referrers). A browser-stored key is visible to the person using that browser; do not use a private server key.</p></div>
   <div class="panel"><h2>Download integration</h2><p>ភ្ជាប់ VynaaKH Backend API ដែលអ្នកបាន Deploy លើ Render។ វាផ្តល់ MP4/MP3 សម្រាប់វីដេអូដែលមានសិទ្ធិទាញយក។</p><label class="label" for="endpoint">HTTPS endpoint</label><input id="endpoint" class="field" type="url" placeholder="https://vynaakh-v9.onrender.com/download"><div class="actions"><button id="saveEndpoint" class="primary">Save endpoint</button><button id="testEndpoint" class="secondary">Test connection</button></div><p id="endpointStatus" role="status"></p><p>API របស់អ្នកត្រូវអនុញ្ញាត CORS សម្រាប់ domain វេបសាយថ្មី។ គ្មាន URL ពិតប្រាកដរហូតទាល់តែអ្នក Deploy Backend រួច។</p></div>
   <div class="panel" id="playbackSettings"><h2>Playback · ការចាក់បទ</h2><div class="playback-options">
@@ -337,6 +356,7 @@ function icon(name){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+(icons
 icons.next='<path d="m5 5 12 7-12 7zM19 5v14"/>';icons.previous='<path d="m19 5-12 7 12 7zM5 5v14"/>';icons.headphones='<path d="M3 14v-2a9 9 0 0 1 18 0v2M3 14h4v6H3zm14 0h4v6h-4z"/>';icons.pip='<rect x="3" y="4" width="18" height="16" rx="2"/><rect x="12" y="11" width="7" height="6" rx="1"/>';
 icons.moon='<path d="M20 15a9 9 0 0 1-11-11 9 9 0 1 0 11 11z"/><path d="M17 4v4m-2-2h4"/>';icons.move='<path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/>';
 icons.desktop='<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8m-4-3v3"/>';
+icons.history='<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>';
 icons.chat='<path d="M21 12a8.5 8.5 0 0 1-8.5 8.5H4l2-5a8.5 8.5 0 1 1 15-3.5Z"/><path d="M9 12h6m-6 4h4"/>';
 document.querySelectorAll('[data-icon]').forEach(n=>n.innerHTML=icon(n.dataset.icon));
 function el(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n}
@@ -344,6 +364,76 @@ function btn(label,ico,fn,cls='secondary'){const b=el('button',cls);if(ico)b.inn
 const storage={read(k,f){try{return JSON.parse(localStorage.getItem('vynaa3:'+k))??f}catch{return f}},write(k,v){try{localStorage.setItem('vynaa3:'+k,JSON.stringify(v));return true}catch{toast('Storage is full or disabled.');return false}}};
 let key=storage.read('apiKey',''),endpoint=storage.read('endpoint',window.VynaaMembership?.backend?window.VynaaMembership.backend+'/download':''),saved=storage.read('saved',[]),likes=storage.read('likes',[]),downloads=storage.read('downloads',[]),homeVideos=[],results=[],activeVideo=null,tab='home',lastTab='home',category='All',searchToken=0,homeToken=0,moreToken='',timer,toastTimer,installEvent,localURL,db;
 let downloadChoice=null, activeJob=null, localBySource=new Map(), localRenderVersion=0;
+// Local, browser-specific search history; never add automatic discovery keywords or typed fragments.
+const historyKey='searchHistoryV1',historyLimit=60;
+let historyEnabled=storage.read('searchHistoryEnabled',true)!==false;
+let searchHistory=storage.read(historyKey,[]);
+let historyEditing=false,historyExpanded=false,searchComposing=false;
+function cleanQuery(value){return String(value??'').normalize('NFC').trim().replace(/\s+/gu,' ').slice(0,200)}
+function queryKey(value){return cleanQuery(value).toLocaleLowerCase()}
+if(!Array.isArray(searchHistory))searchHistory=[];
+searchHistory=[...new Map(searchHistory.filter(x=>typeof x==='string').map(x=>[queryKey(x),cleanQuery(x)]).filter(([k])=>k)).values()].slice(0,historyLimit);
+function saveSearchQuery(value){
+ const q=cleanQuery(value);if(!historyEnabled||!q)return;
+ const next=[q,...searchHistory.filter(x=>queryKey(x)!==queryKey(q))].slice(0,historyLimit);
+ if(storage.write(historyKey,next)){searchHistory=next;renderSearchHistory()}
+}
+function removeSearchQuery(value){
+ const next=searchHistory.filter(q=>queryKey(q)!==queryKey(value));
+ if(storage.write(historyKey,next)){searchHistory=next;renderSearchHistory();updateHistorySettings();toast('បានលុបពាក្យស្វែងរក')}
+}
+function clearAllSearchHistory(){
+ if(!searchHistory.length)return;
+ if(!confirm('តើអ្នកចង់លុបប្រវត្តិស្វែងរកទាំងអស់មែនទេ?'))return;
+ if(storage.write(historyKey,[])){searchHistory=[];historyExpanded=false;renderSearchHistory();updateHistorySettings();toast('បានលុបប្រវត្តិស្វែងរកទាំងអស់')}
+}
+function updateHistorySettings(){
+ $('keepSearchHistory').checked=historyEnabled;
+ $('clearHistorySettings').disabled=!searchHistory.length;
+}
+function renderSearchHistory(){
+ const panel=$('searchHistoryPanel'),list=$('searchHistoryList'),query=queryKey($('searchInput').value);
+ const matches=searchHistory.filter(q=>!query||queryKey(q).includes(query));
+ const show=tab==='search'&&(!query||historyEditing)&&matches.length>0;
+ panel.hidden=!show;
+ if(!show)return;
+ $('historyHeading').textContent=query?'ពាក្យធ្លាប់ស្វែងរកដែលត្រូវគ្នា':'ប្រវត្តិស្វែងរក';
+ const limit=historyExpanded&&!query?historyLimit:8;
+ list.replaceChildren();
+ for(const q of matches.slice(0,limit)){
+  const row=el('div','history-row');row.setAttribute('role','listitem');
+  const use=btn('', 'history',()=>submitSearchHistory(q),'history-query');use.type='button';use.append(el('span','',q));use.setAttribute('aria-label','ស្វែងរកម្តងទៀត '+q);
+  const remove=btn('', 'close',()=>removeSearchQuery(q),'history-remove');remove.type='button';remove.setAttribute('aria-label','លុបពីប្រវត្តិ '+q);
+  row.append(use,remove);list.append(row);
+ }
+ $('searchHistoryMore').hidden=!!query||matches.length<=8;
+ $('searchHistoryMore').textContent=historyExpanded?'បង្ហាញតិចជាងនេះ':'មើលប្រវត្តិបន្ថែម';
+ $('searchHistoryMore').setAttribute('aria-expanded',String(historyExpanded));
+}
+function submitSearchHistory(value){
+ if(searchComposing)return;
+ const input=$('searchInput'),q=cleanQuery(value);
+ const changed=input.value.trim()!==q;
+ input.value=q;historyEditing=false;historyExpanded=false;
+ if(changed)resetSearch();
+ if(q)saveSearchQuery(q);
+ renderSearchHistory();input.blur();clearTimeout(timer);
+ // If the live search already fetched this exact query, keep those results and avoid a repeat API call.
+ if(!changed&&searchPaging?.q===q&&(searchPaging.busy||searchPaging.started&&!searchPaging.failed))return;
+ searchVideos();
+}
+$('clearSearchHistory').onclick=clearAllSearchHistory;
+$('clearHistorySettings').onclick=clearAllSearchHistory;
+$('searchHistoryMore').onclick=()=>{historyExpanded=!historyExpanded;renderSearchHistory()};
+$('keepSearchHistory').onchange=e=>{
+ if(storage.write('searchHistoryEnabled',e.target.checked)){historyEnabled=e.target.checked;toast(historyEnabled?'រក្សាប្រវត្តិស្វែងរក':'បានផ្អាករក្សាប្រវត្តិ')}
+ updateHistorySettings();renderSearchHistory();
+};
+$('searchInput').addEventListener('focus',()=>{historyEditing=true;renderSearchHistory()});
+$('searchInput').addEventListener('compositionstart',()=>{searchComposing=true;clearTimeout(timer)});
+$('searchInput').addEventListener('compositionend',()=>{searchComposing=false;handleSearchInput()});
+$('searchInput').addEventListener('keydown',e=>{if(e.key==='Escape'&&$('searchInput').value){historyEditing=false;renderSearchHistory()}});
+
 // Persistent user preferences; the existing vynaa3 data namespace remains unchanged.
 let autoplayEnabled=storage.read('autoplayEnabled',true)!==false;
 let countdownDelay=Number(storage.read('countdownDelay',5));if(![3,5,10,15].includes(countdownDelay))countdownDelay=5;
@@ -487,7 +577,7 @@ function navigate(next){if(next==='watch'&&!activeVideo)return;
  if(next==='telegramPage'&&!$('telegramFrame').getAttribute('src')){$('telegramFrame').src='https://vynaakh-v9.onrender.com/telegram-chat';}
 
  const before=tab;if(before!==next&&before!=='watch')browseScroll.set(before,window.scrollY);
-if(next!=='watch'){lastTab=next;tab=next}else tab='watch';document.querySelectorAll('main>.page').forEach(p=>p.hidden=p.id!==tab);document.querySelectorAll('.nav [data-nav]').forEach(b=>{const on=b.dataset.nav===tab||(tab==='watch'&&b.dataset.nav===lastTab);b.classList.toggle('active',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});$('searchForm').hidden=tab!=='search';$('categories').hidden=tab!=='home';updateDock();window.scrollTo({top:tab==='watch'?0:(before!==tab?browseScroll.get(tab)||0:window.scrollY),behavior:'instant'});if(tab==='search'&&!$('searchInput').value.trim()){showDiscoverySearch();ensureDiscovery()}if(tab==='saved'){renderSaved();if(key&&saved.length)avatars(saved).then(()=>{if(tab==='saved')renderSaved()})}if(tab==='downloads'){renderDownloads();renderLocal()}if(tab==='settings'){$('keyInput').value=key;$('endpoint').value=endpoint}if(tab==='home'||tab==='search'||tab==='channelPage')schedulePaging()}
+if(next!=='watch'){lastTab=next;tab=next}else tab='watch';document.querySelectorAll('main>.page').forEach(p=>p.hidden=p.id!==tab);document.querySelectorAll('.nav [data-nav]').forEach(b=>{const on=b.dataset.nav===tab||(tab==='watch'&&b.dataset.nav===lastTab);b.classList.toggle('active',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});$('searchForm').hidden=tab!=='search';$('categories').hidden=tab!=='home';updateDock();window.scrollTo({top:tab==='watch'?0:(before!==tab?browseScroll.get(tab)||0:window.scrollY),behavior:'instant'});if(tab==='search'){historyEditing=document.activeElement===$('searchInput');renderSearchHistory();if(!$('searchInput').value.trim()){showDiscoverySearch();ensureDiscovery()}}if(tab==='saved'){renderSaved();if(key&&saved.length)avatars(saved).then(()=>{if(tab==='saved')renderSaved()})}if(tab==='downloads'){renderDownloads();renderLocal()}if(tab==='settings'){updateHistorySettings();$('keyInput').value=key;$('endpoint').value=endpoint}if(tab==='home'||tab==='search'||tab==='channelPage')schedulePaging()}
 document.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>navigate(b.dataset.nav));
 function chooseCategory(c){if(c==='Saved'){navigate('saved');return}category=c;$('refreshDiscovery').hidden=c!=='All';renderChips();$('homeTitle').textContent=c==='All'?'វីដេអូណែនាំសម្រាប់អ្នក':c==='Following'?'Channel ដែលបានជាវ':c;loadHome()}
 $('savedFilter').oninput=renderSaved;
@@ -687,12 +777,17 @@ async function searchVideos(append=false){
  }catch(e){if(st===searchPaging){st.failed=true;$('searchTail').textContent='Search failed: '+e.message}}
  finally{if(st===searchPaging){st.busy=false;moreUI('search',st,st.done?'បានបង្ហាញលទ្ធផលទាំងអស់។':st.failed?($('searchTail').textContent.startsWith('Search failed')?$('searchTail').textContent:'ចុចមើលបន្ថែម ដើម្បីបន្ត។'):'');if(!st.done&&!st.failed)resumePaging()}}
 }
-$('searchForm').onsubmit=e=>{e.preventDefault();searchVideos()};
+$('searchForm').onsubmit=e=>{e.preventDefault();submitSearchHistory($('searchInput').value)};
 function resetSearch(){
- clearTimeout(timer);++searchToken;searchPaging=null;moreToken='';results=[];$('searchFeed').replaceChildren();moreUI('search',null,'');
+ clearTimeout(timer);++searchToken;searchPaging=null;moreToken='';results=[];untrackCards($('searchFeed'));$('searchFeed').replaceChildren();moreUI('search',null,'');
  if($('searchInput').value.trim())$('searchStatus').textContent='រង់ចាំស្វែងរក…';else {showDiscoverySearch();ensureDiscovery();}
 }
-$('searchInput').oninput=()=>{resetSearch();if($('searchInput').value.trim().length>=2)timer=setTimeout(()=>searchVideos(),850)};
+function handleSearchInput(){
+ historyEditing=true;historyExpanded=false;resetSearch();renderSearchHistory();
+ if(!searchComposing&&$('searchInput').value.trim().length>=2)timer=setTimeout(()=>searchVideos(),850);
+}
+$('searchInput').oninput=handleSearchInput;
+
 $('more').onclick=()=>searchVideos(true);$('homeMore').onclick=()=>loadMoreHome();
 $('refreshDiscovery').onclick=async()=>{
  if(category!=='All'||!key||discoveryRequest)return;
@@ -986,7 +1081,7 @@ function play(v,options={}){
   toast('គ្មានអ៊ីនធឺណិត · សូមជ្រើសឯកសារក្នុង Downloads');navigate('downloads');return;
  }
  const {keepView=false,continueQueue=false,restart=false}=options;
- const old=activeVideo,same=old?.id===v.id;if(!v.local)noteOffers([v.id]);
+ const old=activeVideo,same=old?.id===v.id;if(!v.local){noteOffers([v.id]);if(tab==='search'&&$('searchInput').value.trim()&&results.some(x=>x.id===v.id)){saveSearchQuery($('searchInput').value);historyEditing=false;renderSearchHistory()}}
  if(!continueQueue){queue=sourceQueue(v);if(!v.local&&((tab==='home'&&category==='All')||(tab==='search'&&!$('searchInput').value.trim())||tab==='watch'))queue=[v,...mixVideos([...queue,...discoveryPool].filter(x=>x.id!==v.id))];if(tab!=='watch')queueOrigin=v.local?null:tab==='home'?{kind:'home',context:homePaging?.context}:tab==='search'?{kind:'search',context:searchPaging?.context}:tab==='channelPage'?{kind:'channel',context:channelState}:null;}
  cancelNext();showPlaybackNotice('');$('resumePlayback').hidden=true;
  if(same&&!restart&&!sleepReloadNeeded){if(!keepView)navigate('watch');if(sleepStopped)$('resumePlayback').hidden=false;syncPlaybackOptions();renderRelated();return}
