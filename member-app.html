@@ -14,7 +14,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>VynaaKH V10.4 · Member</title>
+<title>VynaaKH V11 · Member</title>
 <script src="config.js"></script>
 <script src="membership-client.js"></script>
 <style>
@@ -288,7 +288,8 @@ body.telegram-open.with-mini #telegramFrame{height:max(340px,calc(100dvh - var(-
  </section>
  <section id="saved" class="page" hidden><div class="heading"><h1>វីដេអូដែលបានរក្សាទុក</h1><span id="savedCount"></span></div><input id="savedFilter" class="field" type="search" placeholder="Filter saved videos…" aria-label="Filter saved videos"><div id="savedFeed" class="feed"></div></section>
  <section id="downloads" class="page" hidden>
-  <div class="heading"><h1>Downloads · Offline</h1></div><div class="offline-ready" id="shellStatus" role="status">កំពុងរៀបចំ Offline…</div>
+  <div class="heading"><h1>Downloads · Offline</h1></div>
+  <div class="panel" id="lanAccess"><h3>Local Wi-Fi · ផ្ទេរឯកសារ</h3><p>ភ្ជាប់ Wi-Fi ជាមួយ Local Server របស់អ្នក។ បើកបណ្ណាល័យរួម ឬផ្ញើឯកសារដែលមានសិទ្ធិចែកចាយ។</p><label class="label" for="lanURL">Local Server URL</label><input id="lanURL" class="field" type="url" placeholder="http://192.168.1.100:8765"><button id="lanOpen" type="button" class="primary" style="margin-top:12px">បើក Local Wi-Fi</button><p class="meta">ប្រើតែ IP ក្នុងបណ្ដាញផ្ទាល់ខ្លួន។ Key របស់ Local Server ដាច់ដោយឡែកពី Key Online។</p></div><div class="offline-ready" id="shellStatus" role="status">កំពុងរៀបចំ Offline…</div>
   <div class="panel" id="jobPanel" hidden><div class="row spread"><h3 id="jobTitle">កំពុងទាញយក</h3><button id="cancelDownload" class="secondary danger">Cancel</button></div><progress id="jobProgress" max="100" aria-label="Download progress"></progress><p id="jobStatus" role="status" aria-live="polite"></p></div>
   <div class="panel"><div class="row spread"><h3>វីដេអូ និងតន្ត្រី Offline</h3><span class="small muted" id="storageCount">0 files</span></div><p>ចាក់វីដេអូ និង MP3 ដែលបានរក្សាទុក ទោះគ្មានអ៊ីនធឺណិត។ ឯកសារស្ថិតក្នុងឧបករណ៍នេះ។</p><div class="actions"><label class="primary file"><span data-icon="upload"></span> Import media<input type="file" id="importFiles" accept="video/*,audio/*,.mp4,.mp3,.m4a,.webm" multiple></label><button id="keepStorage" class="secondary">Keep offline files</button></div><div class="offline-meter"><span class="meta" id="quotaStatus">Device storage</span><progress id="quotaBar" max="100" value="0" hidden aria-label="Browser storage usage"></progress></div><p id="importStatus" role="status"></p><input class="field" id="localFilter" type="search" placeholder="ស្វែងរកឯកសារ Offline…" aria-label="Filter offline files"><div id="localFiles"></div></div>
   <div class="panel"><h3>បន្ថែមពីតំណឯកសារ · Direct media</h3><p>បញ្ចូលតំណ HTTPS ទៅឯកសារ MP4 ឬ MP3 ដែលអ្នកមានសិទ្ធិរក្សាទុក (មិនមែនតំណ YouTube)។</p><label for="directURL" class="label">File URL</label><input class="field" type="url" id="directURL" placeholder="https://…/video.mp4"><label class="label" for="directTitle">ឈ្មោះឯកសារ</label><input class="field" id="directTitle" placeholder="Video title"><label class="label" for="directFormat">Format</label><select id="directFormat" class="field"><option value="mp4">MP4 · Video</option><option value="mp3">MP3 · Audio</option></select><label class="permission"><input id="directPermission" type="checkbox">ខ្ញុំមានសិទ្ធិទាញយក និងរក្សាទុកឯកសារនេះ</label><div class="actions"><button class="primary" id="directSave">Save Offline</button><button class="secondary" id="demoSave">Test offline · MP4</button></div><p class="media-note">Test offline ប្រើវីដេអូគំរូខ្លីរបស់ VynaaKH មិនមែន YouTube ទេ។</p></div>
@@ -296,7 +297,7 @@ body.telegram-open.with-mini #telegramFrame{height:max(340px,calc(100dvh - var(-
  </section>
 <section id="telegramPage" class="page" hidden><div class="row spread"><h1>Telegram</h1><a id="tgExternal" href="https://web.telegram.org/" target="_blank" rel="noopener noreferrer" class="secondary">បើក Telegram Web ↗</a></div><p class="meta" style="margin:8px 0">មើលវីដេអូ និងតបសារផ្ទាល់ខ្លួន។ ខលសំឡេង និងវីដេអូតាម Telegram ផ្លូវការ។</p><iframe id="telegramFrame" title="Telegram personal chat" allow="microphone https://vynaakh-v9.onrender.com" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-downloads allow-modals" referrerpolicy="no-referrer"></iframe><p class="meta">ប្រសិនបើផ្ទាំងមិនបើក សូមពិនិត្យថា Render បាន Deploy V10 រួចរាល់។</p></section>
  <section id="settings" class="page settings" hidden>
-  <h1>ការកំណត់ · Settings</h1><p class="meta">VynaaKH V10.4</p>
+  <h1>ការកំណត់ · Settings</h1><p class="meta">VynaaKH V11</p>
   <div class="panel" id="appearancePanel">
    <h2>រូបរាងកម្មវិធី · Appearance</h2>
    <div class="appearance-preview" id="appearancePreview"><img id="brandPreview" src="icon-192.png" alt="រូបតំណាង"><div><strong>VynaaKH</strong><p>តន្ត្រី &amp; វីដេអូ</p></div></div>
@@ -1303,6 +1304,13 @@ function fromWatch(saveOffline){
 $('startOfflineDownload').onclick=()=>fromWatch(true);
 $('startLinkDownload').onclick=()=>fromWatch(false);
 $('dialogSettings').onclick=()=>{$('downloadDialog').close();navigate('settings')};
+$('lanURL').value=storage.read('lanURL','');
+$('lanOpen').onclick=()=>{
+ try{const u=new URL($('lanURL').value.trim());const a=u.hostname.split('.').map(Number),privateIP=a.length===4&&a.every(n=>Number.isInteger(n)&&n>=0&&n<=255)&&(a[0]===10||a[0]===192&&a[1]===168||a[0]===172&&a[1]>=16&&a[1]<=31||a[0]===127);
+ if(!['http:','https:'].includes(u.protocol)||!privateIP||u.username||u.password)throw Error();
+ storage.write('lanURL',u.origin);window.open(u.origin,'_blank','noopener');
+ }catch{toast('សូមបញ្ចូល IP Local Server ត្រឹមត្រូវ ដូចជា http://192.168.1.100:8765')}
+};
 $('directSave').onclick=()=>{
  const url=validURL($('directURL').value.trim());
  if(!url||!$('directPermission').checked){toast('សូមបញ្ចូល HTTPS file URL និងបញ្ជាក់សិទ្ធិ។');return}

@@ -7,6 +7,7 @@ import hashlib
 import hmac
 import logging
 import os
+import re
 import secrets
 import sqlite3
 import threading
@@ -65,6 +66,10 @@ DDL = (
     )""",
     """CREATE TABLE IF NOT EXISTS vynaa_owner_sessions (
     token_hash TEXT PRIMARY KEY, owner_hash TEXT NOT NULL, expires_at BIGINT NOT NULL
+    )""",
+    """CREATE TABLE IF NOT EXISTS vynaa_device_info (
+    key_id TEXT PRIMARY KEY REFERENCES vynaa_licenses(id) ON DELETE CASCADE,
+    device_name TEXT NOT NULL, last_seen BIGINT NOT NULL
     )""",
     "CREATE INDEX IF NOT EXISTS vynaa_sessions_key ON vynaa_member_sessions(key_id)",
 )
@@ -140,7 +145,7 @@ def owner(token: str = Depends(bearer)):
             raise HTTPException(401, "Owner session expired. Sign in again.")
     return token
 
-def member(token: str = Depends(bearer)):
+def member(request: Request, token: str = Depends(bearer)):
     t = now()
     with db() as conn:
         row = conn.execute("""SELECT k.*, s.expires_at AS session_end FROM vynaa_member_sessions s
@@ -151,7 +156,29 @@ def member(token: str = Depends(bearer)):
         end = min(t + SESSION_SECONDS, row["expires_at"] or t + SESSION_SECONDS)
         if row["session_end"] < end - 3600:
             conn.execute("UPDATE vynaa_member_sessions SET expires_at=? WHERE token_hash=?", (end,digest(token)))
+        observe_device(conn, row["id"], request, t)
         return grant(row, t)
+
+def describe_device(ua: str) -> str:
+    ua = ua[:512]
+    if "Android" in ua:
+        model = re.search(r"Android [^;)]*;\s*([^;)]{1,90}?)(?:\s+Build/|\))", ua)
+        os_name = "Android" + (" · " + model.group(1).strip() if model and model.group(1).strip() not in ("K", "Mobile") else "")
+    elif "iPhone" in ua: os_name = "iPhone"
+    elif "iPad" in ua: os_name = "iPad"
+    elif "Windows" in ua: os_name = "Windows"
+    elif "Macintosh" in ua: os_name = "Mac"
+    elif "Linux" in ua: os_name = "Linux"
+    else: os_name = "Unknown device"
+    browser = "Edge" if "Edg/" in ua or "EdgA/" in ua else "Firefox" if "Firefox/" in ua or "FxiOS/" in ua else "Chrome" if "Chrome/" in ua or "CriOS/" in ua else "Safari" if "Safari/" in ua else "Browser"
+    return os_name + " · " + browser
+
+def observe_device(conn, ident, request, t):
+    name = describe_device(request.headers.get("user-agent", ""))
+    old = conn.execute("SELECT last_seen,device_name FROM vynaa_device_info WHERE key_id=?", (ident,)).fetchone()
+    if not old or old["last_seen"] < t-60 or old["device_name"] != name:
+        conn.execute("""INSERT INTO vynaa_device_info(key_id,device_name,last_seen) VALUES(?,?,?)
+            ON CONFLICT(key_id) DO UPDATE SET device_name=excluded.device_name,last_seen=excluded.last_seen""", (ident,name,t))
 
 def grant(row, t: int):
     expires = row["expires_at"]
@@ -223,9 +250,9 @@ def create_key(data: CreateKey, _=Depends(owner)):
 @router.get("/owner/keys")
 def list_keys(_=Depends(owner)):
     with db() as conn:
-        rows=conn.execute("""SELECT id,label,duration,unit,created_at,activated_at,expires_at,revoked,
-            CASE WHEN device_hash IS NULL THEN 0 ELSE 1 END AS bound
-            FROM vynaa_licenses ORDER BY created_at DESC,id DESC LIMIT 1000""").fetchall()
+        rows=conn.execute("""SELECT k.id,k.label,k.duration,k.unit,k.created_at,k.activated_at,k.expires_at,k.revoked,
+            CASE WHEN k.device_hash IS NULL THEN 0 ELSE 1 END AS bound, d.device_name,d.last_seen
+            FROM vynaa_licenses k LEFT JOIN vynaa_device_info d ON d.key_id=k.id ORDER BY k.created_at DESC,k.id DESC LIMIT 1000""").fetchall()
     t=now()
     return {"keys":[{**dict(r),"status":"revoked" if r["revoked"] else
         "expired" if r["expires_at"] is not None and r["expires_at"]<=t else
@@ -236,7 +263,9 @@ def update_key(conn, ident, action):
     if not row: raise HTTPException(404,"Key not found.")
     if action=="revoke": conn.execute("UPDATE vynaa_licenses SET revoked=1 WHERE id=?",(ident,))
     elif action=="restore": conn.execute("UPDATE vynaa_licenses SET revoked=0 WHERE id=?",(ident,))
-    elif action=="reset-device": conn.execute("UPDATE vynaa_licenses SET device_hash=NULL WHERE id=?",(ident,))
+    elif action=="reset-device":
+        conn.execute("UPDATE vynaa_licenses SET device_hash=NULL WHERE id=?",(ident,))
+        conn.execute("DELETE FROM vynaa_device_info WHERE key_id=?",(ident,))
     conn.execute("DELETE FROM vynaa_member_sessions WHERE key_id=?",(ident,))
 
 @router.post("/owner/keys/{ident}/renew")
@@ -273,6 +302,7 @@ def activate(data: Activate, request: Request):
             row["expires_at"]=expires_from(t,row["duration"],row["unit"])
         conn.execute("UPDATE vynaa_licenses SET activated_at=?,expires_at=?,device_hash=? WHERE id=?",
                      (row["activated_at"],row["expires_at"],device,row["id"]))
+        observe_device(conn,row["id"],request,t)
         token=secrets.token_urlsafe(32)
         conn.execute("DELETE FROM vynaa_member_sessions WHERE key_id=?",(row["id"],))
         conn.execute("INSERT INTO vynaa_member_sessions(token_hash,key_id,expires_at) VALUES (?,?,?)",
