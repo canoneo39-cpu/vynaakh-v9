@@ -14,7 +14,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>VynaaKH V11 · Member</title>
+<title>VynaaKH V12 · Member</title>
 <script src="config.js"></script>
 <script src="membership-client.js"></script>
 <style>
@@ -229,6 +229,13 @@ body.telegram-open.with-mini #telegramFrame{height:max(340px,calc(100dvh - var(-
 .history-remove{border:0;background:transparent;color:var(--muted,#a9b6bd);width:48px;flex:none;display:grid;place-items:center;cursor:pointer}
 .history-more{width:100%;border-top:1px solid var(--line);padding:12px}
 .history-setting{gap:10px;align-items:center;margin:8px 0}
+/* V12 · filtered recommendations; styled for VynaaKH, not a copy of another interface. */
+.watch-rec-tabs{display:flex;align-items:center;gap:8px;overflow-x:auto;scrollbar-width:thin;padding:4px 2px 12px;margin:0 0 4px;position:relative}
+.watch-rec-tabs button{flex:0 0 auto;white-space:nowrap;border-radius:22px;border:1px solid var(--line);background:var(--raised);color:var(--text);padding:8px 13px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.watch-rec-tabs button.selected{background:var(--mint);border-color:var(--mint);color:#102a27}
+.watch-rec-tabs button:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+.watch-rec-tabs[hidden]{display:none!important}
+#relatedStatus{white-space:normal}
 </style>
 </head>
 <body>
@@ -297,7 +304,7 @@ body.telegram-open.with-mini #telegramFrame{height:max(340px,calc(100dvh - var(-
  </section>
 <section id="telegramPage" class="page" hidden><div class="row spread"><h1>Telegram</h1><a id="tgExternal" href="https://web.telegram.org/" target="_blank" rel="noopener noreferrer" class="secondary">បើក Telegram Web ↗</a></div><p class="meta" style="margin:8px 0">មើលវីដេអូ និងតបសារផ្ទាល់ខ្លួន។ ខលសំឡេង និងវីដេអូតាម Telegram ផ្លូវការ។</p><iframe id="telegramFrame" title="Telegram personal chat" allow="microphone https://vynaakh-v9.onrender.com" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-downloads allow-modals" referrerpolicy="no-referrer"></iframe><p class="meta">ប្រសិនបើផ្ទាំងមិនបើក សូមពិនិត្យថា Render បាន Deploy V10 រួចរាល់។</p></section>
  <section id="settings" class="page settings" hidden>
-  <h1>ការកំណត់ · Settings</h1><p class="meta">VynaaKH V11</p>
+  <h1>ការកំណត់ · Settings</h1><p class="meta">VynaaKH V12 Online</p>
   <div class="panel" id="appearancePanel">
    <h2>រូបរាងកម្មវិធី · Appearance</h2>
    <div class="appearance-preview" id="appearancePreview"><img id="brandPreview" src="icon-192.png" alt="រូបតំណាង"><div><strong>VynaaKH</strong><p>តន្ត្រី &amp; វីដេអូ</p></div></div>
@@ -327,7 +334,7 @@ body.telegram-open.with-mini #telegramFrame{height:max(340px,calc(100dvh - var(-
   <div class="channel" id="watchChannel"></div>
   <div class="actionbar" id="watchActions"></div>
   <p class="status" id="watchStatus" role="status"></p>
-  </div><div id="watchRelated"><div class="heading"><h2>វីដេអូណែនាំចម្រុះ</h2></div><div class="feed" id="relatedFeed"></div><button id="relatedMore" class="secondary" hidden>មើលវីដេអូបន្ថែម</button><p id="relatedStatus" class="status" role="status"></p></div>
+  </div><div id="watchRelated"><div class="heading"><h2>វីដេអូណែនាំ</h2></div><div class="watch-rec-tabs" id="watchRecTabs" aria-label="ចម្រោះវីដេអូណែនាំ"><button type="button" data-rec="all" class="selected" aria-pressed="true">ទាំងអស់</button><button type="button" data-rec="series" aria-pressed="false">ពីស៊េរីនេះ</button><button type="button" data-rec="channel" aria-pressed="false">ពីអ្នកបង្ហោះ</button><button type="button" data-rec="related" aria-pressed="false">ពាក់ព័ន្ធ</button></div><div class="feed" id="relatedFeed"></div><button id="relatedMore" class="secondary" hidden>មើលវីដេអូបន្ថែម</button><p id="relatedStatus" class="status" role="status"></p></div>
   <div id="watchExtra"><details class="panel comments" id="comments"><summary><span>មតិយោបល់ · Comments <span id="commentCount" class="muted"></span></span><span data-icon="chevron"></span></summary><div id="commentFeed" class="status"></div></details>
   <details class="panel"><summary>Description</summary><p id="description" style="white-space:pre-wrap"></p></details></div>
  </section>
@@ -584,7 +591,7 @@ function chooseCategory(c){if(c==='Saved'){navigate('saved');return}category=c;$
 $('savedFilter').oninput=renderSaved;
 // 2. YouTube Data API v3. Search is debounced; details and avatars are batched.
 async function api(resource,params){if(!key)throw Error('Add your YouTube API key in Settings.');const u=new URL('https://www.googleapis.com/youtube/v3/'+resource);Object.entries(params).forEach(([k,v])=>u.searchParams.set(k,v));u.searchParams.set('key',key);const res=await fetch(u);let data=await res.json();if(!res.ok)throw Error(data.error?.message||'YouTube API error');return data}
-function normalize(x){const s=x.snippet||{};return{id:typeof x.id==='string'?x.id:x.id.videoId,title:s.title||'Untitled video',channel:s.channelTitle||'',channelId:s.channelId,thumb:s.thumbnails?.high?.url||s.thumbnails?.medium?.url||s.thumbnails?.default?.url,published:s.publishedAt,description:s.description,category:s.categoryId,duration:duration(x.contentDetails?.duration),views:x.statistics?.viewCount,comments:x.statistics?.commentCount}}
+function normalize(x){const s=x.snippet||{};return{id:typeof x.id==='string'?x.id:x.id.videoId,title:s.title||'Untitled video',channel:s.channelTitle||'',channelId:s.channelId,thumb:s.thumbnails?.high?.url||s.thumbnails?.medium?.url||s.thumbnails?.default?.url,published:s.publishedAt,description:s.description,tags:Array.isArray(s.tags)?s.tags.slice(0,32):[],category:s.categoryId,duration:duration(x.contentDetails?.duration),views:x.statistics?.viewCount,comments:x.statistics?.commentCount}}
 async function avatars(videos){
  for(const v of videos){if(v.channelId&&validURL(v.avatar))channelAvatarCache.set(v.channelId,v.avatar)}
  const channelIds=[...new Set(videos.map(v=>v.channelId).filter(id=>channelIdValid(id)&&!channelAvatarCache.has(id)))];
@@ -1091,7 +1098,7 @@ function play(v,options={}){
  const reuseYT=!!old&&!old.local&&!v.local&&ytReady&&ytPlayer;
  const reuseLocal=!!old?.local&&!!v.local&&!!nativeMedia;
  if(!reuseYT&&!reuseLocal)releasePlayer();
- activeVideo=v;relatedLimit=12;$('miniTitle').textContent=v.title;$('comments').open=false;$('commentFeed').replaceChildren();
+ activeVideo=v;relatedLimit=12;recMode='all';$('miniTitle').textContent=v.title;$('comments').open=false;$('commentFeed').replaceChildren();
  renderWatch();if(!v.local)ensureDiscovery();
  if(v.local){
   if(same&&restart&&nativeMedia){nativeMedia.currentTime=0;tryPlayNative(nativeMedia)}
@@ -1181,19 +1188,134 @@ $('channelBack').onclick=()=>navigate(channelBackTab==='watch'&&!activeVideo?'ho
 $('channelMore').onclick=loadChannelPage;
 $('channelSearch').onsubmit=e=>{e.preventDefault();setChannelQuery($('channelQuery').value.trim())};
 $('channelReset').onclick=()=>{$('channelQuery').value='';setChannelQuery('')};
-function relatedVideos(){
- const v=activeVideo;if(!v||v.local)return [];
+// V12: independent filters for the current online video; use only public metadata.
+const recModes={all:'ទាំងអស់',series:'ពីស៊េរីនេះ',channel:'ពីអ្នកបង្ហោះ',related:'ពាក់ព័ន្ធ'};
+let recMode='all';
+const recCache=new Map();
+const recStop=new Set(['the','and','for','from','with','official','video','full','movie','episode','part','khmer','cambodia','រឿង','វីដេអូ','ភាគ','កម្ពុជា','ខ្មែរ','នេះ','ថ្មី','របស់','និង','ក្នុង','ចម្រៀង','បទ']);
+const recNorm=x=>String(x??'').normalize('NFKC').toLowerCase().replace(/[០-៩]/g,c=>String(c.charCodeAt(0)-0x17e0)).replace(/[\p{P}\p{S}\s]+/gu,' ').trim();
+const recEp=/(?:^|[\s._\-–—(])(?:episode|ep|part)\s*[._-]?\s*[0-9០-៩]+|(?:ភាគ(?:ទី)?|វគ្គ(?:ទី)?|ជំពូក(?:ទី)?)\s*[0-9០-៩]+/iu;
+function recSeries(v){
+ let title=String(v?.title||'');const m=recEp.exec(title);
+ if(!m)return '';
+ return recNorm(title.slice(0,m.index).replace(/\b(?:by|official)\b.*$/i,''));
+}
+function recWords(value){
+ const s=recNorm(value);let a;
+ try{a=[...new Intl.Segmenter('km',{granularity:'word'}).segment(s)].filter(x=>x.isWordLike).map(x=>x.segment)}catch{a=s.split(' ')}
+ return new Set(a.filter(x=>x.length>=2&&!/^\d+$/.test(x)&&!recStop.has(x)));
+}
+function recGrams(value){
+ const out=new Set();
+ for(const t of String(value||'').match(/[\u1780-\u17d3]+/g)||[]){const a=Array.from(t);for(let i=0;i+4<=a.length;i++)out.add(a.slice(i,i+4).join(''))}
+ return out;
+}
+function recOverlap(a,b){let n=0;for(const t of a)if(b.has(t))n++;return n}
+function recChannel(a,b){
+ if(a?.channelId&&b?.channelId)return a.channelId===b.channelId;
+ return !!recNorm(a?.channel)&&recNorm(a?.channel)===recNorm(b?.channel);
+}
+function recScore(a,b){
+ if(!a||!b||a.id===b.id)return 0;
+ const sa=recSeries(a),sb=recSeries(b);
+ let s=sa&&sa===sb?15:0;
+ const aw=recWords([a.title,...(Array.isArray(a.tags)?a.tags:[])].join(' ')),bw=recWords([b.title,...(Array.isArray(b.tags)?b.tags:[])].join(' '));
+ s+=Math.min(12,recOverlap(aw,bw)*3);
+ const ag=recGrams(a.title),bg=recGrams(b.title),g=recOverlap(ag,bg);
+ if(g>=3)s+=Math.min(6,12*g/Math.max(ag.size,bg.size));
+ if(a.category&&a.category===b.category)s+=2;
+ if(s>0&&recChannel(a,b))s+=2;
+ return s;
+}
+function recQuery(v,mode){
+ if(mode==='series')return recSeries(v).slice(0,130);
+ const base=recSeries(v)||String(v.title||'').replace(/\b(?:by|official)\b.*$/i,'');
+ return recNorm(base).slice(0,110);
+}
+function recCacheKey(v,mode){return (mode==='channel'?(v.channelId||v.id):v.id)+'|'+mode}
+function recState(v,mode){return recCache.get(recCacheKey(v,mode))}
+function recPool(v){
  const at=queue.findIndex(x=>x.id===v.id),upcoming=at<0?[]:queue.slice(at+1);
- const candidates=uniqueAdd([], [...upcoming,...discoveryPool,...homeVideos,...results,...(channelState?.items||[]),...saved]).filter(x=>x.id!==v.id);
- // Round-robin categories; place a different category/channel before similar ones when available.
+ return uniqueAdd([], [...upcoming,...discoveryPool,...homeVideos,...results,...(channelState?.items||[]),...saved]).filter(x=>x.id!==v.id&&!x.local);
+}
+function relatedVideos(mode=recMode){
+ const v=activeVideo;if(!v||v.local)return [];
+ const extra=mode==='all'?[]:recState(v,mode)?.items||[];
+ const candidates=uniqueAdd([], [...extra,...recPool(v)]).filter(x=>x.id!==v.id);
+ if(mode==='channel')return candidates.filter(x=>recChannel(v,x)).sort((a,b)=>String(b.published||'').localeCompare(String(a.published||'')));
+ if(mode==='series'){
+  const s=recSeries(v);
+  return s?candidates.filter(x=>recSeries(x)===s&&recChannel(v,x)):[];
+ }
+ if(mode==='related'){
+  const remote=new Set(extra.map(x=>x.id));
+  return candidates.map(x=>({x,score:recScore(v,x)+(remote.has(x.id)?3:0)})).filter(o=>o.score>=2).sort((a,b)=>b.score-a.score).map(o=>o.x);
+ }
  const mixed=freshMix(candidates,113);
  const i=mixed.findIndex(x=>!previousOffers.has(x.id)&&x.category&&x.category!==v.category);
  if(i>0)mixed.unshift(mixed.splice(i,1)[0]);
  return mixed;
 }
+// Additional topic searches are requested only after a filter tap, cached for the page,
+// and capped separately to protect the API quota.
+function reserveRecSearch(){
+ const day=new Date().toISOString().slice(0,10),old=storage.read('watchRecBudgetV12',{day:'',count:0});
+ const n=old?.day===day?Number(old.count)||0:0;
+ if(n>=6)return false;
+ return storage.write('watchRecBudgetV12',{day,count:n+1});
+}
+async function fetchRec(v,mode){
+ if(!v||v.local||mode==='all'||!key||!navigator.onLine)return;
+ const k=recCacheKey(v,mode),prior=recCache.get(k);
+ if(prior?.busy||prior?.done)return;
+ const state=prior||{items:[],busy:false,done:false,error:''};recCache.set(k,state);
+ if(recCache.size>40){for(const [id,s] of recCache){if(id!==k&&!s.busy){recCache.delete(id);break}}}
+ state.busy=true;state.error='';renderRelated();
+ try{
+  let detailIds=[];
+  if(mode==='channel'){
+   let id=v.channelId;
+   if(!channelIdValid(id)){
+    const d=await api('videos',{part:'snippet',id:v.id});
+    id=d.items?.[0]?.snippet?.channelId;
+   }
+   if(!channelIdValid(id))throw Error('រកមិនឃើញ Channel ID');
+   const d=await api('channels',{part:'contentDetails',id});
+   const uploads=d.items?.[0]?.contentDetails?.relatedPlaylists?.uploads;
+   if(!uploads)throw Error('រកមិនឃើញបញ្ជីវីដេអូរបស់ Channel');
+   const page=await api('playlistItems',{part:'contentDetails',playlistId:uploads,maxResults:'30'});
+   detailIds=(page.items||[]).map(x=>x.contentDetails?.videoId);
+  }else{
+   const q=recQuery(v,mode);
+   if(!q||mode==='series'&&!channelIdValid(v.channelId)){state.done=true;return}
+   if(!reserveRecSearch()){state.done=true;state.error='បានដល់កម្រិតស្វែងរកបន្ថែមថ្ងៃនេះ។ បង្ហាញលទ្ធផលដែលមានរួច។';return}
+   const params={part:'snippet',type:'video',q,maxResults:'30',videoEmbeddable:'true',order:'relevance'};
+   if(mode==='series')params.channelId=v.channelId;
+   const page=await api('search',params);
+   detailIds=(page.items||[]).map(x=>x.id?.videoId);
+  }
+  detailIds=[...new Set(detailIds.filter(id=>id&&id!==v.id))];
+  if(detailIds.length){
+   const d=await api('videos',{part:'snippet,contentDetails,statistics,status',id:detailIds.join(',')});
+   const map=new Map((d.items||[]).filter(x=>x.status?.embeddable===true&&x.status?.privacyStatus==='public').map(x=>[x.id,normalize(x)]));
+   state.items=await avatars(detailIds.map(id=>map.get(id)).filter(Boolean));
+  }
+  state.done=true;
+ }catch(e){state.error='មិនអាចផ្ទុកវីដេអូបន្ថែម។ សូមពិនិត្យ API Key ឬអ៊ីនធឺណិត។';state.done=false}
+ finally{state.busy=false;if(activeVideo&&!activeVideo.local&&recMode===mode&&recCacheKey(activeVideo,mode)===k)renderRelated()}
+}
+function selectRecMode(mode){
+ if(!activeVideo||activeVideo.local||!Object.hasOwn(recModes,mode))return;
+ recMode=mode;relatedLimit=12;renderRelated();fetchRec(activeVideo,mode);
+}
+function renderRecTabs(){
+ const row=$('watchRecTabs'),v=activeVideo;
+ row.hidden=!v||v.local;
+ for(const b of row.querySelectorAll('button')){const on=b.dataset.rec===recMode;b.classList.toggle('selected',on);b.setAttribute('aria-pressed',String(on))}
+}
 function renderQuick(){
  const list=$('vynaaQuickList');list.replaceChildren();
- const items=relatedVideos().slice(0,16);
+ const items=relatedVideos('all').slice(0,16);
  if(!items.length){list.append(el('p','meta','មិនទាន់មានវីដេអូបន្ទាប់។'));return}
  for(const v of items){const b=btn('',null,()=>{setQuick(false);play(v,{keepView:true})},'quick-video');b.append(image(v.thumb),el('span','',v.title));list.append(b)}
 }
@@ -1205,9 +1327,11 @@ $('fullRecs').onclick=()=>setQuick(!quickIsOpen);
 $('fullBack').onclick=fullScreenPlayer;
 $('quickClose').onclick=()=>setQuick(false);
 $('quickMore').onclick=async()=>{if(isFullScreen())await fullScreenPlayer();setQuick(false);$('watchRelated').scrollIntoView({behavior:'smooth',block:'start'})};
+$('watchRecTabs').querySelectorAll('button').forEach(b=>b.onclick=()=>selectRecMode(b.dataset.rec));
 $('relatedMore').onclick=()=>{relatedLimit+=24;renderRelated()};
 function renderRelated(){
  const v=activeVideo;if(!v)return;
+ renderRecTabs();
  const at=queue.findIndex(x=>x.id===v.id),upcoming=at>=0?queue.slice(at+1):[];
  if(v.local){
   $('relatedMore').hidden=true;$('relatedStatus').textContent='';const list=$('relatedFeed');list.replaceChildren();
@@ -1216,7 +1340,15 @@ function renderRelated(){
  }
  const list=relatedVideos();feed($('relatedFeed'),list.slice(0,relatedLimit));
  $('relatedMore').hidden=list.length<=relatedLimit;
- $('relatedStatus').textContent=list.length?'ជ្រើសវីដេអូក្នុងបញ្ជីនេះ ដើម្បីចាក់នៅក្នុង VynaaKH។':'មិនទាន់មានវីដេអូណែនាំ។ ចូល Channel ឬស្វែងរកវីដេអូ។';
+ const st=recMode==='all'?null:recState(v,recMode);
+ const status=$('relatedStatus');status.textContent='';
+ if(st?.busy)status.textContent='កំពុងផ្ទុកវីដេអូបន្ថែម…';
+ else if(st?.error){status.textContent=st.error;if(!st.done)status.append(btn('សាកម្ដងទៀត',null,()=>fetchRec(v,recMode),'secondary'))}
+ else if(!list.length){
+  const messages={all:'មិនទាន់មានវីដេអូណែនាំ។ ស្វែងរកវីដេអូជាមុន។',series:'មិនទាន់រកឃើញភាគផ្សេងទៀតពីឈ្មោះស៊េរីដូចគ្នា។',channel:'មិនទាន់មានវីដេអូផ្សេងទៀតពីអ្នកបង្ហោះនេះ។',related:'មិនទាន់រកឃើញវីដេអូដែលពាក់ព័ន្ធ។'};
+  status.textContent=messages[recMode];
+  if(recMode!=='all'&&!key)status.append(document.createTextNode(' សូមដាក់ YouTube API Key ក្នុង Settings។'));
+ }
  if(quickIsOpen)renderQuick();
 
 }
