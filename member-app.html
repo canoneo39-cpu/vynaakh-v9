@@ -14,7 +14,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>VynaaKH V12 · Member</title>
+<title>VynaaKH V12.1 · Member</title>
 <script src="config.js"></script>
 <script src="membership-client.js"></script>
 <style>
@@ -236,6 +236,25 @@ body.telegram-open.with-mini #telegramFrame{height:max(340px,calc(100dvh - var(-
 .watch-rec-tabs button:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
 .watch-rec-tabs[hidden]{display:none!important}
 #relatedStatus{white-space:normal}
+
+/* V12.1: offline media cover cards, using locally decoded video frames. */
+#localFiles{display:grid;gap:10px;margin-top:14px}
+#localFiles .offline-card{display:grid;grid-template-columns:minmax(96px,42%) minmax(0,1fr) 32px;gap:9px;align-items:start;padding:10px 0;border-bottom:1px solid var(--line)}
+#localFiles .offline-card:last-child{border-bottom:0}
+.offline-cover{position:relative;aspect-ratio:16/9;min-width:0;width:100%;border-radius:11px;overflow:hidden;display:grid;place-items:center;padding:0;background:linear-gradient(145deg,#294440,#222b39);color:var(--mint)}
+#localFiles .offline-cover img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;border-radius:0}
+.offline-cover .cover-mark{display:grid;place-items:center;gap:2px;font-size:10px;color:var(--muted)}
+.offline-cover .cover-mark svg{width:26px;height:26px;color:var(--mint)}
+.offline-cover .cover-length{position:absolute;bottom:5px;right:5px;font-size:11px;line-height:1.5;font-weight:700;color:#fff;background:#071015d9;border-radius:4px;padding:1px 5px}
+.offline-card .details{min-width:0}
+.offline-card .video-title{font-size:14px;line-height:1.35;text-align:left;padding:0;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.offline-card .meta{font-size:11px;line-height:1.45;margin-top:5px}
+.offline-card .download-tools{margin-top:6px}
+.offline-card .download-tools button{min-height:32px;font-size:11px;padding:4px 8px;gap:5px}
+.offline-card .download-tools svg{width:15px;height:15px}
+#localFiles .offline-card>.icon{width:32px;height:36px;padding:6px}
+@media(max-width:350px){#localFiles .offline-card{grid-template-columns:37% minmax(0,1fr) 28px;gap:6px}#localFiles .offline-card>.icon{width:28px}}
+@media(min-width:740px){#localFiles{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px}}
 </style>
 </head>
 <body>
@@ -304,7 +323,7 @@ body.telegram-open.with-mini #telegramFrame{height:max(340px,calc(100dvh - var(-
  </section>
 <section id="telegramPage" class="page" hidden><div class="row spread"><h1>Telegram</h1><a id="tgExternal" href="https://web.telegram.org/" target="_blank" rel="noopener noreferrer" class="secondary">បើក Telegram Web ↗</a></div><p class="meta" style="margin:8px 0">មើលវីដេអូ និងតបសារផ្ទាល់ខ្លួន។ ខលសំឡេង និងវីដេអូតាម Telegram ផ្លូវការ។</p><iframe id="telegramFrame" title="Telegram personal chat" allow="microphone https://vynaakh-v9.onrender.com" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-downloads allow-modals" referrerpolicy="no-referrer"></iframe><p class="meta">ប្រសិនបើផ្ទាំងមិនបើក សូមពិនិត្យថា Render បាន Deploy V10 រួចរាល់។</p></section>
  <section id="settings" class="page settings" hidden>
-  <h1>ការកំណត់ · Settings</h1><p class="meta">VynaaKH V12 Online</p>
+  <h1>ការកំណត់ · Settings</h1><p class="meta">VynaaKH V12.1 Online</p>
   <div class="panel" id="appearancePanel">
    <h2>រូបរាងកម្មវិធី · Appearance</h2>
    <div class="appearance-preview" id="appearancePreview"><img id="brandPreview" src="icon-192.png" alt="រូបតំណាង"><div><strong>VynaaKH</strong><p>តន្ត្រី &amp; វីដេអូ</p></div></div>
@@ -1473,6 +1492,96 @@ function saveBlob(blob,name){const u=URL.createObjectURL(blob),a=el('a');a.href=
 // 5. Local owned videos (IndexedDB is suitable for video blobs; localStorage is not).
 function openDB(){return new Promise((resolve,reject)=>{const r=indexedDB.open('VynaaKHStore',1);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains('videos'))r.result.createObjectStore('videos',{keyPath:'id',autoIncrement:true})};r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
 async function localStore(mode,fn){db=db||await openDB();return new Promise((resolve,reject)=>{const tx=db.transaction('videos',mode),req=fn(tx.objectStore('videos'));tx.oncomplete=()=>resolve(req.result);tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error)})}
+
+// Thumbnails are created only from the saved local Blob, not a network request.
+// Keep metadata in the existing record and never change the database version.
+const localCoverJobs=new Map(),localCoverFailed=new Set();
+let localCoverBusy=false;
+function isLocalAudio(f){return /^audio\//i.test(f.type||f.blob?.type||'')||/\.(mp3|m4a|wav|ogg|aac|flac|opus)$/i.test(f.name||'')}
+function validLocalCover(value){return typeof value==='string'&&value.length<500000&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(value)}
+function localTime(seconds){if(!Number.isFinite(seconds)||seconds<=0)return '';const t=Math.floor(seconds),h=Math.floor(t/3600),m=Math.floor(t/60)%60;return(h?h+':'+String(m).padStart(2,'0'):m)+':'+String(t%60).padStart(2,'0')}
+function mediaEvent(video,event,ready,action,ms=4000){
+ return new Promise((resolve,reject)=>{
+  let timer;
+  const finish=err=>{clearTimeout(timer);video.removeEventListener(event,done);video.removeEventListener('error',fail);err?reject(err):resolve()};
+  const done=()=>{if(!ready||ready())finish()};
+  const fail=()=>finish(Error('Media preview unavailable'));
+  video.addEventListener(event,done);video.addEventListener('error',fail);
+  timer=setTimeout(()=>finish(Error('Media preview timeout')),ms);
+  try{if(action)action();else if(ready&&ready())done()}catch(e){finish(e)}
+ });
+}
+async function extractLocalCover(blob){
+ const v=document.createElement('video'),url=URL.createObjectURL(blob);
+ v.muted=true;v.playsInline=true;v.preload='auto';
+ v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');
+ v.style.cssText='position:fixed;left:-2000px;top:0;width:160px;height:90px;pointer-events:none;';
+ document.body.append(v);
+ try{
+  await mediaEvent(v,'loadedmetadata',()=>v.readyState>=1,()=>{v.src=url;v.load()},6000);
+  if(!v.videoWidth||!v.videoHeight)throw Error('No video track');
+  const duration=Number.isFinite(v.duration)?v.duration:0;
+  const c=document.createElement('canvas'),ratio=Math.min(1,480/v.videoWidth,270/v.videoHeight);
+  c.width=Math.max(1,Math.round(v.videoWidth*ratio));c.height=Math.max(1,Math.round(v.videoHeight*ratio));
+  const ctx=c.getContext('2d',{willReadFrequently:true});
+  let best=null,bestScore=-1;
+  const times=duration>0?[Math.min(Math.max(0,duration-.1),Math.max(.15,Math.min(6,duration*.12))),duration*.32,duration*.65]:[0];
+  for(const time of times){
+   try{
+    if(Math.abs(v.currentTime-time)>.04)await mediaEvent(v,'seeked',()=>!v.seeking&&v.readyState>=2,()=>{v.currentTime=time},2500);
+    if(v.readyState<2)await mediaEvent(v,'loadeddata',()=>v.readyState>=2,null,2500);
+    ctx.drawImage(v,0,0,c.width,c.height);
+    const pixels=ctx.getImageData(0,0,c.width,c.height).data;
+    let count=0,sum=0,lit=0;
+    for(let i=0;i<pixels.length;i+=64){const l=(pixels[i]*.21+pixels[i+1]*.72+pixels[i+2]*.07);sum+=l;count++;if(l>25)lit++}
+    const score=sum/count+60*lit/count;
+    if(score>bestScore){bestScore=score;best=c.toDataURL('image/jpeg',.82)}
+    if(sum/count>27&&lit/count>.35)break;
+   }catch(e){/* try a different position, or show a fallback */}
+  }
+  if(!validLocalCover(best))throw Error('No decoded frame');
+  return {cover:best,duration};
+ }finally{v.pause();v.removeAttribute('src');v.load();v.remove();URL.revokeObjectURL(url)}
+}
+function paintLocalCover(button,f){
+ const mark=el('span','cover-mark'),audio=isLocalAudio(f);
+ mark.innerHTML=icon(audio?'wave':'play');mark.append(el('span','',audio?'AUDIO':localCoverFailed.has(f.id)?'VIDEO':'កំពុងរៀបចំ…'));
+ button.replaceChildren(mark);
+ if(validLocalCover(f.cover)){
+  const im=el('img');im.alt='';im.decoding='async';im.src=f.cover;
+  im.onerror=()=>{im.remove();mark.lastChild.textContent='VIDEO'};button.append(im);
+ }
+ const length=localTime(f.duration);
+ if(length)button.append(el('span','cover-length',length));
+}
+function queueLocalCover(f){
+ if(isLocalAudio(f)||validLocalCover(f.cover)||localCoverFailed.has(f.id)||localCoverJobs.has(f.id)||!(f.blob instanceof Blob))return;
+ localCoverJobs.set(f.id,f);void runLocalCovers();
+}
+async function runLocalCovers(){
+ if(localCoverBusy||tab!=='downloads')return;
+ localCoverBusy=true;
+ try{
+  while(tab==='downloads'&&localCoverJobs.size){
+   const [id,f]=localCoverJobs.entries().next().value;
+   let result;
+   try{
+    result=await extractLocalCover(f.blob);
+    // Read and patch inside one transaction so a deleted file never reappears.
+    await localStore('readwrite',store=>{
+     const request=store.get(id);
+     request.onsuccess=()=>{const current=request.result;if(current)store.put({...current,cover:result.cover,duration:result.duration})};
+     return request;
+    });
+   }catch(e){if(!result)localCoverFailed.add(id)}
+   finally{localCoverJobs.delete(id)}
+   const button=$('localFiles').querySelector('[data-cover-id="'+String(id)+'"]');
+   if(button)paintLocalCover(button,result?{...f,...result}:f);
+   await new Promise(r=>setTimeout(r,60));
+  }
+ }finally{localCoverBusy=false}
+}
+
 async function renderLocal(){
  const target=$('localFiles'),version=++localRenderVersion;
  try{
@@ -1487,12 +1596,15 @@ async function renderLocal(){
   const q=$('localFilter').value.trim().toLowerCase();files=files.filter(f=>String(f.name).toLowerCase().includes(q));
   target.replaceChildren();if(!files.length){target.append(el('p','',q?'រកមិនឃើញឯកសារ។':'មិនទាន់មានឯកសារ Offline។ ចុច Import media ឬ Test offline ដើម្បីសាកល្បង។'));return}
   files.forEach(f=>{
-   const row=el('div','download-row'),d=el('div','details'),v=localQueue.find(x=>x.id==='local-'+f.id);
-   d.append(btn(f.name,null,()=>play(v),'video-title'),el('div','meta',(f.format||((v.type||'').startsWith('audio/')?'Audio':'Video')).toUpperCase()+' · '+(f.size/1048576).toFixed(1)+' MB · Offline'));
+   const row=el('div','download-row offline-card'),d=el('div','details'),v=localQueue.find(x=>x.id==='local-'+f.id);
+   const titleButton=btn(f.name,null,()=>play(v),'video-title');titleButton.title=f.name;d.append(titleButton,el('div','meta',(f.format||((v.type||'').startsWith('audio/')?'Audio':'Video')).toUpperCase()+' · '+(f.size/1048576).toFixed(1)+' MB · Offline'));
    const tools=el('div','download-tools');tools.append(btn('Save to phone','download',()=>saveBlob(f.blob,f.name),'secondary'));d.append(tools);
    let rm=btn('','trash',async()=>{if(!confirm('Remove this offline file from VynaaKH?'))return;try{if(activeVideo?.id===v.id)closePlayer();if(pendingNext?.id===v.id)cancelNext();await localStore('readwrite',s=>s.delete(f.id));renderLocal()}catch{toast('Could not remove file.')}},'icon danger');rm.setAttribute('aria-label','Delete local file');
-   row.append(btn('','play',()=>play(v),'icon'),d,rm);row.firstChild.setAttribute('aria-label','Play offline media');target.append(row);
-  })
+   const cover=btn('',null,()=>play(v),'offline-cover');cover.dataset.coverId=String(f.id);cover.setAttribute('aria-label','Play '+f.name);paintLocalCover(cover,f);
+   row.append(cover,d,rm);target.append(row);
+   if(tab==='downloads')queueLocalCover(f);
+  });
+  if(tab==='downloads')void runLocalCovers();
  }catch(e){target.textContent='Local storage unavailable: '+e.message}
 }
 $('localFilter').oninput=renderLocal;
