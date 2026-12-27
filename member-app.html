@@ -14,7 +14,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>VynaaKH V13.3 · Member</title>
+<title>VynaaKH V14.0 · Member</title>
 <script src="config.js"></script>
 <script src="membership-client.js"></script>
 <style>
@@ -394,7 +394,15 @@ body.telegram-open.with-mini #telegramFrame{height:max(340px,calc(100dvh - var(-
  </section>
 <section id="telegramPage" class="page" hidden><div class="row spread"><h1>Telegram</h1><a id="tgExternal" href="https://web.telegram.org/" target="_blank" rel="noopener noreferrer" class="secondary">បើក Telegram Web ↗</a></div><p class="meta" style="margin:8px 0">មើលវីដេអូ និងតបសារផ្ទាល់ខ្លួន។ ខលសំឡេង និងវីដេអូតាម Telegram ផ្លូវការ។</p><iframe id="telegramFrame" title="Telegram personal chat" allow="microphone https://vynaakh-v9.onrender.com" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-downloads allow-modals" referrerpolicy="no-referrer"></iframe><p class="meta">ប្រសិនបើផ្ទាំងមិនបើក សូមពិនិត្យថា Render បាន Deploy V10 រួចរាល់។</p></section>
  <section id="settings" class="page settings" hidden>
-  <h1>ការកំណត់ · Settings</h1><p class="meta">VynaaKH V13.3 Online · Watch History</p>
+  <h1>ការកំណត់ · Settings</h1><p class="meta">VynaaKH V14.0 Online · Google Account & Cloud Sync</p>
+  <div class="panel" id="cloudAccountPanel">
+   <h2>គណនី Google · Cloud Sync</h2>
+   <p>រក្សាទុកវីដេអូដែលបាន Save, Like, ជាវ និងប្រវត្តិមើល VynaaKH ដើម្បីបើកនៅឧបករណ៍ផ្សេង។</p>
+   <div id="cloudSignedOut"><button class="primary" type="button" id="cloudPrepare">ភ្ជាប់គណនី Google</button><div id="cloudGoogleButton" style="margin-top:12px"></div></div>
+   <div id="cloudSignedIn" hidden><strong id="cloudProfile" style="display:block;color:var(--mint);font-size:1.15rem"></strong><p id="cloudEmail" class="meta" style="overflow-wrap:anywhere"></p><div class="actions"><button class="primary" id="cloudSyncNow" type="button">រក្សាទុកឥឡូវ · Sync</button><button class="secondary" id="cloudLogout" type="button">ចាកចេញពី Google</button></div></div>
+   <p id="cloudStatus" role="status" aria-live="polite">មិនទាន់ភ្ជាប់គណនី Google</p>
+   <p class="media-note">មិនត្រូវការពាក្យសម្ងាត់ Gmail នៅក្នុង VynaaKH។ ប្រើតែគណនី VynaaKH; មិននាំចូលប្រវត្តិពី YouTube និងមិន Sync ឯកសារ Offline, API Key ឬ Membership Key។</p>
+  </div>
   <div class="panel" id="appearancePanel">
    <h2>រូបរាងកម្មវិធី · Appearance</h2>
    <div class="appearance-preview" id="appearancePreview"><img id="brandPreview" src="icon-192.png" alt="រូបតំណាង"><div><strong>VynaaKH</strong><p>តន្ត្រី &amp; វីដេអូ</p></div></div>
@@ -407,8 +415,8 @@ body.telegram-open.with-mini #telegramFrame{height:max(340px,calc(100dvh - var(-
 <div class="panel" id="backgroundPlayHelp"><h2>ស្តាប់នៅផ្ទៃក្រោយ</h2><p>សម្រាប់ MP4/MP3 ដែលអ្នកមានសិទ្ធិ និងបាន Import ឬរក្សាទុកក្នុង Downloads៖ ចាក់ឯកសារ រួចចុច «ស្តាប់សំឡេង»។ បន្ទាប់មកអាចប្តូរទៅកម្មវិធីផ្សេង ឬចាក់សោអេក្រង់ ប្រសិនបើទូរសព្ទអនុញ្ញាត។</p><div class="actions"><button class="primary" data-nav="downloads"><span data-icon="headphones"></span> បើកឯកសារ Offline</button><button class="secondary" id="jumpPlayback">កំណត់ការចាក់សំឡេង</button></div><p class="media-note">មិនគាំទ្រការចាក់ YouTube នៅផ្ទៃក្រោយ។ កុំបិទកម្មវិធីទាំងស្រុង ឬ Force stop។</p></div>
   <div class="panel"><h2>Membership · សមាជិក</h2><p id="memberStatus" role="status">Checking…</p><div class="actions"><button class="secondary" id="memberLogout">Sign out · ចាកចេញ</button><a class="secondary" id="ownerAdminLink" href="https://vynaakh-v9.onrender.com/license/admin" target="_blank" rel="noopener">Owner Admin</a></div><p class="media-note">សិទ្ធិ Offline អតិបរមា 24 ម៉ោងចាប់ពីការផ្ទៀងផ្ទាត់ចុងក្រោយ និងមិនលើសថ្ងៃផុតកំណត់ Key។</p></div>
   <div class="panel"><h2>វីដេអូណែនាំ · ចំណាប់អារម្មណ៍</h2><p class="media-note">លាក់វីដេអូ ឬ Channel ដែលមិនចាប់អារម្មណ៍ ដោយមិនលុបប្រភេទវីដេអូផ្សេងៗ។</p><div class="row spread"><button id="manageRecommendations" class="secondary" type="button">គ្រប់គ្រងវីដេអូដែលបានលាក់</button><span id="recManageCount" class="meta"></span></div></div>
-  <div class="panel"><h2>ប្រវត្តិមើលវីដេអូ</h2><p>រក្សាប្រវត្តិនៅក្នុងឧបករណ៍នេះប៉ុណ្ណោះ។ អ្នកអាចផ្អាក ស្វែងរក ឬលុបបាន។</p><div class="actions"><button class="secondary" data-nav="watchHistoryPage">គ្រប់គ្រងប្រវត្តិមើល</button></div></div>
- <div class="panel" id="searchHistorySettings"><h2>ប្រវត្តិស្វែងរក</h2><label class="row history-setting"><input type="checkbox" id="keepSearchHistory" checked> រក្សាប្រវត្តិស្វែងរក</label><p class="media-note">ប្រវត្តិរក្សាទុកក្នុង Browser លើឧបករណ៍នេះប៉ុណ្ណោះ។ មិនផ្ញើទៅ Render ឬ Netlify និងមិនធ្វើសមកាលកម្មជាមួយ YouTube ទេ។</p><button type="button" class="secondary danger" id="clearHistorySettings">លុបប្រវត្តិទាំងអស់</button></div>
+  <div class="panel"><h2>ប្រវត្តិមើលវីដេអូ</h2><p>រក្សាប្រវត្តិនៅក្នុងឧបករណ៍នេះ ឬ Cloud ពេលចូល Google។ អ្នកអាចផ្អាក ស្វែងរក ឬលុបបាន។</p><div class="actions"><button class="secondary" data-nav="watchHistoryPage">គ្រប់គ្រងប្រវត្តិមើល</button></div></div>
+ <div class="panel" id="searchHistorySettings"><h2>ប្រវត្តិស្វែងរក</h2><label class="row history-setting"><input type="checkbox" id="keepSearchHistory" checked> រក្សាប្រវត្តិស្វែងរក</label><p class="media-note">ប្រវត្តិរក្សាទុកក្នុង Browser ហើយ Sync ជាមួយគណនី VynaaKH ពេលចូល Google។ មិន Sync ជាមួយ YouTube ទេ។</p><button type="button" class="secondary danger" id="clearHistorySettings">លុបប្រវត្តិទាំងអស់</button></div>
   <div class="panel"><h2>YouTube Data API v3</h2><p>Enter your own browser-restricted API key. It stays in localStorage on this device and is sent to Google when you search.</p><label for="keyInput" class="label">API key</label><input class="field" id="keyInput" type="password" autocomplete="off" spellcheck="false" placeholder="Paste your API key"><div class="actions"><button id="saveKey" class="primary">Save API key</button><button id="clearKey" class="secondary danger">Remove key</button><button id="showKey" class="secondary">Show</button></div><p id="keyStatus" role="status"></p><a class="link" href="https://console.cloud.google.com/apis/library/youtube.googleapis.com" target="_blank" rel="noopener">Enable YouTube Data API v3</a><p>Restrict the key to YouTube Data API v3 and your Netlify domain (HTTP referrers). A browser-stored key is visible to the person using that browser; do not use a private server key.</p></div>
   <div class="panel"><h2>Download integration</h2><p>ភ្ជាប់ VynaaKH Backend API ដែលអ្នកបាន Deploy លើ Render។ វាផ្តល់ MP4/MP3 សម្រាប់វីដេអូដែលមានសិទ្ធិទាញយក។</p><label class="label" for="endpoint">HTTPS endpoint</label><input id="endpoint" class="field" type="url" placeholder="https://vynaakh-v9.onrender.com/download"><div class="actions"><button id="saveEndpoint" class="primary">Save endpoint</button><button id="testEndpoint" class="secondary">Test connection</button></div><p id="endpointStatus" role="status"></p><p>API របស់អ្នកត្រូវអនុញ្ញាត CORS សម្រាប់ domain វេបសាយថ្មី។ គ្មាន URL ពិតប្រាកដរហូតទាល់តែអ្នក Deploy Backend រួច។</p></div>
   <div class="panel" id="playbackSettings"><h2>Playback · ការចាក់បទ</h2><div class="playback-options">
@@ -480,7 +488,7 @@ icons.chat='<path d="M21 12a8.5 8.5 0 0 1-8.5 8.5H4l2-5a8.5 8.5 0 1 1 15-3.5Z"/>
 document.querySelectorAll('[data-icon]').forEach(n=>n.innerHTML=icon(n.dataset.icon));
 function el(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n}
 function btn(label,ico,fn,cls='secondary'){const b=el('button',cls);if(ico)b.innerHTML=icon(ico);if(label)b.append(document.createTextNode(label));b.onclick=fn;return b}
-const storage={read(k,f){try{return JSON.parse(localStorage.getItem('vynaa3:'+k))??f}catch{return f}},write(k,v){try{localStorage.setItem('vynaa3:'+k,JSON.stringify(v));return true}catch{toast('Storage is full or disabled.');return false}}};
+const storage={read(k,f){try{return JSON.parse(localStorage.getItem('vynaa3:'+k))??f}catch{return f}},write(k,v){try{localStorage.setItem('vynaa3:'+k,JSON.stringify(v));window.VynaaCloud?.changed(k);return true}catch{toast('Storage is full or disabled.');return false}}};
 let key=storage.read('apiKey',''),endpoint=storage.read('endpoint',window.VynaaMembership?.backend?window.VynaaMembership.backend+'/download':''),saved=storage.read('saved',[]),likes=storage.read('likes',[]),downloads=storage.read('downloads',[]),homeVideos=[],results=[],activeVideo=null,tab='home',lastTab='home',category='All',searchToken=0,homeToken=0,moreToken='',timer,toastTimer,installEvent,localURL,db;
 let downloadChoice=null, activeJob=null, localBySource=new Map(), localRenderVersion=0;
 // Separate history from recommendation preferences and search history.
@@ -555,7 +563,7 @@ function renderWatchHistoryPreview(){
 function renderWatchHistory(){
  const items=watchHistory.filter(whMatches),root=$('watchHistoryList');root.replaceChildren();
  $('watchHistoryCount').textContent=items.length+' វីដេអូ';
- $('watchHistoryStatus').textContent=keepWatchHistory?'រក្សាទុកលើឧបករណ៍នេះប៉ុណ្ណោះ។':'បានផ្អាកការរក្សាប្រវត្តិថ្មី។';
+ $('watchHistoryStatus').textContent=keepWatchHistory?'រក្សាទុកក្នុងឧបករណ៍ ឬ Cloud ពេលបានចូល Google។':'បានផ្អាកការរក្សាប្រវត្តិថ្មី។';
  $('watchHistoryPause').textContent=keepWatchHistory?'ផ្អាកប្រវត្តិ':'បើកប្រវត្តិវិញ';$('watchHistoryPause').setAttribute('aria-pressed',String(!keepWatchHistory));
  $('watchHistoryClear').disabled=!watchHistory.length;$('watchHistoryMore').hidden=items.length<=whLimit;
  const filters=$('watchHistoryFilters');filters.replaceChildren();
@@ -2214,6 +2222,169 @@ async function verifyShell(){
  try{await navigator.serviceWorker.ready;const hit=await caches.match(new URL('index.html',location.href))&&await caches.match(new URL('./__vynaa_member_app__',location.href));$('shellStatus').textContent=hit?'Offline ready · អាចបើកកម្មវិធីដោយគ្មានអ៊ីនធឺណិត':'សូម Refresh ម្ដងទៀត ដើម្បីរៀបចំ Offline។'}catch{$('shellStatus').textContent='Offline setup failed · សូម Refresh'}
 }
 if(window.VynaaMembership?.backend)$('ownerAdminLink').href=window.VynaaMembership.backend+'/license/admin';window.VynaaMembership?.monitor();renderAppearance();cover(storage.read('cover',''));renderChips();navigate(navigator.onLine?'home':'downloads');online();renderLocal();verifyShell();navigator.serviceWorker?.addEventListener('controllerchange',verifyShell);if(navigator.onLine)loadHome();
+// Google login + account-scoped cloud data. No API keys, local files or license tokens in cloud payloads.
+window.VynaaCloud=(()=>{
+ const keys=['saved','likes','followedChannels','recommendationFeedbackV1','smartFeedEventsV1','watchHistoryV1','searchHistoryV1','watchHistoryEnabled','searchHistoryEnabled','smartFeedEnabled'];
+ const bools=new Set(['watchHistoryEnabled','searchHistoryEnabled','smartFeedEnabled']);
+ const caps={saved:500,likes:2000,followedChannels:500,recommendationFeedbackV1:1000,smartFeedEventsV1:600,watchHistoryV1:500,searchHistoryV1:60};
+ const vid=id=>typeof id==='string'&&/^[A-Za-z0-9_-]{11}$/.test(id);
+ const cid=id=>typeof id==='string'&&/^UC[A-Za-z0-9_-]{22}$/.test(id);
+ const blank=()=>Object.fromEntries(keys.map(k=>[k,bools.has(k)?true:[]]));
+ const eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+ const clone=x=>JSON.parse(JSON.stringify(x));
+ const pick=(v,fields)=>Object.fromEntries(fields.filter(k=>v[k]!=null).map(k=>[k,v[k]]));
+ const text=(v,n)=>typeof v==='string'?v.slice(0,n):'';
+ const img=v=>{try{let u=new URL(v);return u.protocol==='https:'&&!u.username&&!u.password&&(u.hostname==='img.youtube.com'||u.hostname==='yt3.ggpht.com'||u.hostname==='i.ytimg.com'||u.hostname.endsWith('.ytimg.com')||u.hostname.endsWith('.googleusercontent.com'))?text(v,1024):''}catch{return ''}};
+ function video(v){if(!v||v.local||!vid(v.id))return null;let x={id:v.id,title:text(v.title,400),channel:text(v.channel,200),published:text(v.published,40),category:text(v.category,10),duration:text(v.duration,40),channelId:cid(v.channelId)?v.channelId:'',thumb:img(v.thumb),avatar:img(v.avatar)};for(const k of ['views','comments','likeCount'])if(typeof v[k]==='number'&&Number.isFinite(v[k])||typeof v[k]==='string'&&/^\d{1,20}$/.test(v[k]))x[k]=v[k];if(Array.isArray(v.tags))x.tags=v.tags.slice(0,16).filter(t=>typeof t==='string').map(t=>text(t,100));return x}
+ const identity=(k,v)=>k==='watchHistoryV1'?v.video.id:k==='searchHistoryV1'?v.toLocaleLowerCase():k==='likes'?v:k==='smartFeedEventsV1'||k==='recommendationFeedbackV1'?v.kind+':'+v.id:v.id;
+ function snapshot(){
+  const o=blank();
+  for(const k of keys){
+   let value=storage.read(k,o[k]);
+   if(bools.has(k)){o[k]=value!==false;continue}
+   if(!Array.isArray(value))continue;
+   let a=[];
+   for(const v of value){
+    let x=null;
+    if(k==='saved')x=video(v);
+    else if(k==='likes')x=vid(v)?v:null;
+    else if(k==='watchHistoryV1'){let w=video(v?.video);if(w)x={video:w,watchedAt:Number(v.watchedAt)||0,position:Number(v.position)||0,total:Number(v.total)||0}}
+    else if(k==='searchHistoryV1')x=typeof v==='string'?text(v,200).trim():null;
+    else if(k==='followedChannels'&&cid(v?.id))x={id:v.id,title:text(v.title,200),avatar:img(v.avatar),videoId:text(v.videoId,11),notificationMode:['all','none','personalized'].includes(v.notificationMode)?v.notificationMode:'personalized'};
+    else if(k==='recommendationFeedbackV1'&&(v?.kind==='video'&&vid(v.id)||v?.kind==='channel'&&cid(v.id)))x={kind:v.kind,id:v.id,title:text(v.title,300)};
+    else if(k==='smartFeedEventsV1'&&vid(v?.id))x=pick(v,['id','cat','channel','kind','w','t']);
+    if(x)a.push(x);
+   }
+   o[k]=[...new Map(a.map(v=>[identity(k,v),v])).values()].slice(0,caps[k]);
+  }
+  return o;
+ }
+ function merge(k,current,base,desired){
+  if(bools.has(k))return eq(base,desired)?current:desired;
+  let b=new Map(base.map(v=>[identity(k,v),v])),d=new Map(desired.map(v=>[identity(k,v),v])),m=new Map(current.map(v=>[identity(k,v),v])),changed=[];
+  for(const id of b.keys())if(!d.has(id))m.delete(id);
+  for(const [id,v] of d)if(!b.has(id)||!eq(b.get(id),v)){let old=m.get(id);if(k==='watchHistoryV1'&&old?.watchedAt>v.watchedAt||k==='smartFeedEventsV1'&&old?.t>v.t)continue;m.set(id,v);changed.push(id)}
+  let out=[];for(const id of changed){out.push(m.get(id));m.delete(id)}out.push(...m.values());
+  if(k==='watchHistoryV1')out.sort((a,b)=>b.watchedAt-a.watchedAt);
+  if(k==='smartFeedEventsV1')out.sort((a,b)=>b.t-a.t);
+  return out.slice(0,caps[k]);
+ }
+ const SESSION='vynaa14:account',BASE='vynaa14:baseline',LAST='vynaa14:lastAccount';
+ function get(k,f){try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}}
+ function put(k,v){localStorage.setItem(k,JSON.stringify(v))}
+ let auth=get(SESSION,null),base={...blank(),...get(BASE,blank())},timer=null,busy=false,again=false,signing=false,sequence=0,loaded=false;
+ // Keep account state and snapshots on this browser; server identity is never taken from email.
+ function status(s){$('cloudStatus').textContent=s}
+ function panel(){
+  $('cloudSignedOut').hidden=!!auth;$('cloudSignedIn').hidden=!auth;
+  $('cloudProfile').textContent=auth?.profile?.name||'គណនី Google';
+  $('cloudEmail').textContent=auth?.profile?.email||'';
+ }
+ async function api(path,body){
+  const m=window.VynaaMembership,token=m?.read()?.token;
+  if(!token||!m?.backend)throw Error('សូមចូលដោយ Key ជាមុន។');
+  const r=await fetch(m.backend+'/account/'+path,{method:body===undefined?'GET':'POST',headers:{Authorization:'Bearer '+token,...(body===undefined?{}:{'Content-Type':'application/json'})},body:body===undefined?undefined:JSON.stringify(body),cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(45000)});
+  const data=await r.json().catch(()=>({}));
+  if(!r.ok){let e=Error(typeof data.detail==='string'?data.detail:'Cloud service error '+r.status);e.status=r.status;throw e}
+  return data;
+ }
+ function apply(data){
+  // Preserve local-only likes & offline history. Never touch local files or Downloads.
+  let offlineHistory=watchHistory.filter(e=>e.video?.local),offlineLikes=likes.filter(id=>!vid(id));
+  let o={...blank(),...data};
+  for(const k of keys){
+   let v=o[k];
+   if(k==='saved'){const local=new Map(saved.map(x=>[x.id,x]));v=v.map(x=>({...local.get(x.id),...x}))}
+   if(k==='watchHistoryV1')v=[...v,...offlineHistory].sort((a,b)=>b.watchedAt-a.watchedAt);
+   if(k==='likes')v=[...new Set([...v,...offlineLikes])];
+   if(!storage.write(k,v))throw Error('Local storage is full.');
+  }
+  saved=storage.read('saved',[]);likes=storage.read('likes',[]);followed=storage.read('followedChannels',[]);
+  recommendationFeedback=cleanFeedback(storage.read(recommendationPrefsKey,[]));indexFeedback();
+  smartEvents=storage.read('smartFeedEventsV1',[]);smartEnabled=storage.read('smartFeedEnabled',true)!==false;smartDirty=true;
+  watchHistory=storage.read(watchHistoryKey,[]);keepWatchHistory=storage.read('watchHistoryEnabled',true)!==false;
+  if(!keepWatchHistory||whSession&&!watchHistory.some(e=>e.video.id===whSession.id))whSession=null;
+  searchHistory=storage.read(historyKey,[]);historyEnabled=storage.read('searchHistoryEnabled',true)!==false;
+  $('smartFeedEnabled').checked=smartEnabled;$('keepSearchHistory').checked=historyEnabled;
+  renderWatchHistoryPreview();if(tab==='watchHistoryPage')renderWatchHistory();renderSearchHistory();updateHistorySettings();renderFeedbackManager();refreshLists();refreshSubscriptions();if(activeVideo)renderWatchActions();
+ }
+ let applying=false;
+ function applyQuiet(data){applying=true;try{apply(data)}finally{applying=false}}
+ function schedule(ms=2000){if(!auth||applying)return;clearTimeout(timer);timer=setTimeout(()=>sync(),ms)}
+ async function sync(){
+  if(!auth||!navigator.onLine)return false;
+  if(busy){again=true;return false}
+  busy=true;const seq=sequence,session=auth.session;
+  try{
+   const start=snapshot(),changes={};
+   for(const k of keys)if(!eq(start[k],base[k]))changes[k]={base:base[k],value:start[k]};
+   status('កំពុងរក្សាទុក Cloud…');
+   const result=await api('sync',{session,changes});
+   if(seq!==sequence||auth?.session!==session)return false;
+   const late=snapshot(),remote={...blank(),...result.data},merged={};
+   for(const k of keys)merged[k]=merge(k,remote[k],start[k],late[k]);
+   // Retain the previous baseline if local storage fails; the delta is safe to retry.
+   if(!eq(late,merged))applyQuiet(merged);
+   put(BASE,remote);base=remote;
+   // Compare with canonical snapshot after apply; pending concurrent edits are sent in next pass.
+   status('បានរក្សាទុក Cloud · '+new Date().toLocaleTimeString());
+   if(!eq(snapshot(),base))again=true;
+   return true;
+  }catch(e){
+   if(seq!==sequence)return false;
+   if(e.status===401){auth=null;localStorage.removeItem(SESSION);panel();status('សូមចូល Google ម្ដងទៀត។ ទិន្នន័យក្នុងឧបករណ៍នៅដដែល។')}
+   else status('មិនទាន់ Sync · '+e.message);
+   return false;
+  }finally{busy=false;if(again){again=false;schedule(3000)}}
+ }
+ async function loadGoogle(){
+  if(window.google?.accounts?.id)return;
+  await new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;s.onload=res;s.onerror=()=>{s.remove();rej(Error('មិនអាចភ្ជាប់ Google បាន។'))};document.head.append(s)});
+ }
+ async function begin(){
+  if(signing||auth)return;signing=true;$('cloudPrepare').disabled=true;
+  try{
+   status('កំពុងភ្ជាប់ Google…');const ch=await api('challenge',{});await loadGoogle();
+   google.accounts.id.initialize({client_id:ch.client_id,nonce:ch.nonce,callback:receive,auto_select:false,ux_mode:'popup'});
+   $('cloudGoogleButton').replaceChildren();google.accounts.id.renderButton($('cloudGoogleButton'),{theme:'filled_black',size:'large',text:'continue_with',shape:'pill'});
+   status('ចុចប៊ូតុង Google ដើម្បីជ្រើសគណនីរបស់អ្នក។');loaded=true;
+  }catch(e){status(e.message+' · សូមពិនិត្យអ៊ីនធឺណិត ឬ GOOGLE_CLIENT_ID។')}
+  finally{signing=false;$('cloudPrepare').disabled=false}
+ }
+ async function receive(credential){
+  if(signing||auth||!credential?.credential)return;signing=true;sequence++;
+  try{
+   const before=snapshot(),r=await api('login',{credential:credential.credential});
+   const previous=get(LAST,null),remote={...blank(),...r.data};
+   const hasLocal=keys.some(k=>bools.has(k)?before[k]!==true:before[k].length);
+   const same=previous===r.profile.id;
+   let importLocal=hasLocal&&confirm((same?'គណនីដដែល៖ ':'')+'ចង់បញ្ចូលប្រវត្តិ និង Saved ដែលមាននៅក្នុងទូរសព្ទនេះទៅគណនី '+r.profile.email+' ទេ?\nOK = បញ្ចូល · Cancel = ប្រើទិន្នន័យ Cloud តែប៉ុណ្ណោះ។');
+   let merged={};for(const k of keys)merged[k]=importLocal?merge(k,remote[k],same?base[k]:blank()[k],before[k]):remote[k];
+   // Preserve local state if applying new account fails; session is installed only after data is applied.
+   applyQuiet(merged);put(BASE,remote);base=remote;put(LAST,r.profile.id);
+   auth={session:r.session,profile:r.profile};put(SESSION,auth);
+   $('cloudGoogleButton').replaceChildren();panel();status('បានចូលគណនី Google។');await sync();
+  }catch(e){status('មិនអាចចូលបាន · '+e.message)}
+  finally{signing=false}
+ }
+ async function logout(){
+  if(busy||signing){status('សូមរង់ចាំការរក្សាទុកចប់។');return}
+  const old=auth;if(!old)return;
+  const ok=await sync();
+  if(!ok&&!confirm('មិនទាន់រក្សាទុក Cloud។ ចាកចេញតែរក្សាទុកទិន្នន័យនៅលើឧបករណ៍នេះទេ?'))return;
+  sequence++;clearTimeout(timer);auth=null;localStorage.removeItem(SESSION);
+  if(navigator.onLine)try{await api('logout',{session:old.session})}catch{}
+  if(ok){applyQuiet(blank());localStorage.removeItem(BASE);base=blank();localStorage.removeItem(LAST)}
+  window.google?.accounts?.id?.disableAutoSelect();panel();status(ok?'បានចាកចេញ · ទិន្នន័យ Cloud រក្សានៅក្នុងគណនី។':'បានចាកចេញ · ទិន្នន័យមិនទាន់ Sync នៅក្នុងឧបករណ៍។');
+ }
+ $('cloudPrepare').onclick=begin;$('cloudSyncNow').onclick=()=>sync();$('cloudLogout').onclick=logout;
+ window.addEventListener('online',()=>schedule(100));window.addEventListener('offline',()=>{if(auth)status('Offline · រក្សាទុកក្នុងឧបករណ៍ រង់ចាំ Sync')});
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)schedule(100)});
+ setInterval(()=>{if(auth&&navigator.onLine&&!document.hidden)sync()},45000);
+ panel();if(auth){status(navigator.onLine?'កំពុងភ្ជាប់ Cloud…':'Offline · រង់ចាំ Sync');schedule(1000)}
+ return {changed:k=>{if(keys.includes(k)&&!applying)schedule()},sync};
+})();
+
 </script>
 </body>
 </html>
