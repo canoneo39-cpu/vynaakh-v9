@@ -14,7 +14,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>VynaaKH V15.0 · Member</title>
+<title>VynaaKH V15.2 · Member</title>
 <script src="config.js"></script>
 <script src="membership-client.js"></script>
 <style>
@@ -322,6 +322,23 @@ body.telegram-open.with-mini #telegramFrame{height:max(340px,calc(100dvh - var(-
 #miniTogglePlay{min-width:38px}
 #shortsPage .feed .thumbbtn{aspect-ratio:16/9}
 @media(max-width:360px){.library-profile{padding:10px;gap:8px}.library-profile .secondary{padding:6px}.library-row img{width:74px}}
+/* V15.2: Vynaa track controls; separate from the embedded YouTube player. */
+#trackControls{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;justify-content:center;gap:6px;padding:6px max(10px,calc((100% - 465px)/2));background:var(--surface);border-top:1px solid var(--line);flex:none;min-width:0}
+#trackControls button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;min-height:48px;border-radius:12px;background:var(--raised);border:1px solid var(--line);color:var(--text);padding:4px 2px;touch-action:manipulation}
+#trackControls button svg{width:22px;height:22px}
+#trackControls button small{font-size:10px;line-height:1.2;white-space:nowrap}
+#trackControls button b{font-size:15px;line-height:1.25;font-variant-numeric:tabular-nums}
+#trackControls #trackTogglePlay{background:var(--mint);color:#102e28;border-color:transparent;min-height:48px}
+#trackControls #trackTogglePlay svg{width:27px;height:27px}
+#trackControls button:disabled{opacity:.36;cursor:default}
+#trackControls button:focus-visible{outline:2px solid var(--mint);outline-offset:-2px}
+#playerDock.mini #trackControls{display:none}
+@media(orientation:landscape) and (max-height:500px){
+ #playerDock:is(:fullscreen,:-webkit-full-screen).quick-open{grid-template-rows:minmax(200px,1fr) auto auto}
+ #playerDock:is(:fullscreen,:-webkit-full-screen).quick-open #trackControls{grid-column:1/-1;grid-row:2}
+ #playerDock:is(:fullscreen,:-webkit-full-screen).quick-open #vynaaFullBar{grid-row:3}
+}
+
 </style>
 </head>
 <body>
@@ -339,6 +356,13 @@ body.telegram-open.with-mini #telegramFrame{height:max(340px,calc(100dvh - var(-
 </header>
 <div id="playerDock" hidden>
  <div id="playerFrame" class="player-frame"></div>
+ <div id="trackControls" role="group" aria-label="បញ្ជាចាក់វីដេអូ">
+  <button type="button" id="previousTrack" aria-label="វីដេអូមុន" title="វីដេអូមុន" disabled><span data-icon="previous"></span><small>មុន</small></button>
+  <button type="button" id="seekBack" aria-label="ថយក្រោយ 10 វិនាទី" title="ថយក្រោយ 10 វិនាទី" disabled><b>−10</b><small>វិនាទី</small></button>
+  <button type="button" id="trackTogglePlay" aria-label="ចាក់វីដេអូ" title="ចាក់វីដេអូ" disabled><span data-icon="play"></span></button>
+  <button type="button" id="seekAhead" aria-label="ទៅមុខ 10 វិនាទី" title="ទៅមុខ 10 វិនាទី" disabled><b>+10</b><small>វិនាទី</small></button>
+  <button type="button" id="nextTrack" aria-label="វីដេអូបន្ទាប់" title="វីដេអូបន្ទាប់" disabled><span data-icon="next"></span><small>បន្ទាប់</small></button>
+ </div>
  <div id="vynaaFullBar"><button id="fullBack" class="small-control">ចេញពីពេញអេក្រង់</button><button id="fullRecs" class="small-control">វីដេអូបន្ទាប់ · VynaaKH</button></div>
  <div id="vynaaQuick" hidden><div class="row spread"><strong>វីដេអូបន្ទាប់ · VynaaKH</strong><button id="quickClose" class="small-control">បិទ ✕</button></div><div id="vynaaQuickList"></div><button id="quickMore" class="small-control">បញ្ជីវីដេអូទាំងអស់</button></div>
  <div id="watchControls" class="watch-controls"><button id="desktopToggle" class="view-mode" type="button" aria-pressed="false"><span data-icon="desktop"></span><span id="desktopLabel">Desktop</span></button><button id="fullScreenToggle" class="view-mode" type="button"><span data-icon="expand"></span><span>Full screen</span></button><button id="sleepButton" class="view-mode" type="button" aria-expanded="false" aria-pressed="false"><span data-icon="moon"></span><span id="sleepLabel">Sleep</span></button><button id="minimize" title="បង្រួមវីដេអូ" aria-label="Minimize player" data-icon="minimize"></button><button id="closeWatch" aria-label="Close player" data-icon="close"></button></div>
@@ -346,10 +370,8 @@ body.telegram-open.with-mini #telegramFrame{height:max(340px,calc(100dvh - var(-
  <div id="miniTools" hidden><button id="miniMove" type="button" title="អូសទៅជ្រុងឆ្វេង ឬស្ដាំ" aria-label="Move mini player left or right"><span data-icon="move"></span> ផ្លាស់ទី</button><button id="miniResume" type="button" hidden aria-label="Resume playback"><span data-icon="play"></span></button><button id="miniTogglePlay" type="button" aria-label="Play or pause">▶</button><button id="miniSleep" type="button" aria-label="Open sleep timer"><span data-icon="moon"></span><span id="miniSleepLabel">Sleep</span></button></div>
  <div id="sleepPanel" hidden><label for="sleepSelect">កំណត់ពេលឈប់ចាក់ · Sleep timer</label><div class="sleep-row"><select id="sleepSelect"><option value="off">បិទ · Off</option><option value="10">១០ នាទី</option><option value="15">១៥ នាទី</option><option value="20">២០ នាទី</option><option value="30">៣០ នាទី</option><option value="45">៤៥ នាទី</option><option value="60">១ ម៉ោង</option><option value="end">ពេលវីដេអូនេះចប់</option></select><button id="sleepDone" class="secondary" type="button">រួចរាល់</button></div><span id="sleepRemain" role="status" aria-live="off">បិទ</span></div>
  <div class="player-toolbar" id="playbackToolbar">
-  <button class="small-control" id="previousTrack" aria-label="Previous track"><span data-icon="previous"></span></button>
-  <button class="small-control" id="nextTrack" aria-label="Next track"><span data-icon="next"></span></button>
   <button class="small-control" data-nav="telegramPage"><span data-icon="chat"></span>Chat</button><button class="small-control" id="vynaaRecToggle" aria-expanded="false">វីដេអូបន្ទាប់</button>
-  <button class="small-control" id="seekBack" aria-label="Back 10 seconds">−10s</button><button class="small-control" id="seekAhead" aria-label="Forward 10 seconds">+10s</button><select id="rateSelect" aria-label="Playback speed"><option value="1">1×</option></select>
+  <select id="rateSelect" aria-label="Playback speed"><option value="1">1×</option></select>
   <button class="small-control" id="autoToggle" aria-pressed="true">Autoplay on</button>
   <button class="small-control" id="resumePlayback" hidden><span data-icon="play"></span> Play</button>
   <button class="small-control" id="audioMode" hidden aria-pressed="false"><span data-icon="headphones"></span><span id="audioModeLabel">Audio mode</span></button>
@@ -426,7 +448,7 @@ body.telegram-open.with-mini #telegramFrame{height:max(340px,calc(100dvh - var(-
  </section>
 <section id="telegramPage" class="page" hidden><div class="row spread"><h1>Telegram</h1><a id="tgExternal" href="https://web.telegram.org/" target="_blank" rel="noopener noreferrer" class="secondary">បើក Telegram Web ↗</a></div><p class="meta" style="margin:8px 0">មើលវីដេអូ និងតបសារផ្ទាល់ខ្លួន។ ខលសំឡេង និងវីដេអូតាម Telegram ផ្លូវការ។</p><iframe id="telegramFrame" title="Telegram personal chat" allow="microphone https://vynaakh-v9.onrender.com" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-downloads allow-modals" referrerpolicy="no-referrer"></iframe><p class="meta">ប្រសិនបើផ្ទាំងមិនបើក សូមពិនិត្យថា Render បាន Deploy V10 រួចរាល់។</p></section>
  <section id="settings" class="page settings" hidden>
-  <h1>ការកំណត់ · Settings</h1><p class="meta">VynaaKH V15.0 Online · Google Account & Cloud Sync</p>
+  <h1>ការកំណត់ · Settings</h1><p class="meta">VynaaKH V15.2 Online · Google Account & Cloud Sync</p>
   <div class="panel" id="cloudAccountPanel">
    <h2>គណនី Google · Cloud Sync</h2>
    <p>រក្សាទុក Save, Like, Dislike, Watch Later, Playlist, ជាវ និងប្រវត្តិមើល VynaaKH ដើម្បីបើកនៅឧបករណ៍ផ្សេង។</p>
@@ -515,7 +537,7 @@ body.telegram-open.with-mini #telegramFrame{height:max(340px,calc(100dvh - var(-
 const $=id=>document.getElementById(id);
 const icons={wave:'<path d="M3 12h2l3-7 4 14 4-14 3 7h2"/>',home:'<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>',search:'<circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/>',settings:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5.1 5.1l2.1 2.1m9.6 9.6 2.1 2.1M5.1 18.9l2.1-2.1m9.6-9.6 2.1-2.1"/><circle cx="12" cy="12" r="8"/>',bookmark:'<path d="M6 4h12v17l-6-4-6 4z"/>',download:'<path d="M12 3v13m-5-5 5 5 5-5M4 17v4h16v-4"/>',upload:'<path d="M12 17V4m-5 5 5-5 5 5M4 17v4h16v-4"/>',like:'<path d="M7 10v11H3V10zm0 0 5-8 3 1v6h5l1 2-2 10H7"/>',share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m9 10 6-3m-6 7 6 3"/>',close:'<path d="m6 6 12 12M6 18 18 6"/>',minimize:'<path d="M4 8v12h16M9 6h11v9M20 6 9 17"/>',expand:'<path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/>',chevron:'<path d="m6 9 6 6 6-6"/>',play:'<path d="m9 5 12 7-12 7z"/>',trash:'<path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/>',video:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/>'};
 function icon(name){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+(icons[name]||icons.video)+'</svg>'}
-icons.next='<path d="m5 5 12 7-12 7zM19 5v14"/>';icons.previous='<path d="m19 5-12 7 12 7zM5 5v14"/>';icons.headphones='<path d="M3 14v-2a9 9 0 0 1 18 0v2M3 14h4v6H3zm14 0h4v6h-4z"/>';icons.pip='<rect x="3" y="4" width="18" height="16" rx="2"/><rect x="12" y="11" width="7" height="6" rx="1"/>';
+icons.pause='<path d="M9 5v14M15 5v14"/>';icons.next='<path d="m5 5 12 7-12 7zM19 5v14"/>';icons.previous='<path d="m19 5-12 7 12 7zM5 5v14"/>';icons.headphones='<path d="M3 14v-2a9 9 0 0 1 18 0v2M3 14h4v6H3zm14 0h4v6h-4z"/>';icons.pip='<rect x="3" y="4" width="18" height="16" rx="2"/><rect x="12" y="11" width="7" height="6" rx="1"/>';
 icons.moon='<path d="M20 15a9 9 0 0 1-11-11 9 9 0 1 0 11 11z"/><path d="M17 4v4m-2-2h4"/>';icons.move='<path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/>';
 icons.desktop='<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8m-4-3v3"/>';
 icons.history='<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>';
@@ -839,7 +861,7 @@ const freshTopics=[['1','រឿងខ្មែរ'],['10','តន្ត្រី
 function takeFreshTopic(){
  const day=new Date().toISOString().slice(0,10),old=storage.read('discoveryFreshBudgetV3',{day:'',count:0,cursor:0});
  const cursor=Number.isFinite(old?.cursor)?old.cursor:0,count=old?.day===day?Number(old.count)||0:0;
- if(count>=12)return null; // Extra discovery searches only; protect the user's normal search quota.
+ if(count>=4)return null; // Background discovery budget; the manual button has its own reserve.
  if(!storage.write('discoveryFreshBudgetV3',{day,count:count+1,cursor:cursor+1}))return null;
  const topics=personalTopics();
  return topics[cursor%topics.length];
@@ -1118,10 +1140,10 @@ function navigate(next){if(next==='watch'&&!activeVideo)return;
  const before=tab;if(next==='watchHistoryPage'&&before!==next&&before!=='watch')whBack=before;if(before!==next&&before!=='watch')browseScroll.set(before,window.scrollY);
 if(next!=='watch'){lastTab=next;tab=next}else tab='watch';document.querySelectorAll('main>.page').forEach(p=>p.hidden=p.id!==tab);document.querySelectorAll('.nav [data-nav]').forEach(b=>{const on=b.dataset.nav===tab||(['watchHistoryPage','accountPage'].includes(tab)&&b.dataset.nav==='saved')||(tab==='watch'&&b.dataset.nav===lastTab);b.classList.toggle('active',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});$('searchForm').hidden=tab!=='search';$('categories').hidden=tab!=='home';updateDock();window.scrollTo({top:tab==='watch'?0:(before!==tab?browseScroll.get(tab)||0:window.scrollY),behavior:'instant'});if(tab==='search'){historyEditing=document.activeElement===$('searchInput');renderSearchHistory();if(!$('searchInput').value.trim()){showDiscoverySearch();ensureDiscovery()}}if(tab==='shortsPage')renderShorts();if(tab==='accountPage')renderAccount(window.VynaaCloud?.profile());if(tab==='watchHistoryPage'){whPosition(true);renderWatchHistory()}if(tab==='saved'){renderWatchHistoryPreview();renderSaved();if(key&&saved.length)avatars(saved).then(()=>{if(tab==='saved')renderSaved()})}if(tab==='downloads'){renderDownloads();renderLocal();sharedLibrary.refresh()}if(tab==='settings'){renderFeedbackManager();updateHistorySettings();$('keyInput').value=key;$('endpoint').value=endpoint}if(tab==='home'&&smartDirty){smartDirty=false;refreshLists()}if(tab==='home'||tab==='search'||tab==='channelPage')schedulePaging()}
 document.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>navigate(b.dataset.nav));
-function chooseCategory(c){if(c==='History'){navigate('watchHistoryPage');return}if(c==='Saved'){navigate('saved');return}category=c;$('refreshDiscovery').hidden=c!=='All';renderChips();$('homeTitle').textContent=c==='All'?'វីដេអូណែនាំសម្រាប់អ្នក':c==='Following'?'Channel ដែលបានជាវ':c;loadHome()}
+function chooseCategory(c){if(c==='History'){navigate('watchHistoryPage');return}if(c==='Saved'){navigate('saved');return}category=c;manualHomeOrder=[];manualRefreshSerial++;$('refreshDiscovery').hidden=c!=='All';renderChips();$('homeTitle').textContent=c==='All'?'វីដេអូណែនាំសម្រាប់អ្នក':c==='Following'?'Channel ដែលបានជាវ':c;loadHome()}
 $('savedFilter').oninput=renderSaved;
 // 2. YouTube Data API v3. Search is debounced; details and avatars are batched.
-async function api(resource,params){if(!key)throw Error('Add your YouTube API key in Settings.');const u=new URL('https://www.googleapis.com/youtube/v3/'+resource);Object.entries(params).forEach(([k,v])=>u.searchParams.set(k,v));u.searchParams.set('key',key);const res=await fetch(u);let data=await res.json();if(!res.ok)throw Error(data.error?.message||'YouTube API error');return data}
+async function api(resource,params,signal){if(!key)throw Error('Add your YouTube API key in Settings.');const u=new URL('https://www.googleapis.com/youtube/v3/'+resource);Object.entries(params).forEach(([k,v])=>u.searchParams.set(k,v));u.searchParams.set('key',key);const res=await fetch(u,signal?{signal}:undefined);let data=await res.json();if(!res.ok)throw Error(data.error?.message||'YouTube API error');return data}
 function normalize(x){const s=x.snippet||{};return{id:typeof x.id==='string'?x.id:x.id.videoId,title:s.title||'Untitled video',channel:s.channelTitle||'',channelId:s.channelId,thumb:s.thumbnails?.high?.url||s.thumbnails?.medium?.url||s.thumbnails?.default?.url,published:s.publishedAt,description:s.description,tags:Array.isArray(s.tags)?s.tags.slice(0,32):[],category:s.categoryId,duration:duration(x.contentDetails?.duration),views:x.statistics?.viewCount,comments:x.statistics?.commentCount,likeCount:x.statistics?.likeCount}}
 async function avatars(videos){
  for(const v of videos){if(v.channelId&&validURL(v.avatar))channelAvatarCache.set(v.channelId,v.avatar)}
@@ -1145,6 +1167,7 @@ const discoveryTopics={
  News:['ព័ត៌មានកម្ពុជា','Cambodia news'],Film:['រឿងខ្មែរ','Khmer short film'],Sports:['Khmer sports'],Travel:['Cambodia travel'],Education:['Khmer education'],Technology:['Khmer technology']
 };
 let homePaging=null, searchPaging=null, queueOrigin=null;
+let manualHomeOrder=[],manualRefreshBusy=false,manualRefreshPages=new Map(),manualRefreshSerial=0;
 function uniqueAdd(existing,page){
  const seen=new Set(existing.map(v=>v.id));
  return page.filter(v=>v.id&&!seen.has(v.id)&&seen.add(v.id));
@@ -1158,7 +1181,55 @@ function appendCards(target,items){
  if(target.querySelector('.empty'))target.replaceChildren();
  const frag=document.createDocumentFragment(),rec=recommendationTarget(target);(rec?visibleRecommendations(items):items).forEach(v=>{const a=card(v,rec);frag.append(a);if(seenObserver&&tracksOffers(target))seenObserver.observe(a)});target.append(frag);
 }
-function homeList(){return category==='All'?smartMix(homeVideos):visibleRecommendations(homeVideos.filter(v=>v.category===catId[category]));}
+function orderedHome(items,order){
+ const map=new Map(items.map(v=>[v.id,v])),out=[];
+ for(const id of order)if(map.has(id)){out.push(map.get(id));map.delete(id)}
+ return [...out,...map.values()]
+}
+function cycleHome(items,prior,freshIds=[]){
+ const map=new Map(items.map(v=>[v.id,v])),out=[],used=new Set();
+ const add=id=>{if(map.has(id)&&!used.has(id)){used.add(id);out.push(map.get(id))}};
+ // Prioritize genuinely new matches; never reintroduce excluded items.
+ for(const id of freshIds)add(id);
+ const known=prior.filter(id=>map.has(id));
+ const step=known.length>1?Math.min(8,Math.max(1,Math.floor(known.length/2))):0;
+ // Any eligible item not yet in the old list is also worth showing first.
+ for(const v of items)if(!known.includes(v.id))add(v.id);
+ for(const id of [...known.slice(step),...known.slice(0,step)])add(id);
+ for(const v of items)add(v.id);
+ return out
+}
+function homeList(){return category==='All'?orderedHome(smartMix(homeVideos),manualHomeOrder):visibleRecommendations(homeVideos.filter(v=>v.category===catId[category]));}
+function renderManualHome(){const list=homeList();$('homeCount').textContent=list.length+' videos';if(list.length)feed($('homeFeed'),list);else empty($('homeFeed'),'មិនទាន់មានវីដេអូណែនាំ','សាកល្បងរកវីដេអូថ្មី ឬប្តូរចំណាប់អារម្មណ៍។');return list}
+function manualTargets(){
+ const p=smartProfile(),topics=personalTopics().filter(([c])=>!hiddenCategories.has(c)).map(([cat,q])=>({id:'cat:'+cat,cat,q}));
+ const channels=smartEnabled?[...p.channels.entries()].filter(([id])=>channelIdValid(id)&&!hiddenChannels.has(id)).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([channelId])=>({id:'channel:'+channelId,channelId})):[];
+ const out=[];for(let i=0;i<Math.max(channels.length,topics.length);i++){if(topics[i])out.push(topics[i]);if(channels[i])out.push(channels[i])}return out
+}
+function reserveManualRefresh(){
+ const targets=manualTargets();if(!targets.length)return {reason:'មិនមានប្រភេទ ឬ Channel ដែលអនុញ្ញាត។'};
+ const day=new Date().toISOString().slice(0,10),old=storage.read('manualFeedBudgetV151',{}),n=old?.day===day?Math.max(0,Number(old.n)||0):0;
+ const cursor=Math.max(0,Number(old?.cursor)||0);
+ if(n>=12)return {reason:'ដល់ដែនកំណត់ស្វែងរកថ្មីប្រចាំថ្ងៃ (12 ដង)។'};
+ if(!storage.write('manualFeedBudgetV151',{day,n:n+1,cursor:cursor+1}))return {reason:'មិនអាចរក្សាទុកការកំណត់។'};
+ return {target:targets[cursor%targets.length]}
+}
+async function fetchManualRefresh(target){
+ const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),20000);
+ try{
+  const last=manualRefreshPages.get(target.id)||'';
+  const params={part:'snippet',type:'video',order:'date',maxResults:'50',videoEmbeddable:'true',regionCode:'KH',relevanceLanguage:'km',...(target.cat?{videoCategoryId:target.cat,q:target.q}:{channelId:target.channelId}),...(last?{pageToken:last}:{})};
+  let data;try{data=await api('search',params,ctrl.signal)}catch(e){if(last&&/page.?token|invalid.*token/i.test(e.message)){manualRefreshPages.delete(target.id);delete params.pageToken;data=await api('search',params,ctrl.signal)}else throw e}
+  const raw=(data.items||[]).filter(x=>x.id?.videoId).map(x=>({...normalize(x),...(target.cat?{category:target.cat}:{})}));
+  let items=raw;
+  if(raw.length){
+   const detail=await api('videos',{part:'snippet,contentDetails,statistics,status',id:[...new Set(raw.map(v=>v.id))].join(',')},ctrl.signal);
+   items=(detail.items||[]).filter(x=>x.status?.embeddable!==false).map(normalize)
+  }
+  const next=data.nextPageToken||'';manualRefreshPages.set(target.id,next!==last?next:'');return items
+ }finally{clearTimeout(timer)}
+}
+
 function moreUI(which,state,text){
  const b=$(which==='home'?'homeMore':'more'),tail=$(which==='home'?'homeTail':'searchTail');
  b.hidden=!state||state.done||!key;b.disabled=!!state?.busy;
@@ -1197,10 +1268,10 @@ async function ensureDiscovery(force=false){
   const batches=reuse?[]:await Promise.allSettled(['',...new Set([...personalTopics().map(t=>t[0]),...discoverCategories])].filter(c=>!hiddenCategories.has(c)).map(c=>api('videos',{...common,...(c?{videoCategoryId:c}:{})})));
   if(generation!==discoveryGeneration)return [];
   let items=reuse?discoveryPool.slice():uniqueAdd([],batches.flatMap(b=>b.status==='fulfilled'?(b.value.items||[]).filter(x=>x.status?.embeddable!==false).map(normalize):[]));
-  const topics=[['23','រឿងកំប្លែងខ្មែរ'],['19','Cambodia travel'],['27','Khmer education'],['28','Khmer technology'],['1','រឿងខ្មែរ'],['17','Khmer sports']];
+  const topics=personalTopics().filter(([c])=>!hiddenCategories.has(c));
   // The popular chart can omit categories; search only a few missing groups to conserve quota.
   const missing=topics.filter(([c])=>items.filter(v=>v.category===c).length<3).slice(0,3);
-  if(items.length<36||new Set(items.map(v=>v.category)).size<5){
+  if(!reuse&&(items.length<36||new Set(items.map(v=>v.category)).size<5)){
    const searches=await Promise.allSettled(missing.map(([c,q])=>api('search',{part:'snippet',type:'video',q,videoCategoryId:c,maxResults:'20',videoEmbeddable:'true',regionCode:'KH',relevanceLanguage:'km'})));
    if(generation!==discoveryGeneration)return [];
    const raw=searches.flatMap((r,i)=>r.status==='fulfilled'?(r.value.items||[]).filter(x=>x.id?.videoId).map(x=>({...normalize(x),category:missing[i][0]})):[]);
@@ -1214,7 +1285,7 @@ async function ensureDiscovery(force=false){
   freshBatchIds=new Set(newItems.map(v=>v.id));
   items=uniqueAdd([],[...newItems,...items]);
   if(items.length){items=await avatars(items);if(generation!==discoveryGeneration)return [];mergeDiscovery(items);discoveryTime=Date.now();}
-  if(category==='All'){homeVideos=freshMix([...discoveryPool,...homeVideos]);refreshLists();}
+  if(category==='All'){homeVideos=freshMix([...homeVideos,...discoveryPool]);if(!manualRefreshBusy)refreshLists();}
   showDiscoverySearch();if(activeVideo&&!activeVideo.local)renderRelated();
   return discoveryPool;
  })();
@@ -1330,9 +1401,39 @@ $('searchInput').oninput=handleSearchInput;
 
 $('more').onclick=()=>searchVideos(true);$('homeMore').onclick=()=>loadMoreHome();
 $('refreshDiscovery').onclick=async()=>{
- if(category!=='All'||!key||discoveryRequest)return;
- $('refreshDiscovery').disabled=true;rotateDiscovery();window.scrollTo({top:0,behavior:'instant'});
- try{await loadHome(true)}finally{$('refreshDiscovery').disabled=false}
+ if(category!=='All'||manualRefreshBusy)return;
+ const button=$('refreshDiscovery'),status=$('homeStatus');
+ if(!key){status.textContent='សូមបញ្ចូល YouTube API Key ក្នុង Settings។';return}
+ manualRefreshBusy=true;button.disabled=true;button.textContent='កំពុងរកថ្មី…';
+ const serial=++manualRefreshSerial,token=++homeToken,generation=discoveryGeneration;
+ const valid=()=>serial===manualRefreshSerial&&token===homeToken&&generation===discoveryGeneration&&category==='All';
+ const old=homeList().map(v=>v.id),known=new Set([...homeVideos,...discoveryPool].map(v=>v.id).concat(offerHistory.map(x=>x[0])));
+ const st=homePaging={...(homePaging&&homePaging.category==='All'?homePaging:{category:'All',chart:false,next:'',topic:0,topicPages:0,seen:new Set(),done:false,failed:false}),context:token,busy:true};
+ moreUI('home',st,'');
+ let cachedChanged=false;
+ try{
+  rotateDiscovery();
+  // Switch visible ordering synchronously before waiting for the network.
+  const eligible=smartMix(uniqueAdd([],[...homeVideos,...discoveryPool]));
+  homeVideos=uniqueAdd([],[...homeVideos,...discoveryPool]);
+  manualHomeOrder=cycleHome(eligible,old).map(v=>v.id);
+  cachedChanged=manualHomeOrder[0]!==old[0];
+  renderManualHome();status.textContent='កំពុងស្វែងរកវីដេអូថ្មី…';window.scrollTo({top:0,behavior:'instant'});
+  if(!navigator.onLine){status.textContent=(cachedChanged?'បានប្តូរបញ្ជីចាស់។ ':'')+'គ្មានអ៊ីនធឺណិត។';return}
+  const plan=reserveManualRefresh();
+  if(!plan.target){status.textContent=(cachedChanged?'បានប្តូរបញ្ជីដែលមានស្រាប់។ ':'')+plan.reason;return}
+  const received=await fetchManualRefresh(plan.target);
+  if(!valid())return;
+  const additions=received.filter(v=>!known.has(v.id));
+  freshBatchIds=new Set(additions.map(v=>v.id));
+  homeVideos=uniqueAdd([],[...received,...homeVideos,...discoveryPool]);
+  mergeDiscovery(received);
+  const allowed=smartMix(homeVideos),newIds=allowed.filter(v=>freshBatchIds.has(v.id)).map(v=>v.id);
+  if(newIds.length){manualHomeOrder=cycleHome(allowed,old,newIds).map(v=>v.id);renderManualHome();status.textContent='រកឃើញវីដេអូថ្មី '+newIds.length+' តាមចំណាប់អារម្មណ៍។'}
+  else {manualHomeOrder=orderedHome(allowed,manualHomeOrder).map(v=>v.id);renderManualHome();status.textContent=(cachedChanged?'បានប្តូរបញ្ជីដែលមានស្រាប់។ ':'')+'មិនទាន់រកឃើញវីដេអូថ្មីដែលត្រូវចំណាប់អារម្មណ៍។'}
+  showDiscoverySearch();if(activeVideo&&!activeVideo.local)renderRelated();
+ }catch(e){if(valid()){let message=e.name==='AbortError'?'ការស្វែងរកយូរពេក សូមសាកម្តងទៀត។':/quota|daily.?limit/i.test(e.message)?'YouTube API បានដល់កម្រិតប្រើប្រាស់។':'រកថ្មីមិនបាន៖ '+e.message;status.textContent=(cachedChanged?'បានប្តូរបញ្ជីដែលមានស្រាប់។ ':'')+message}}
+ finally{manualRefreshBusy=false;button.disabled=false;button.textContent='⟳ វីដេអូថ្មី';if(valid()&&homePaging===st){st.busy=false;moreUI('home',st,'')}}
 };
 // 3. Playback controller. Uses official YouTube IFrame events and native local media.
 function sourceQueue(v){
@@ -1361,12 +1462,13 @@ function syncV15Player(){
  const media=nativeMedia,ready=!!media||!!(ytReady&&ytPlayer);let rates=[],rate=1,playing=false;
  try{if(media){rates=[.25,.5,.75,1,1.25,1.5,1.75,2];rate=media.playbackRate;playing=!media.paused&&!media.ended}else if(ready){rates=ytPlayer.getAvailablePlaybackRates()||[1];rate=ytPlayer.getPlaybackRate();playing=ytPlayer.getPlayerState()===1}}catch{}
  const select=$('rateSelect');select.disabled=!ready;const choices=[...new Set([...rates,rate])].filter(Number.isFinite).sort((a,b)=>a-b);if(Array.from(select.options).map(o=>Number(o.value)).join(',')!==choices.join(',')){select.replaceChildren(...choices.map(x=>{const o=el('option','',x+'×');o.value=String(x);return o}))}select.value=String(rate);
- $('seekBack').disabled=$('seekAhead').disabled=!ready;$('miniTogglePlay').disabled=!ready;$('miniTogglePlay').textContent=playing?'Ⅱ':'▶';$('miniTogglePlay').setAttribute('aria-label',playing?'Pause':'Play')
+ $('seekBack').disabled=$('seekAhead').disabled=!ready;$('miniTogglePlay').disabled=!ready;$('miniTogglePlay').textContent=playing?'Ⅱ':'▶';$('miniTogglePlay').setAttribute('aria-label',playing?'Pause':'Play');const transport=$('trackTogglePlay');transport.disabled=!ready;const action=playing?'ផ្អាកវីដេអូ':'ចាក់វីដេអូ';transport.setAttribute('aria-label',action);transport.title=action;transport.innerHTML=icon(playing?'pause':'play')
 }
 function relativeSeek(delta){try{if(nativeMedia){const d=nativeMedia.duration;nativeMedia.currentTime=Math.max(0,Math.min(Number.isFinite(d)?d:Infinity,nativeMedia.currentTime+delta));whPosition(true)}else if(ytReady&&ytPlayer){const d=ytPlayer.getDuration(),t=ytPlayer.getCurrentTime();ytPlayer.seekTo(Math.max(0,Math.min(d>0?d:Infinity,t+delta)),true)}}catch{toast('មិនអាចរំលងនៅពេលនេះ')}}
 $('seekBack').onclick=()=>relativeSeek(-10);$('seekAhead').onclick=()=>relativeSeek(10);
 $('rateSelect').onchange=e=>{const n=Number(e.target.value);try{if(nativeMedia)nativeMedia.playbackRate=n;else if(ytReady&&ytPlayer&&ytPlayer.getAvailablePlaybackRates().includes(n))ytPlayer.setPlaybackRate(n)}catch{toast('មិនគាំទ្រល្បឿននេះ')}syncV15Player()};
 $('miniTogglePlay').onclick=()=>{try{if(nativeMedia){if(nativeMedia.paused)resumeCurrent();else nativeMedia.pause()}else if(ytReady&&ytPlayer){if(ytPlayer.getPlayerState()===1)ytPlayer.pauseVideo();else resumeCurrent()}}catch{}syncV15Player()};
+$('trackTogglePlay').onclick=()=>$('miniTogglePlay').onclick();
 function syncPlaybackOptions(){syncV15Player();
  $('autoEnabled').checked=autoplayEnabled;$('autoDelay').value=String(countdownDelay);$('endMode').value=endMode;$('preferAudio').checked=preferAudio;
  $('autoToggle').textContent=autoplayEnabled?'Autoplay on':'Autoplay off';$('autoToggle').setAttribute('aria-pressed',String(autoplayEnabled));
@@ -1392,7 +1494,7 @@ $('desktopToggle').onclick=()=>{
 const isFullScreen=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
 function releaseOrientation(){if(orientationLocked){try{screen.orientation?.unlock()}catch{}orientationLocked=false}}
 async function fullScreenPlayer(){
- const frame=activeVideo?.local?$('playerFrame'):$('playerDock');
+ const frame=$('playerDock');
  if(isFullScreen()){
   try{if(document.exitFullscreen)await document.exitFullscreen();else document.webkitExitFullscreen?.()}catch{}
   releaseOrientation();return;
@@ -2150,8 +2252,8 @@ $('importFiles').onchange=async e=>{
  }catch(err){$('importStatus').textContent=n+' stored. Import stopped: '+err.message}e.target.value='';renderLocal()
 };
 // 6. Settings, cover customization and mobile installation metadata.
-$('saveKey').onclick=()=>{const value=$('keyInput').value.trim();if(!value){$('keyStatus').textContent='Enter an API key first.';return}if(storage.write('apiKey',value)){key=value;discoveryGeneration++;discoveryRequest=null;discoveryPool=[];discoveryTime=0;resetSearch();$('keyStatus').textContent='Key saved on this device.';toast('API key saved');loadHome()}};
-$('clearKey').onclick=()=>{if(storage.write('apiKey','')){key='';discoveryGeneration++;discoveryRequest=null;discoveryPool=[];discoveryTime=0;resetSearch();$('keyInput').value='';$('keyStatus').textContent='Key removed.';loadHome()}};
+$('saveKey').onclick=()=>{const value=$('keyInput').value.trim();if(!value){$('keyStatus').textContent='Enter an API key first.';return}if(storage.write('apiKey',value)){key=value;discoveryGeneration++;manualHomeOrder=[];manualRefreshPages.clear();manualRefreshSerial++;discoveryRequest=null;discoveryPool=[];discoveryTime=0;resetSearch();$('keyStatus').textContent='Key saved on this device.';toast('API key saved');loadHome()}};
+$('clearKey').onclick=()=>{if(storage.write('apiKey','')){key='';discoveryGeneration++;manualHomeOrder=[];manualRefreshPages.clear();manualRefreshSerial++;discoveryRequest=null;discoveryPool=[];discoveryTime=0;resetSearch();$('keyInput').value='';$('keyStatus').textContent='Key removed.';loadHome()}};
 $('showKey').onclick=()=>{let show=$('keyInput').type==='password';$('keyInput').type=show?'text':'password';$('showKey').textContent=show?'Hide':'Show'};
 $('saveEndpoint').onclick=()=>{const s=$('endpoint').value.trim(),url=s?validURL(s):'';if(s&&!url){toast('Enter a valid HTTPS endpoint.');return}if(storage.write('endpoint',url)){endpoint=url;toast(url?'Endpoint saved':'Endpoint removed');$('endpointStatus').textContent=url?'Endpoint saved. Tap Test connection.':'Endpoint removed.'}};
 $('testEndpoint').onclick=async()=>{
