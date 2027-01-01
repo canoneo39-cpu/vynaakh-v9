@@ -14,7 +14,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>VynaaKH V15.3 · Member</title>
+<title>VynaaKH V15.4 · Member</title>
 <script src="config.js"></script>
 <script src="membership-client.js"></script>
 <style>
@@ -450,19 +450,13 @@ body.telegram-open.with-mini #telegramFrame{height:max(340px,calc(100dvh - var(-
  </section>
 <section id="telegramPage" class="page" hidden>
 <div class="row spread"><h1>Telegram</h1><a id="tgExternal" href="https://web.telegram.org/" target="_blank" rel="noopener noreferrer" class="secondary">Telegram Web ↗</a></div>
-<div class="panel tg-connect-panel"><h2>ចូលគណនី Telegram ផ្ទាល់ខ្លួន</h2><p>ប្រើ Telegram ផ្លូវការ ដើម្បីចូលគណនី និងឆ្លើយសាររបស់អ្នក។ មិនចាំបាច់បញ្ចូល API ID ឬ API Hash នៅក្នុង VynaaKH ទេ។</p>
-<a class="primary tg-action" href="https://web.telegram.org/" target="_blank" rel="noopener noreferrer">បើក Telegram Web និងចូលគណនី</a>
-<p class="meta">បើបានចូលគណនីរួចក្នុង Browser ដដែល អាចបន្តប្រើបាន។ បើមិនទាន់ចូល សូមប្រើលេខទូរសព្ទ ឬ QR Code នៅ Telegram ផ្លូវការផ្ទាល់។</p>
-<ol class="tg-steps"><li>ចុចប៊ូតុងខាងលើ។</li><li>ក្នុង Telegram Web ជ្រើសរើសការចូលតាមលេខទូរសព្ទ ឬស្កេន QR ពីឧបករណ៍មួយទៀត។</li><li>បញ្ចប់ការផ្ទៀងផ្ទាត់នៅលើ Telegram ផ្លូវការ។</li></ol>
-<p class="meta">Telegram Web បើកនៅ Tab ផ្សេង។ VynaaKH មិនអាចអានសារ ឬពិនិត្យស្ថានភាពចូលគណនីពី Tab នោះបានទេ។</p></div>
-<details id="tgAdvanced" class="panel tg-connect-panel"><summary>Chat ក្នុង VynaaKH (សាកល្បង)</summary>
-<p>ផ្ទាំងចាស់ប្រើ Telegram API និង Render។ ត្រូវមាន API ID និង API Hash ផ្ទាល់ខ្លួនពីគេហទំព័រផ្លូវការ។ វាអាចមិនដំណើរការលើ Browser ឬបណ្ដាញខ្លះ និងមិនមានការធានាថាភ្ជាប់បានទេ។</p>
-<div class="actions"><a class="secondary" href="https://my.telegram.org/" target="_blank" rel="noopener noreferrer">យក API ID / Hash</a><button id="tgLoadEmbedded" class="secondary" type="button">បើក Chat សាកល្បង</button></div>
-<p id="tgEmbedStatus" class="meta" role="status">ផ្ទាំងនេះមិនទាន់បានបើកទេ។</p>
-<iframe id="telegramFrame" hidden title="Telegram personal chat (experimental)" allow="microphone https://vynaakh-v9.onrender.com" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-downloads allow-modals" referrerpolicy="no-referrer"></iframe>
-<p class="meta">បើការភ្ជាប់មិនដំណើរការ សូមប្រើ Telegram Web ខាងលើ។ កុំផ្ញើលេខកូដ OTP លេខសម្ងាត់ ឬ API Hash ទៅនរណាម្នាក់។</p></details></section>
+<iframe id="telegramFrame" hidden title="Telegram personal chat" allow="microphone https://vynaakh-v9.onrender.com" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-downloads allow-modals" referrerpolicy="no-referrer"></iframe>
+<details class="panel tg-connect-panel"><summary>ជំនួយការភ្ជាប់ Telegram</summary>
+<p id="tgEmbedStatus" class="meta" role="status">កំពុងបើក Chat ក្នុង VynaaKH។</p><div class="actions"><a class="secondary" href="https://my.telegram.org/apps" target="_blank" rel="noopener noreferrer">យក API ID / Hash</a><button id="tgLoadEmbedded" class="secondary" type="button">បើក Chat</button></div>
+<p class="meta">ប្រើជម្រើសចងចាំគណនីក្នុងផ្ទាំង Chat ដើម្បីចូលឡើងវិញ។ កុំចងចាំនៅលើឧបករណ៍រួម។ កុំផ្ញើ OTP លេខសម្ងាត់ ឬ API Hash ទៅនរណាម្នាក់។</p>
+</details></section>
  <section id="settings" class="page settings" hidden>
-  <h1>ការកំណត់ · Settings</h1><p class="meta">VynaaKH V15.3 Online · Telegram Access</p>
+  <h1>ការកំណត់ · Settings</h1><p class="meta">VynaaKH V15.4 Online · Telegram Session</p>
   <div class="panel" id="cloudAccountPanel">
    <h2>គណនី Google · Cloud Sync</h2>
    <p>រក្សាទុក Save, Like, Dislike, Watch Later, Playlist, ជាវ និងប្រវត្តិមើល VynaaKH ដើម្បីបើកនៅឧបករណ៍ផ្សេង។</p>
@@ -1148,12 +1142,13 @@ function renderSaved(){renderLibrary();const q=$('savedFilter').value.trim().toL
 const catId={Music:'10',Comedy:'23',Gaming:'20',News:'25',Film:'1',Sports:'17',Travel:'19',Education:'27',Technology:'28'};
 function renderChips(){$('categories').replaceChildren();['All','Following','History','Film','Comedy','Gaming','Sports','Travel','Education','Technology','Music','News','Saved'].forEach(c=>{let b=btn(c==='Following'?'បានជាវ':c==='History'?'ប្រវត្តិមើល':c,null,()=>chooseCategory(c),'pill'+(category===c?' active':''));b.setAttribute('aria-pressed',String(category===c));$('categories').append(b)})}
 function navigate(next){if(next==='watch'&&!activeVideo)return;
- document.body.classList.toggle('telegram-open',next==='telegramPage');
+ document.body.classList.toggle('telegram-open',next==='telegramPage');if(next==='telegramPage')openTelegramFrame();
 
 
  const before=tab;if(next==='watchHistoryPage'&&before!==next&&before!=='watch')whBack=before;if(before!==next&&before!=='watch')browseScroll.set(before,window.scrollY);
 if(next!=='watch'){lastTab=next;tab=next}else tab='watch';document.querySelectorAll('main>.page').forEach(p=>p.hidden=p.id!==tab);document.querySelectorAll('.nav [data-nav]').forEach(b=>{const on=b.dataset.nav===tab||(['watchHistoryPage','accountPage'].includes(tab)&&b.dataset.nav==='saved')||(tab==='watch'&&b.dataset.nav===lastTab);b.classList.toggle('active',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});$('searchForm').hidden=tab!=='search';$('categories').hidden=tab!=='home';updateDock();window.scrollTo({top:tab==='watch'?0:(before!==tab?browseScroll.get(tab)||0:window.scrollY),behavior:'instant'});if(tab==='search'){historyEditing=document.activeElement===$('searchInput');renderSearchHistory();if(!$('searchInput').value.trim()){showDiscoverySearch();ensureDiscovery()}}if(tab==='shortsPage')renderShorts();if(tab==='accountPage')renderAccount(window.VynaaCloud?.profile());if(tab==='watchHistoryPage'){whPosition(true);renderWatchHistory()}if(tab==='saved'){renderWatchHistoryPreview();renderSaved();if(key&&saved.length)avatars(saved).then(()=>{if(tab==='saved')renderSaved()})}if(tab==='downloads'){renderDownloads();renderLocal();sharedLibrary.refresh()}if(tab==='settings'){renderFeedbackManager();updateHistorySettings();$('keyInput').value=key;$('endpoint').value=endpoint}if(tab==='home'&&smartDirty){smartDirty=false;refreshLists()}if(tab==='home'||tab==='search'||tab==='channelPage')schedulePaging()}
-$('tgLoadEmbedded').onclick=()=>{const f=$('telegramFrame');f.hidden=false;if(!f.getAttribute('src'))f.src='https://vynaakh-v9.onrender.com/telegram-chat';$('tgEmbedStatus').textContent='កំពុងបើកផ្ទាំងសាកល្បង។ ប្រសិនបើមិនដំណើរការ សូមប្រើ Telegram Web ផ្លូវការ។';$('tgLoadEmbedded').textContent='បើក Chat សាកល្បង';};
+function openTelegramFrame(){const f=$('telegramFrame');f.hidden=false;if(!f.getAttribute('src'))f.src='https://vynaakh-v9.onrender.com/telegram-chat';$('tgEmbedStatus').textContent='Chat បើកនៅក្នុង VynaaKH។ ប្រសិនបើភ្ជាប់មិនបាន អាចប្រើ Telegram Web ផ្លូវការខាងលើ។';}
+$('tgLoadEmbedded').onclick=openTelegramFrame;
 document.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>navigate(b.dataset.nav));
 function chooseCategory(c){if(c==='History'){navigate('watchHistoryPage');return}if(c==='Saved'){navigate('saved');return}category=c;manualHomeOrder=[];manualRefreshSerial++;$('refreshDiscovery').hidden=c!=='All';renderChips();$('homeTitle').textContent=c==='All'?'វីដេអូណែនាំសម្រាប់អ្នក':c==='Following'?'Channel ដែលបានជាវ':c;loadHome()}
 $('savedFilter').oninput=renderSaved;
