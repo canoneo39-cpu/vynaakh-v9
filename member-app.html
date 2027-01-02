@@ -583,7 +583,7 @@ body.telegram-open .tg-connect-panel{margin:8px 0;padding:12px}
 <p class="meta">ប្រើជម្រើសចងចាំគណនីក្នុងផ្ទាំង Chat ដើម្បីចូលឡើងវិញ។ កុំចងចាំនៅលើឧបករណ៍រួម។ កុំផ្ញើ OTP លេខសម្ងាត់ ឬ API Hash ទៅនរណាម្នាក់។</p>
 </details></section>
  <section id="settings" class="page settings" hidden>
-  <h1>ការកំណត់ · Settings</h1><p class="meta">VynaaKH V15.9 Personal Feed + Notifications</p>
+  <h1>ការកំណត់ · Settings</h1><p class="meta">VynaaKH V15.9.1 Personal Feed + Notifications</p>
   <div class="panel" id="cloudAccountPanel">
    <h2>គណនី Google · Cloud Sync</h2>
    <p>រក្សាទុក Save, Like, Dislike, Watch Later, Playlist, ជាវ និងប្រវត្តិមើល VynaaKH ដើម្បីបើកនៅឧបករណ៍ផ្សេង។</p>
@@ -1557,34 +1557,65 @@ function searchText(value){
   .replace(/[^\p{L}\p{M}\p{N}]+/gu,' ').trim().replace(/\s+/g,' ');
 }
 function searchCompact(value){return searchText(value).replace(/\s/g,'')}
+// Search intent uses Khmer words and common film synonyms, not exact title spelling.
+const searchFilmGroups={
+ chinese:['រឿងចិន','ចិន','chinese','china','hong kong','ហុងកុង','mandarin','cantonese','wuxia','xianxia','កុងហ្វូ','kung fu','ចិនបុរាណ','ចិននិយាយខ្មែរ','中国','武侠','功夫'],
+ film:['រឿង','ភាពយន្ត','movie','film','drama','series','episode','cinema','ភាគ','电影','电视剧','wuxia','xianxia'],
+ action:['វ៉ៃគ្នា','វៃគ្នា','វាយគ្នា','ប្រយុទ្ធ','ក្បាច់គុន','គុន','ចម្បាំង','action','fight','martial arts','kung fu','wuxia','武侠','动作'],
+ full:['រឿងពេញ','ពេញរឿង','ពេញ','full movie','full film','complete movie','full episode','全集','完整版']
+};
+function searchAliasMatch(text,aliases){return aliases.some(a=>searchTermMatch(text,a))}
 function makeSearchSpec(query){
  const full=searchText(query);let core=full,era='';
- // Khmer modifiers can be joined to a name without whitespace.
  const suffix=core.match(/(ចាស់|ថ្មី|\bold|\bnew|\bclassic|\blatest)$/u);
  if(suffix&&searchCompact(core.slice(0,-suffix[0].length)).length>=3){
-  era=/ចាស់|old|classic/u.test(suffix[0])?'old':'new';
-  core=core.slice(0,-suffix[0].length).trim();
+  era=/ចាស់|old|classic/u.test(suffix[0])?'old':'new';core=core.slice(0,-suffix[0].length).trim();
  }
- const terms=core.split(' ').filter(Boolean);
- return {full,core,compact:searchCompact(core),terms,era,apiQuery:era?core+' '+suffix[0]:String(query).trim()};
+ const compact=searchCompact(core), terms=core.split(' ').filter(Boolean);
+ const chinese=searchAliasMatch(core,searchFilmGroups.chinese),film=searchAliasMatch(core,searchFilmGroups.film),action=searchAliasMatch(core,searchFilmGroups.action),fullMovie=searchAliasMatch(core,searchFilmGroups.full);
+ // Do not replace a specific movie name with a generic category query.
+ let remainder=compact;
+ for(const word of [...searchFilmGroups.chinese,...searchFilmGroups.film,...searchFilmGroups.action,...searchFilmGroups.full,'ល្បី','ល្បីៗ','និយាយខ្មែរ','បកប្រែខ្មែរ','សំឡេងខ្មែរ','khmer dubbed','khmer'].sort((a,b)=>b.length-a.length))remainder=remainder.split(searchCompact(word)).join('');
+ const genericChinese=chinese&&(film||action)&&!remainder;
+ let segmented=[];
+ try{if(/\p{Script=Khmer}/u.test(core))segmented=[...new Intl.Segmenter('km',{granularity:'word'}).segment(core)].filter(w=>w.isWordLike).map(w=>w.segment).filter(w=>w.length>=2)}catch{}
+ const variants=[String(query).trim()];
+ if(genericChinese){const spaced=['រឿងចិន',action?'ក្បាច់គុន':'',fullMovie?'រឿងពេញ':'',era==='old'?'ចាស់':era==='new'?'ថ្មី':''].filter(Boolean).join(' ');variants[0]=spaced;variants.push('រឿងចិន '+(action?'វាយគ្នា ':'')+(fullMovie?'ភាពយន្តពេញ ':'')+(era==='old'?'ចាស់':era==='new'?'ថ្មី':''));if(fullMovie)variants.push('រឿងចិន '+(action?'ក្បាច់គុន':'ភាពយន្ត')+' '+(era==='old'?'ចាស់':era==='new'?'ថ្មី':''));}
+ else if(segmented.length>1&&segmented.join(' ')!==core)variants.push(segmented.join(' ')+(suffix?' '+suffix[0]:''));
+ return {full,core,compact,terms,segmented,era,genericChinese,action,fullMovie,queries:[...new Set(variants.map(v=>v.trim()).filter(Boolean))]};
 }
 function searchTermMatch(title,term){
- if(/\p{Script=Khmer}/u.test(term))return searchCompact(title).includes(searchCompact(term));
- return searchText(title).split(' ').includes(term);
+ if(/\p{Script=Khmer}/u.test(term)||/[\p{Script=Han}]/u.test(term))return searchCompact(title).includes(searchCompact(term));
+ return (' '+searchText(title)+' ').includes(' '+searchText(term)+' ');
 }
 function strictSearchScore(video,spec){
  const title=searchText(video?.title),compact=searchCompact(title);
  if(!spec.compact||!title)return -1;
+ const meta=searchText([title,video?.description||'',...(video?.tags||[])].join(' '));
  const khmer=/\p{Script=Khmer}/u.test(spec.core);
  const phrase=khmer?compact.includes(spec.compact):(' '+title+' ').includes(' '+spec.core+' ');
- // Every meaningful word must be present in the title. Description/tag-only
- // matches are not enough: they often cause unrelated music and gaming results.
  const words=spec.terms.length>0&&spec.terms.every(term=>searchTermMatch(title,term));
- if(!phrase&&!words)return -1;
- let score=phrase?100:70;
+ let score=phrase?125:words?100:-1;
+ if(spec.genericChinese){
+  const cnTitle=searchAliasMatch(title,searchFilmGroups.chinese),cn=cnTitle||searchAliasMatch(meta,searchFilmGroups.chinese);
+  const filmTitle=searchAliasMatch(title,searchFilmGroups.film),film=filmTitle||searchAliasMatch(meta,searchFilmGroups.film);
+  const actionTitle=searchAliasMatch(title,searchFilmGroups.action),action=actionTitle||searchAliasMatch(meta,searchFilmGroups.action);
+  if(!cn||!(film||action)||spec.action&&!action)return -1;
+  // Exclude unrelated music and game clips for broad film searches.
+  if(String(video.category)==='10'||String(video.category)==='20')return -1;
+  score=Math.max(score,45)+(cnTitle?24:0)+(filmTitle?15:0)+(actionTitle?18:0);
+  if(spec.fullMovie){const parts=String(video.duration||'').split(':').map(Number);const seconds=parts.reduce((n,x)=>n*60+x,0);if(seconds&&seconds<1200)return -1;score+=seconds>=3600?40:seconds>=1200?20:0;if(searchAliasMatch(title,searchFilmGroups.full))score+=20;}
+ }else if(score<0){
+  // A joined Khmer name may contain word boundaries omitted by the typist.
+  // Accept matching meaningful words across the title, not generic description-only hits.
+  const terms=spec.segmented.length>1?spec.segmented:spec.terms;
+  if(terms.length>1&&terms.every(term=>searchTermMatch(title,term)))score=80;
+  else if(terms.length>1&&terms.every(term=>searchTermMatch(meta,term))&&terms.filter(term=>searchTermMatch(title,term)).length>=Math.ceil(terms.length*.7))score=50;
+  else return -1;
+ }
+ const views=Math.max(0,Number(video.views)||0);score+=Math.min(36,Math.log10(1+views)*5);
  if(spec.era){
-  const year=new Date(video.published).getTime();
-  const age=Number.isFinite(year)?Math.max(0,(Date.now()-year)/31557600000):0;
+  const year=new Date(video.published).getTime();const age=Number.isFinite(year)?Math.max(0,(Date.now()-year)/31557600000):0;
   const oldLabel=/ចាស់|បុរាណ/u.test(title)||/(^| )(old|classic|vintage|retro)( |$)/.test(title);
   const newLabel=/ថ្មី/u.test(title)||/(^| )(new|latest)( |$)/.test(title);
   if(spec.era==='old'){if(newLabel&&!oldLabel)return -1;score+=oldLabel?35:0;score+=Math.min(age,20)}
@@ -1594,7 +1625,7 @@ function strictSearchScore(video,spec){
 }
 function newSearchPage(q,best=false){
  const spec=makeSearchSpec(q),entry=searchRotation.get(queryKey(q));
- return {context:++searchToken,q,spec,order:'relevance',next:'',seen:new Set(),prior:new Set(entry?.ids||[]),best,busy:false,done:false,failed:false,started:false,emptyPages:0};
+ return {context:++searchToken,q,spec,queryIndex:0,order:'relevance',next:'',seen:new Set(),prior:new Set(entry?.ids||[]),best,busy:false,done:false,failed:false,started:false,emptyPages:0};
 }
 function rememberSearchPage(st,page,next){
  const id=queryKey(st.q),previous=searchRotation.get(id),ids=[...new Set([...page.map(v=>v.id),...(previous?.ids||[])])].filter(id=>typeof id==='string'&&/^[\w-]{11}$/.test(id)).slice(0,250);
@@ -1626,7 +1657,7 @@ async function searchVideos(append=false,best=false){
  if(append&&tab!=='search')return;
  st.busy=true;st.failed=false;renderSearchRotateActions();moreUI('search',st,'កំពុងស្វែងរក…');
  try{
-  const params={part:'snippet',type:'video',q:st.spec.apiQuery,maxResults:'50',videoEmbeddable:'true',order:'relevance'};
+  const params={part:'snippet',type:'video',q:st.spec.queries[st.queryIndex],maxResults:'50',videoEmbeddable:'true',order:'relevance'};
   if(st.next)params.pageToken=st.next;
   let d;
   try{d=await api('search',params)}
@@ -1637,18 +1668,18 @@ async function searchVideos(append=false,best=false){
    }else throw e;
   }
   if(st!==searchPaging)return;
-  const raw=(d.items||[]).filter(x=>x.id?.videoId).map(normalize).filter(v=>strictSearchScore(v,st.spec)>=0);
-  let enriched=[];if(raw.length){try{enriched=await getDetails(raw.map(v=>v.id))}catch{enriched=await avatars(raw)}}
+  const raw=(d.items||[]).filter(x=>x.id?.videoId).map(normalize);
+  const enriched=raw.length?await getDetails(raw.map(v=>v.id)):[];
   if(st!==searchPaging)return;
-  const map=new Map(enriched.map(v=>[v.id,v]));
-  const fresh=prioritizeSearch(uniqueAdd(results,raw.map(v=>map.get(v.id)||v)),st);
+  const fresh=prioritizeSearch(uniqueAdd(results,enriched),st);
   results.push(...fresh);appendCards($('searchFeed'),fresh);extendQueue(fresh,'search',st.context);
   if(activeVideo&&!activeVideo.local)renderRelated();
   const next=d.nextPageToken||'';st.done=!next||next===st.next||st.seen.has(next);st.next=st.done?'':next;if(next)st.seen.add(next);moreToken=st.next;
+  if((!fresh.length||st.done)&&st.queryIndex+1<st.spec.queries.length){st.queryIndex++;st.next='';st.seen.clear();st.done=false;moreToken='';}
   rememberSearchPage(st,fresh,st.next);
   st.started=true;$('searchStatus').textContent=results.length+' វីដេអូត្រូវនឹងពាក្យស្វែងរក'+(st.spec.era==='old'?' · ផ្ដល់អាទិភាពវីដេអូចាស់':'');
   if(!results.length&&st.done)empty($('searchFeed'),'រកមិនឃើញវីដេអូត្រូវគ្នា','សូមពិនិត្យអក្ខរាវិរុទ្ធ ឬសាកល្បងពាក្យខ្លីជាងនេះ។');
-  if(!fresh.length&&!st.done){st.emptyPages++;st.failed=true;$('searchTail').textContent='មិនមានវីដេអូត្រូវគ្នាក្នុងទំព័រនេះ។ ចុចមើលបន្ថែមដើម្បីស្វែងរកបន្ត។';}else st.emptyPages=0;
+  if(!fresh.length&&!st.done){st.emptyPages++;st.failed=st.emptyPages>=2;$('searchTail').textContent='កំពុងស្វែងរកពាក្យពាក់ព័ន្ធ។ ចុចមើលបន្ថែមដើម្បីបន្ត។';}else st.emptyPages=0;
  }catch(e){if(st===searchPaging){st.failed=true;$('searchTail').textContent='Search failed: '+e.message}}
  finally{if(st===searchPaging){st.busy=false;renderSearchRotateActions();moreUI('search',st,st.done?'បានបង្ហាញលទ្ធផលទាំងអស់។':st.failed?($('searchTail').textContent||'ចុចមើលបន្ថែម ដើម្បីបន្ត។'):'');if(!st.done&&!st.failed)resumePaging()}}
 }
