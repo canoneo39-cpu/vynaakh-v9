@@ -583,7 +583,7 @@ body.telegram-open .tg-connect-panel{margin:8px 0;padding:12px}
 <p class="meta">ប្រើជម្រើសចងចាំគណនីក្នុងផ្ទាំង Chat ដើម្បីចូលឡើងវិញ។ កុំចងចាំនៅលើឧបករណ៍រួម។ កុំផ្ញើ OTP លេខសម្ងាត់ ឬ API Hash ទៅនរណាម្នាក់។</p>
 </details></section>
  <section id="settings" class="page settings" hidden>
-  <h1>ការកំណត់ · Settings</h1><p class="meta">VynaaKH V15.8 Personal Feed</p>
+  <h1>ការកំណត់ · Settings</h1><p class="meta">VynaaKH V15.9 Personal Feed + Notifications</p>
   <div class="panel" id="cloudAccountPanel">
    <h2>គណនី Google · Cloud Sync</h2>
    <p>រក្សាទុក Save, Like, Dislike, Watch Later, Playlist, ជាវ និងប្រវត្តិមើល VynaaKH ដើម្បីបើកនៅឧបករណ៍ផ្សេង។</p>
@@ -601,6 +601,7 @@ body.telegram-open .tg-connect-panel{margin:8px 0;padding:12px}
    </div><p class="media-note">រូបដែលជ្រើសត្រូវបានរក្សាទុកក្នុងឧបករណ៍នេះ មិនផ្ញើទៅ Server ទេ។</p><p id="appearanceStatus" role="status" aria-live="polite"></p>
   </div>
   <div class="panel"><h2>ការណែនាំតាមចំណាប់អារម្មណ៍</h2><p>បង្ហាញតែប្រធានបទដែលពាក់ព័ន្ធនឹង Like, រយៈពេលមើលពិតប្រាកដ និង Channel ដែលបានជាវ។ មិនបំពេញបញ្ជីដោយវីដេអូចៃដន្យទេ។ បើបិទការរៀនថ្មី បញ្ជីនៅតែផ្អែកលើចំណាប់អារម្មណ៍ដែលមានស្រាប់។</p><label class="permission"><input type="checkbox" id="smartFeedEnabled"> រៀនពីរយៈពេលមើលថ្មី</label><div class="actions"><button class="secondary" id="resetSmartFeed">សម្អាតប្រវត្តិចំណាប់អារម្មណ៍</button></div><p class="meta">មិនលុប Saved, Likes, Downloads ឬ Channel ដែលបានជាវទេ។</p></div>
+<div class="panel" id="pushPanel"><h2>ការជូនដំណឹងវីដេអូថ្មី</h2><p>ទទួលសារពី Channel ដែលអ្នកបានជាវ រួមមានឈ្មោះ ចំណងជើង និងរូបវីដេអូ។ ជ្រើស «ទាំងអស់» ក្នុងកណ្ដឹង ដើម្បីទទួលគ្រប់វីដេអូថ្មី។</p><div class="actions"><button class="primary" id="pushEnable">បើកការជូនដំណឹង</button><button class="secondary" id="pushTest" disabled>សាកល្បងសារ</button><button class="secondary" id="pushDisable" disabled>បិទការជូនដំណឹង</button></div><p id="pushStatus" class="meta" role="status" aria-live="polite">កំពុងពិនិត្យ…</p><p class="meta">ត្រូវការ HTTPS, Browser ដែលគាំទ្រ Web Push និងសិទ្ធិ Notification។ Server ត្រូវតែដំណើរការ។</p></div>
 <div class="panel" id="backgroundPlayHelp"><h2>ស្តាប់នៅផ្ទៃក្រោយ</h2><p>សម្រាប់ MP4/MP3 ដែលអ្នកមានសិទ្ធិ និងបាន Import ឬរក្សាទុកក្នុង Downloads៖ ចាក់ឯកសារ រួចចុច «ស្តាប់សំឡេង»។ បន្ទាប់មកអាចប្តូរទៅកម្មវិធីផ្សេង ឬចាក់សោអេក្រង់ ប្រសិនបើទូរសព្ទអនុញ្ញាត។</p><div class="actions"><button class="primary" data-nav="downloads"><span data-icon="headphones"></span> បើកឯកសារ Offline</button><button class="secondary" id="jumpPlayback">កំណត់ការចាក់សំឡេង</button></div><p class="media-note">មិនគាំទ្រការចាក់ YouTube នៅផ្ទៃក្រោយ។ កុំបិទកម្មវិធីទាំងស្រុង ឬ Force stop។</p></div>
   <div class="panel"><h2>Membership · សមាជិក</h2><p id="memberStatus" role="status">Checking…</p><div class="actions"><button class="secondary" id="memberLogout">Sign out · ចាកចេញ</button><a class="secondary" id="ownerAdminLink" href="https://vynaakh-v9.onrender.com/license/admin" target="_blank" rel="noopener">Owner Admin</a></div><p class="media-note">សិទ្ធិ Offline អតិបរមា 24 ម៉ោងចាប់ពីការផ្ទៀងផ្ទាត់ចុងក្រោយ និងមិនលើសថ្ងៃផុតកំណត់ Key។</p></div>
   <div class="panel"><h2>វីដេអូណែនាំ · ចំណាប់អារម្មណ៍</h2><p class="media-note">លាក់វីដេអូ ឬ Channel ដែលមិនចាប់អារម្មណ៍ ដោយមិនលុបប្រភេទវីដេអូផ្សេងៗ។</p><div class="row spread"><button id="manageRecommendations" class="secondary" type="button">គ្រប់គ្រងវីដេអូដែលបានលាក់</button><span id="recManageCount" class="meta"></span></div></div>
@@ -1141,6 +1142,7 @@ const noticeModes={all:'ទាំងអស់',personalized:'តាមចំណ�
 let subscriptionTarget=null,noticeVideos=[],noticeBusy=false,noticeTime=0,noticeCursor=0,noticeMessage='';
 function followMode(id){const m=followed.find(c=>c.id===id)?.notificationMode;return Object.hasOwn(noticeModes,m)?m:'personalized'}
 function refreshSubscriptions(){
+ schedulePushSync();
  if(activeVideo&&!activeVideo.local)renderWatchChannel();
  if(channelState)renderChannelSubscriptions(channelState);
  if(category==='Following')renderFollowing();
@@ -1161,6 +1163,7 @@ function openSubscription(v){
   const selected=mode===followMode(v.channelId),b=btn(label+(selected?'  ✓':''),null,()=>setFollowMode(v,mode),'secondary notify-option'+(selected?' on':''));
   b.setAttribute('aria-pressed',String(selected));root.append(b);
  }
+ root.append(btn('បើកការជូនដំណឹងលើទូរសព្ទ', 'bell',()=>{$('subscriptionDialog').close();navigate('settings');$('pushPanel').scrollIntoView({behavior:'smooth'})},'secondary'));
  $('subscriptionDialog').showModal();
 }
 $('closeSubscription').onclick=()=>$('subscriptionDialog').close();
@@ -1198,7 +1201,7 @@ function renderFollowing(){
  if(!followed.length){empty(root,'មិនទាន់ជាវ Channel','ចុចជាវនៅក្រោមវីដេអូ ឬនៅលើទំព័រ Channel។',['វីដេអូណែនាំ',()=>chooseCategory('All')]);return}
  const panel=el('section','channel-notices');panel.append(el('h3','','វីដេអូថ្មីពី Channel ដែលបានជាវ'));
  const check=btn(noticeBusy?'កំពុងពិនិត្យ…':'ពិនិត្យវីដេអូថ្មី',null,updateNotices,'secondary');check.disabled=noticeBusy;panel.append(check,el('p','meta',noticeMessage||'ចុចពិនិត្យ ដើម្បីមើលវីដេអូថ្មីតាមការកំណត់។'));
- const p=smartProfile(),recent=noticeVideos.filter(v=>hasFollow(v.channelId)&&recommendable(v)&&followMode(v.channelId)!=='none'&&(followMode(v.channelId)==='all'||!smartEnabled||!p.cats.size&&!p.channels.size||smartScore(v,p)>0)).sort((a,b)=>String(b.published||'').localeCompare(String(a.published||'')));
+ const p=smartProfile(),recent=noticeVideos.filter(v=>hasFollow(v.channelId)&&recommendable(v)&&followMode(v.channelId)!=='none'&&(followMode(v.channelId)==='all'||smartScore(v,p)>0)).sort((a,b)=>String(b.published||'').localeCompare(String(a.published||'')));
  const list=el('div','feed');recent.forEach(v=>list.append(card(v,false)));panel.append(list);root.append(panel);
  for(const c of followed){const v={id:c.videoId,channelId:c.id,channel:c.title,avatar:c.avatar};const row=el('div','follow-row');const b=btn('',null,()=>openChannel(v),'channel-open');b.append(avatar(v),el('strong','',c.title));row.append(b,btn(noticeModes[followMode(c.id)]+' ▾',null,()=>openSubscription(v),'secondary'));root.append(row)}
 }
@@ -2541,7 +2544,7 @@ $('importFiles').onchange=async e=>{
  }catch(err){$('importStatus').textContent=n+' stored. Import stopped: '+err.message}e.target.value='';renderLocal()
 };
 // 6. Settings, cover customization and mobile installation metadata.
-$('saveKey').onclick=()=>{const value=$('keyInput').value.trim();if(!value){$('keyStatus').textContent='Enter an API key first.';return}if(storage.write('apiKey',value)){key=value;discoveryGeneration++;lastPersonalSignature='';manualHomeOrder=[];manualRefreshPages.clear();manualRefreshSerial++;discoveryRequest=null;discoveryPool=[];discoveryTime=0;resetSearch();$('keyStatus').textContent='Key saved on this device.';toast('API key saved');loadHome()}};
+$('saveKey').onclick=()=>{const value=$('keyInput').value.trim();if(!value){$('keyStatus').textContent='Enter an API key first.';return}if(storage.write('apiKey',value)){key=value;discoveryGeneration++;lastPersonalSignature='';manualHomeOrder=[];manualRefreshPages.clear();manualRefreshSerial++;discoveryRequest=null;discoveryPool=[];discoveryTime=0;resetSearch();$('keyStatus').textContent='Key saved on this device.';toast('API key saved');loadHome();openPushVideo()}};
 $('clearKey').onclick=()=>{if(storage.write('apiKey','')){key='';discoveryGeneration++;lastPersonalSignature='';manualHomeOrder=[];manualRefreshPages.clear();manualRefreshSerial++;discoveryRequest=null;discoveryPool=[];discoveryTime=0;resetSearch();$('keyInput').value='';$('keyStatus').textContent='Key removed.';loadHome()}};
 $('showKey').onclick=()=>{let show=$('keyInput').type==='password';$('keyInput').type=show?'text':'password';$('showKey').textContent=show?'Hide':'Show'};
 $('saveEndpoint').onclick=()=>{const s=$('endpoint').value.trim(),url=s?validURL(s):'';if(s&&!url){toast('Enter a valid HTTPS endpoint.');return}if(storage.write('endpoint',url)){endpoint=url;toast(url?'Endpoint saved':'Endpoint removed');$('endpointStatus').textContent=url?'Endpoint saved. Tap Test connection.':'Endpoint removed.'}};
@@ -2611,6 +2614,85 @@ $('exportIcon192').onclick=()=>exportBrand(192);$('exportIcon512').onclick=()=>e
 function cover(s){$('intro').style.backgroundImage=s?'linear-gradient(90deg,#14272bee,#15252d88),url("'+s+'")':''}
 $('coverFile').onchange=e=>{const f=e.target.files[0];if(!f)return;if(!/^image\/(png|jpeg|webp|gif|avif)$/.test(f.type)||f.size>2*1024*1024){toast('Choose a JPG, PNG, GIF, AVIF or WebP under 2 MB.');return}const reader=new FileReader();reader.onload=()=>{if(storage.write('cover',reader.result)){cover(reader.result);toast('Cover updated')}};reader.readAsDataURL(f)};
 $('resetCover').onclick=()=>{if(storage.write('cover',''))cover('')};
+// Real OS Web Push uses a separate service worker scope, not the existing offline worker.
+let pushTimer=null,pushBusy=false;
+const pushScope=new URL('/vynaa-push/',location.href).href;
+function pushMessage(message){$('pushStatus').textContent=message}
+function pushSupported(){return window.isSecureContext&&'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window}
+async function pushAPI(path,body){
+ const m=window.VynaaMembership,token=m?.read()?.token;
+ if(!m?.backend||!token)throw Error('សូមចូលដោយ Key និងភ្ជាប់ Internet ជាមុន។');
+ const r=await fetch(m.backend+'/push/'+path,{method:body===undefined?'GET':'POST',headers:{Authorization:'Bearer '+token,...(body===undefined?{}:{'Content-Type':'application/json'})},body:body===undefined?undefined:JSON.stringify(body),cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(25000)});
+ let data;try{data=await r.json()}catch{throw Error('មិនអាចភ្ជាប់ Push Server។')}
+ if(!r.ok)throw Error(typeof data.detail==='string'?data.detail:'Push Server · '+r.status);return data
+}
+function pushKey(value){
+ const s=atob(value.replace(/-/g,'+').replace(/_/g,'/')+'='.repeat((4-value.length%4)%4));return Uint8Array.from(s,c=>c.charCodeAt(0))
+}
+async function pushRegistration(create=false){
+ let r=await navigator.serviceWorker.getRegistration(pushScope);
+ if(r?.scope!==pushScope)r=null;
+ if(!r&&create)r=await navigator.serviceWorker.register('/vynaa-push/sw.js',{scope:'/vynaa-push/'});
+ if(!r)return null;
+ if(!r.active){await new Promise((resolve,reject)=>{
+  const w=r.installing||r.waiting;if(!w){reject(Error('Service Worker មិនទាន់ដំណើរការ'));return}
+  const timer=setTimeout(()=>reject(Error('Service Worker មិនទាន់រួចរាល់ សូម Refresh')),15000);
+  const check=()=>{if(w.state==='activated'){clearTimeout(timer);resolve()}else if(w.state==='redundant'){clearTimeout(timer);reject(Error('Service Worker មិនអាចដំណើរការ'))}};
+  w.addEventListener('statechange',check);check()
+ })}
+ return r
+}
+function pushChannelList(){return followed.filter(c=>c.notificationMode!=='none'&&channelIdValid(c.id)).map(c=>({id:c.id,notificationMode:followMode(c.id)}))}
+function pushButtons(enabled){$('pushEnable').disabled=pushBusy||enabled;$('pushDisable').disabled=pushBusy||!enabled;$('pushTest').disabled=pushBusy||!enabled}
+async function syncPushSubscription(){
+ if(!pushSupported()||!navigator.onLine||pushBusy)return;
+ try{
+  if(Notification.permission!=='granted'){pushButtons(false);pushMessage('សូមបើកសិទ្ធិ Notification ដើម្បីទទួលសារ។');return}
+  const r=await pushRegistration(),sub=await r?.pushManager.getSubscription();
+  if(!sub){pushButtons(false);pushMessage('មិនទាន់បើកការជូនដំណឹង។');return}
+  await pushAPI('subscribe',{...sub.toJSON(),channels:pushChannelList()});
+  pushButtons(true);pushMessage('បានភ្ជាប់ការជូនដំណឹង · '+pushChannelList().length+' Channel');
+ }catch(e){pushButtons(false);pushMessage('មិនទាន់ភ្ជាប់៖ '+e.message)}
+}
+function schedulePushSync(){clearTimeout(pushTimer);pushTimer=setTimeout(syncPushSubscription,1000)}
+$('pushEnable').onclick=async()=>{
+ if(pushBusy)return;
+ if(!pushSupported()){pushMessage('Browser នេះមិនគាំទ្រ Web Push។ សូមប្រើ browser HTTPS ដែលគាំទ្រ។');return}
+ pushBusy=true;pushButtons(false);let enabled=false;
+ try{
+  const permission=await Notification.requestPermission();if(permission!=='granted')throw Error('អ្នកមិនទាន់អនុញ្ញាត Notification។ សូមពិនិត្យ Settings របស់ Browser។');
+  const cfg=await pushAPI('config');if(!cfg.enabled)throw Error(cfg.reason||'Owner មិនទាន់កំណត់ Server។');
+  const r=await pushRegistration(true);
+  let sub=await r.pushManager.getSubscription();
+  const desired=pushKey(cfg.publicKey);
+  if(sub){const old=new Uint8Array(sub.options.applicationServerKey||[]);if(old.length!==desired.length||old.some((v,i)=>v!==desired[i])){await sub.unsubscribe();sub=null}}
+  if(!sub)sub=await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:desired});
+  try{await pushAPI('subscribe',{...sub.toJSON(),channels:pushChannelList()})}catch(e){if(/another active session/i.test(e.message)){await sub.unsubscribe();sub=await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:desired});await pushAPI('subscribe',{...sub.toJSON(),channels:pushChannelList()})}else throw e}
+  enabled=true;pushMessage('បានបើកការជូនដំណឹង · '+pushChannelList().length+' Channel');
+ }catch(e){pushMessage('មិនអាចបើក៖ '+e.message)}
+ finally{pushBusy=false;pushButtons(enabled)}
+};
+$('pushDisable').onclick=async()=>{
+ if(pushBusy)return;pushBusy=true;pushButtons(true);
+ try{const r=await pushRegistration(),sub=await r?.pushManager.getSubscription();if(sub){try{await pushAPI('unsubscribe',{endpoint:sub.endpoint})}finally{await sub.unsubscribe()}}pushMessage('បានបិទការជូនដំណឹង។')}
+ catch(e){pushMessage('សូមពិនិត្យឡើងវិញ៖ '+e.message)}
+ finally{pushBusy=false;await syncPushSubscription()}
+};
+$('pushTest').onclick=async()=>{
+ if(pushBusy)return;pushBusy=true;pushButtons(true);
+ try{const r=await pushRegistration(),sub=await r?.pushManager.getSubscription();if(!sub)throw Error('សូមបើក Notification ជាមុន');await pushAPI('test',{endpoint:sub.endpoint});pushMessage('Server បានផ្ញើសារសាកល្បង។ សូមពិនិត្យការជូនដំណឹងលើទូរសព្ទ។')}
+ catch(e){pushMessage('សាកល្បងមិនបាន៖ '+e.message)}
+ finally{pushBusy=false;pushButtons(true)}
+};
+window.addEventListener('online',schedulePushSync);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)schedulePushSync()});
+async function openPushVideo(){
+ const url=new URL(location.href),id=url.searchParams.get('vynaa_video');
+ if(!id||!/^[A-Za-z0-9_-]{11}$/.test(id))return;
+ if(!key){toast('សូមបញ្ចូល YouTube API Key ដើម្បីមើលវីដេអូពី Notification');return}
+ try{const v=(await getDetails([id]))[0];if(!v)throw Error('unavailable');url.searchParams.delete('vynaa_video');history.replaceState(history.state,'',url);play(v,{restart:true})}catch{toast('មិនអាចបើកវីដេអូពី Notification។ សាក Refresh ម្ដងទៀត។')}
+}
+window.addEventListener('message',event=>{if(event.origin!==location.origin||event.data?.type!=='vynaa-push-open')return;openPushVideo()});
 // Real PWA manifest + service worker. Only the local app shell is cached.
 // The service worker never caches YouTube streams or API responses.
 if('serviceWorker' in navigator && window.isSecureContext){
@@ -2754,6 +2836,8 @@ async function verifyShell(){
  try{await navigator.serviceWorker.ready;const hit=await caches.match(new URL('index.html',location.href))&&await caches.match(new URL('./__vynaa_member_app__',location.href));$('shellStatus').textContent=hit?'Offline ready · អាចបើកកម្មវិធីដោយគ្មានអ៊ីនធឺណិត':'សូម Refresh ម្ដងទៀត ដើម្បីរៀបចំ Offline។'}catch{$('shellStatus').textContent='Offline setup failed · សូម Refresh'}
 }
 if(window.VynaaMembership?.backend)$('ownerAdminLink').href=window.VynaaMembership.backend+'/license/admin';window.VynaaMembership?.monitor();renderAppearance();cover(storage.read('cover',''));renderChips();navigate(navigator.onLine?'home':'downloads');online();renderLocal();verifyShell();navigator.serviceWorker?.addEventListener('controllerchange',verifyShell);if(navigator.onLine)loadHome();
+if(pushSupported())schedulePushSync();else{pushButtons(false);$('pushEnable').disabled=true;pushMessage('Browser មិនគាំទ្រ Web Push។')}
+setTimeout(openPushVideo,500);
 // Google login + account-scoped cloud data. No API keys, local files or license tokens in cloud payloads.
 window.VynaaCloud=(()=>{
  const keys=['saved','likes','watchLaterV1','playlistsV1','playlistItemsV1','dislikesV1','likedVideosV1','followedChannels','recommendationFeedbackV1','smartFeedEventsV1','watchHistoryV1','searchHistoryV1','watchHistoryEnabled','searchHistoryEnabled','smartFeedEnabled'];

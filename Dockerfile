@@ -7,7 +7,7 @@ COPY --from=node_runtime /usr/local/bin/node /usr/local/bin/node
 WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt "boto3>=1.38,<2" "google-auth[requests]>=2.38,<3"
-COPY account_sync.py shared.py main.py membership.py admin.html member-app.html index.html icon.svg telegram-chat.html ./
+COPY push_notifications.py account_sync.py shared.py main.py membership.py admin.html member-app.html index.html icon.svg telegram-chat.html ./
 COPY *.mp4 *.mp3 ./
 RUN useradd --create-home --uid 10001 appuser
 USER appuser

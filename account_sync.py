@@ -77,7 +77,7 @@ def item(k,v):
         if (kind=='video' and VID.fullmatch(ident)) or (kind=='channel' and CID.fullmatch(ident)) or (kind=='category' and re.fullmatch(r'[0-9]{1,3}',ident)):
             return dict(kind=kind,id=ident,title=strval(v.get('title')))
     if k=='smartFeedEventsV1' and VID.fullmatch(ident) and v.get('kind') in ('watch','like','save','open','play','complete'):
-        return dict(id=ident,cat=strval(v.get('cat'),10),channel=strval(v.get('channel'),24),kind=v['kind'],w=min(number(v.get('w')),20),t=number(v.get('t')))
+        return dict(id=ident,cat=strval(v.get('cat'),10),channel=strval(v.get('channel'),24),kind=v['kind'],w=min(number(v.get('w')),60),t=number(v.get('t')),title=strval(v.get('title'),400),**({'seconds':min(number(v.get('seconds')),864000)} if 'seconds' in v else {}))
     if k=='watchHistoryV1':
         x=video(v.get('video'))
         if x: return dict(video=x,watchedAt=number(v.get('watchedAt')),position=number(v.get('position')),total=number(v.get('total')))
@@ -209,3 +209,6 @@ def logout(data:Session,token:str=Depends(bearer),_=Depends(member)):
         schema(c)
         c.execute('DELETE FROM vynaa_google_sessions WHERE token_hash=? AND member_hash=?',(digest(data.session),digest(token)))
     return reply({'ok':True})
+
+# V15.9: member-authorized background Web Push.
+import push_notifications  # noqa: E402,F401
