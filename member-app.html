@@ -10,6 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="VynaaKH">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://www.googleapis.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
@@ -341,15 +342,102 @@ body.telegram-open.with-mini #telegramFrame{height:max(340px,calc(100dvh - var(-
  #playerDock:is(:fullscreen,:-webkit-full-screen).quick-open #vynaaFullBar{grid-row:3}
 }
 
+
+
+/* VynaaKH V15.6 — Focus layout, unique ink/mint styling. */
+:root{--header:58px;--nav:66px}
+.topbar{min-height:var(--header);gap:8px}
+.brand{gap:9px}.brand .mark{width:36px;height:36px;border-radius:12px}.brand strong{font-size:19px;letter-spacing:-.3px}
+.topbar>.icon{background:transparent;border-radius:12px;width:42px;height:42px}
+.chips{gap:7px;padding-top:3px;padding-bottom:9px}
+.chips .pill{padding:7px 13px;min-height:37px;border-radius:9px;font-size:14px}
+#home{padding-top:10px}
+.home-tools{margin:0 0 10px;border:1px solid var(--line);border-radius:11px;background:var(--surface)}
+.home-tools>summary{display:flex;align-items:center;gap:8px;list-style:none;padding:9px 12px;color:var(--muted);cursor:pointer;font-size:13px}
+.home-tools>summary::-webkit-details-marker{display:none}
+.home-tools>summary>span:last-child{margin-left:auto;transition:transform .15s}
+.home-tools[open]>summary>span:last-child{transform:rotate(180deg)}
+.home-tools>summary svg{width:18px;height:18px;color:var(--mint)}
+.home-tools-content{padding:0 10px 10px}
+.home-tools-content .intro{margin-top:4px}
+.home-tools .offline-shortcut{margin:8px 0 0}
+#home .heading{margin:8px 0 12px;align-items:center;gap:8px}
+#homeTitle{font-size:18px;flex:1;min-width:140px}
+#homeCount{margin:0;font-size:12px}
+#refreshDiscovery{min-height:38px;border-radius:9px;background:transparent;color:var(--mint);border-color:var(--line)}
+#homeStatus:empty,#homeTail:empty,#watchStatus:empty,#relatedStatus:empty{display:none}
+#homeFeed,#searchFeed,#relatedFeed{row-gap:22px}
+.thumbbtn{border-radius:12px}
+.video-info{padding-top:8px;gap:9px}
+.video-title{font-size:15px;line-height:1.48}
+.video-info .meta{font-size:12px;line-height:1.5}
+.nav{background:var(--surface);border-top:1px solid var(--line)}
+.nav-inner button{min-height:52px;gap:3px;font-size:11px;padding:4px 0}
+.navicon{border-radius:10px}
+#playerDock:not(.mini){border-radius:0 0 12px 12px;background:var(--bg)}
+#trackControls{grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;padding:5px max(7px,calc((100% - 520px)/2));background:var(--surface);border-top:1px solid var(--line)}
+#trackControls button{min-height:41px;background:transparent;border:1px solid transparent;border-radius:9px;padding:3px 1px;gap:0}
+#trackControls button:hover{background:var(--raised)}
+#trackControls button svg{width:21px;height:21px}
+#trackControls button small{font-size:9px;line-height:1.15}
+#trackControls #trackTogglePlay{min-height:41px;border-radius:10px}
+#trackControls #trackTogglePlay svg{width:24px;height:24px}
+#trackControls #playerOptionsToggle[aria-expanded=true]{color:var(--mint);background:var(--raised);border-color:var(--line)}
+#playerDock:not(.options-open) #watchControls,#playerDock:not(.options-open) #playbackToolbar{display:none}
+#playerDock:not(.mini):not(.options-open) #playbackToolbar:has(#resumePlayback:not([hidden])){display:flex}
+#playerDock:not(.options-open) #playbackToolbar:has(#resumePlayback:not([hidden]))>:not(#resumePlayback){display:none}
+#playerDock.options-open #watchControls{justify-content:flex-start;padding:7px 9px;gap:7px;background:var(--bg)}
+#playerDock.options-open #playbackToolbar{padding:7px 9px;flex-wrap:wrap;background:var(--bg)}
+#playerDock.options-open #watchControls .view-mode,#playerDock.options-open .player-toolbar .small-control{background:var(--surface);border:1px solid var(--line);border-radius:9px;min-height:40px}
+#playerDock.options-open #watchControls [aria-pressed=true],#playerDock.options-open .player-toolbar [aria-pressed=true]{color:var(--mint);border-color:var(--mint)}
+#playerDock:is(:fullscreen,:-webkit-full-screen) #trackControls{grid-template-columns:repeat(5,minmax(0,1fr))}
+#playerDock:is(:fullscreen,:-webkit-full-screen) #trackControls :is(#minimize,#playerOptionsToggle){display:none}
+#playerDock:is(:fullscreen,:-webkit-full-screen) #watchControls,#playerDock:is(:fullscreen,:-webkit-full-screen) #playbackToolbar{display:none!important}
+#watch{padding-top:12px}
+#watchTitle{font-size:clamp(17px,4.5vw,22px);line-height:1.45;overflow-wrap:anywhere}
+#watchMeta{font-size:12px;margin:4px 0 10px}
+#watchChannel{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:12px 0}
+#watchChannel .channel-open{border:0;padding:0;color:var(--text);gap:8px;flex:1;min-width:0;max-width:100%}
+.watch-channel-label{display:flex;flex-direction:column;min-width:0}
+.watch-channel-label strong{font-size:14px;line-height:1.4}
+.watch-channel-label .channel-count{font-size:11px;margin-top:2px;line-height:1.35}
+#watchChannel .subscription-controls{margin:0}
+#watchChannel .subscribe-local{border-radius:9px;min-height:40px;padding:8px 11px;font-size:12px;white-space:normal}
+#watchActions{gap:6px;scrollbar-width:thin;overscroll-behavior-x:contain;padding:2px 0 7px}
+#watchActions .action{padding:7px 11px;min-height:40px;border-radius:9px;white-space:nowrap;font-size:13px;background:var(--surface);border:1px solid var(--line)}
+#watchActions .action.on{color:var(--mint);border-color:var(--mint)}
+#watchLikeNote{font-size:11px;line-height:1.5;margin:4px 0 8px}
+#watchExtra{margin:12px 0 18px;display:grid;gap:8px}
+#watchExtra .panel{margin:0;padding:11px 13px;border-radius:11px}
+#watchExtra summary{font-size:14px;cursor:pointer}
+#commentFeed{max-height:46dvh;overflow:auto;overscroll-behavior:contain}
+.watch-external-links{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:10px 0}
+#watchRelated .heading{margin:6px 0 8px}
+#watchRelated .heading h2{font-size:18px}
+#watchRecTabs{margin:0 0 12px}
+#watchRecTabs button{border-radius:9px}
+@media(max-width:679px){
+ body.desktop-watch #relatedFeed,#watch #relatedFeed{grid-template-columns:1fr;gap:19px}
+ body.desktop-watch #relatedFeed .video-title{font-size:15px}
+ body.desktop-watch #relatedFeed .avatar{width:36px;height:36px}
+ body.desktop-watch #desktopHint{display:none}
+ #home .heading{flex-wrap:nowrap}#homeTitle{min-width:0}
+ #homeCount{display:none}
+ #playerDock:not(.mini) .player-frame{width:100%}
+ #watchRelated{scroll-margin-top:calc(var(--header) + 56.25vw + 55px)}
+ #watch .page{padding-left:12px;padding-right:12px}
+}
+@media(min-width:680px){body.desktop-watch #watchExtra{margin-top:0}#home .heading{margin-top:14px}}
+@media(max-width:350px){#trackControls button small{display:none}#homeTitle{font-size:16px}#watchChannel .subscribe-local{font-size:11px}}
+
 </style>
 </head>
 <body>
 <div id="appWallpaper" aria-hidden="true" hidden></div>
 <header>
  <div class="topbar wrap">
-  <button class="brand" data-nav="home" aria-label="VynaaKH Home"><span class="mark" id="brandMark" data-icon="wave"></span><span><strong>VynaaKH</strong><small>តន្ត្រី & វីដេអូ</small></span></button>
+  <button class="brand" data-nav="home" aria-label="VynaaKH Home"><span class="mark" id="brandMark" data-icon="wave"></span><span><strong>VynaaKH</strong></span></button>
   <button class="icon" data-nav="search" aria-label="Search" data-icon="search"></button>
-  <button class="icon" data-nav="telegramPage" aria-label="Telegram chat" data-icon="chat"></button>
   <button class="icon" data-nav="settings" aria-label="Settings" data-icon="settings"></button>
  </div>
  <form class="searchbar wrap" id="searchForm" hidden><input id="searchInput" type="search" autocomplete="off" enterkeyhint="search" maxlength="200" placeholder="ស្វែងរកវីដេអូ · Search videos" aria-label="Search videos"><button class="icon" type="submit" aria-label="Submit search" data-icon="search"></button></form>
@@ -364,10 +452,12 @@ body.telegram-open.with-mini #telegramFrame{height:max(340px,calc(100dvh - var(-
   <button type="button" id="trackTogglePlay" aria-label="ចាក់វីដេអូ" title="ចាក់វីដេអូ" disabled><span data-icon="play"></span></button>
   <button type="button" id="seekAhead" aria-label="ទៅមុខ 10 វិនាទី" title="ទៅមុខ 10 វិនាទី" disabled><b>+10</b><small>វិនាទី</small></button>
   <button type="button" id="nextTrack" aria-label="វីដេអូបន្ទាប់" title="វីដេអូបន្ទាប់" disabled><span data-icon="next"></span><small>បន្ទាប់</small></button>
+  <button id="minimize" title="បង្រួមវីដេអូ" aria-label="Minimize player" data-icon="minimize"></button>
+  <button id="playerOptionsToggle" type="button" aria-label="ជម្រើសការចាក់" title="ជម្រើសការចាក់" aria-controls="watchControls playbackToolbar" aria-expanded="false" data-icon="settings"></button>
  </div>
  <div id="vynaaFullBar"><button id="fullBack" class="small-control">ចេញពីពេញអេក្រង់</button><button id="fullRecs" class="small-control">វីដេអូបន្ទាប់ · VynaaKH</button></div>
  <div id="vynaaQuick" hidden><div class="row spread"><strong>វីដេអូបន្ទាប់ · VynaaKH</strong><button id="quickClose" class="small-control">បិទ ✕</button></div><div id="vynaaQuickList"></div><button id="quickMore" class="small-control">បញ្ជីវីដេអូទាំងអស់</button></div>
- <div id="watchControls" class="watch-controls"><button id="desktopToggle" class="view-mode" type="button" aria-pressed="false"><span data-icon="desktop"></span><span id="desktopLabel">Desktop</span></button><button id="fullScreenToggle" class="view-mode" type="button"><span data-icon="expand"></span><span>Full screen</span></button><button id="sleepButton" class="view-mode" type="button" aria-expanded="false" aria-pressed="false"><span data-icon="moon"></span><span id="sleepLabel">Sleep</span></button><button id="minimize" title="បង្រួមវីដេអូ" aria-label="Minimize player" data-icon="minimize"></button><button id="closeWatch" aria-label="Close player" data-icon="close"></button></div>
+ <div id="watchControls" class="watch-controls"><button id="desktopToggle" class="view-mode" type="button" aria-pressed="false"><span data-icon="desktop"></span><span id="desktopLabel">Desktop</span></button><button id="fullScreenToggle" class="view-mode" type="button"><span data-icon="expand"></span><span>Full screen</span></button><button id="sleepButton" class="view-mode" type="button" aria-expanded="false" aria-pressed="false"><span data-icon="moon"></span><span id="sleepLabel">Sleep</span></button><button id="closeWatch" aria-label="Close player" data-icon="close"></button></div>
  <div id="miniControls" class="mini-controls" hidden><button id="resumeMini" class="mini-caption" aria-label="បន្តមើលវីដេអូ"><strong id="miniTitle"></strong><small id="miniHint">បន្តមើល</small></button><button class="icon" id="expand" title="ពង្រីកវីដេអូ" aria-label="Expand player" data-icon="expand"></button><button class="icon" id="closeMini" title="បិទវីដេអូ" aria-label="Close player" data-icon="close"></button></div>
  <div id="miniTools" hidden><button id="miniMove" type="button" title="អូសទៅជ្រុងឆ្វេង ឬស្ដាំ" aria-label="Move mini player left or right"><span data-icon="move"></span> ផ្លាស់ទី</button><button id="miniResume" type="button" hidden aria-label="Resume playback"><span data-icon="play"></span></button><button id="miniTogglePlay" type="button" aria-label="Play or pause">▶</button><button id="miniSleep" type="button" aria-label="Open sleep timer"><span data-icon="moon"></span><span id="miniSleepLabel">Sleep</span></button></div>
  <div id="sleepPanel" hidden><label for="sleepSelect">កំណត់ពេលឈប់ចាក់ · Sleep timer</label><div class="sleep-row"><select id="sleepSelect"><option value="off">បិទ · Off</option><option value="10">១០ នាទី</option><option value="15">១៥ នាទី</option><option value="20">២០ នាទី</option><option value="30">៣០ នាទី</option><option value="45">៤៥ នាទី</option><option value="60">១ ម៉ោង</option><option value="end">ពេលវីដេអូនេះចប់</option></select><button id="sleepDone" class="secondary" type="button">រួចរាល់</button></div><span id="sleepRemain" role="status" aria-live="off">បិទ</span></div>
@@ -388,8 +478,9 @@ body.telegram-open.with-mini #telegramFrame{height:max(340px,calc(100dvh - var(-
 </div>
 <main class="wrap">
  <section id="home" class="page">
-  <div id="intro" class="intro"><span class="eyebrow">VYNAAKH</span><h1>វីដេអូសម្រាប់អ្នក</h1><p>ស្វែងរករឿង កម្សាន្ត ចំណេះដឹង និងវីដេអូពេញនិយមថ្មីៗ។</p><span class="decoration" data-icon="wave"></span></div>
-  <div class="library-actions"><button class="secondary" data-nav="shortsPage">▶ វីដេអូខ្លី</button><button class="secondary" data-nav="saved">បណ្ណាល័យរបស់ខ្ញុំ</button><button class="secondary" data-nav="accountPage">គណនី</button></div><div class="offline-shortcut"><div><strong>មើលដោយគ្មានអ៊ីនធឺណិត</strong><div class="meta" id="homeOfflineCount">0 files · Offline library</div></div><button class="secondary" data-nav="downloads">Downloads</button></div><div class="heading"><h2 id="homeTitle">វីដេអូណែនាំសម្រាប់អ្នក</h2><span id="homeCount"></span><button id="refreshDiscovery" class="secondary" type="button">⟳ វីដេអូថ្មី</button></div>
+  <details id="homeTools" class="home-tools"><summary><span data-icon="wave"></span> ផ្ទាំងផ្ទាល់ខ្លួន <span data-icon="chevron"></span></summary><div class="home-tools-content">  <div id="intro" class="intro"><span class="eyebrow">VYNAAKH</span><h1>វីដេអូសម្រាប់អ្នក</h1><p>ស្វែងរករឿង កម្សាន្ត ចំណេះដឹង និងវីដេអូពេញនិយមថ្មីៗ។</p><span class="decoration" data-icon="wave"></span></div>
+  <div class="library-actions"><button class="secondary" data-nav="shortsPage">▶ វីដេអូខ្លី</button><button class="secondary" data-nav="saved">បណ្ណាល័យរបស់ខ្ញុំ</button><button class="secondary" data-nav="accountPage">គណនី</button></div><div class="offline-shortcut"><div><strong>មើលដោយគ្មានអ៊ីនធឺណិត</strong><div class="meta" id="homeOfflineCount">0 files · Offline library</div></div><button class="secondary" data-nav="downloads">Downloads</button></div></div></details>
+  <div class="heading"><h2 id="homeTitle">វីដេអូណែនាំសម្រាប់អ្នក</h2><span id="homeCount"></span><button id="refreshDiscovery" class="secondary" type="button">⟳ វីដេអូថ្មី</button></div>
   <p id="homeStatus" class="status" role="status"></p><div id="homeFeed" class="feed"></div><p id="homeTail" class="status" role="status"></p><button id="homeMore" class="secondary" hidden style="margin:24px auto;display:flex">មើលបន្ថែម · Load more</button>
  </section>
  <section id="search" class="page" hidden><div class="heading"><h1>ស្វែងរក · Search</h1></div><button id="historySearchLink" class="secondary" data-nav="watchHistoryPage"><span data-icon="history"></span> ស្វែងរកក្នុងប្រវត្តិមើល</button><section id="searchHistoryPanel" class="search-history" aria-labelledby="historyHeading" hidden>
@@ -456,7 +547,7 @@ body.telegram-open.with-mini #telegramFrame{height:max(340px,calc(100dvh - var(-
 <p class="meta">ប្រើជម្រើសចងចាំគណនីក្នុងផ្ទាំង Chat ដើម្បីចូលឡើងវិញ។ កុំចងចាំនៅលើឧបករណ៍រួម។ កុំផ្ញើ OTP លេខសម្ងាត់ ឬ API Hash ទៅនរណាម្នាក់។</p>
 </details></section>
  <section id="settings" class="page settings" hidden>
-  <h1>ការកំណត់ · Settings</h1><p class="meta">VynaaKH V15.5 Online · វីដេអូថ្មី</p>
+  <h1>ការកំណត់ · Settings</h1><p class="meta">VynaaKH V15.6 Focus · វីដេអូថ្មី</p>
   <div class="panel" id="cloudAccountPanel">
    <h2>គណនី Google · Cloud Sync</h2>
    <p>រក្សាទុក Save, Like, Dislike, Watch Later, Playlist, ជាវ និងប្រវត្តិមើល VynaaKH ដើម្បីបើកនៅឧបករណ៍ផ្សេង។</p>
@@ -497,9 +588,10 @@ body.telegram-open.with-mini #telegramFrame{height:max(340px,calc(100dvh - var(-
   <div class="channel" id="watchChannel"></div>
   <div class="actionbar" id="watchActions"></div><p id="watchLikeNote" class="meta"></p>
   <p class="status" id="watchStatus" role="status"></p>
-  </div><div id="watchRelated"><div class="heading"><h2>វីដេអូណែនាំ</h2></div><div class="watch-rec-tabs" id="watchRecTabs" aria-label="ចម្រោះវីដេអូណែនាំ"><button type="button" data-rec="all" class="selected" aria-pressed="true">ទាំងអស់</button><button type="button" data-rec="series" aria-pressed="false">ពីស៊េរីនេះ</button><button type="button" data-rec="channel" aria-pressed="false">ពីអ្នកបង្ហោះ</button><button type="button" data-rec="related" aria-pressed="false">ពាក់ព័ន្ធ</button></div><div class="feed" id="relatedFeed"></div><button id="relatedMore" class="secondary" hidden>មើលវីដេអូបន្ថែម</button><p id="relatedStatus" class="status" role="status"></p></div>
+  </div>
   <div id="watchExtra"><details class="panel comments" id="comments"><summary><span>មតិយោបល់ · Comments <span id="commentCount" class="muted"></span></span><span data-icon="chevron"></span></summary><div id="commentFeed" class="status"></div></details>
-  <details class="panel"><summary>Description</summary><p id="description" style="white-space:pre-wrap"></p></details></div>
+  <details class="panel"><summary>ព័ត៌មានវីដេអូ · Description</summary><div id="watchExternalLinks" class="watch-external-links"></div><p id="description" style="white-space:pre-wrap"></p></details></div>
+  <div id="watchRelated"><div class="heading"><h2>វីដេអូណែនាំ</h2></div><div class="watch-rec-tabs" id="watchRecTabs" aria-label="ចម្រោះវីដេអូណែនាំ"><button type="button" data-rec="all" class="selected" aria-pressed="true">ទាំងអស់</button><button type="button" data-rec="series" aria-pressed="false">ពីស៊េរីនេះ</button><button type="button" data-rec="channel" aria-pressed="false">ពីអ្នកបង្ហោះ</button><button type="button" data-rec="related" aria-pressed="false">ពាក់ព័ន្ធ</button></div><div class="feed" id="relatedFeed"></div><button id="relatedMore" class="secondary" hidden>មើលវីដេអូបន្ថែម</button><p id="relatedStatus" class="status" role="status"></p></div>
  </section>
 </main>
 <nav class="nav" aria-label="Main navigation"><div class="nav-inner">
@@ -1275,7 +1367,21 @@ async function ensureDiscovery(force=false){
  const promise=(async()=>{
   const common={part:'snippet,contentDetails,statistics,status',chart:'mostPopular',maxResults:'25',regionCode:'KH'};
   const reuse=force&&discoveryPool.length&&Date.now()-discoveryTime<15*60*1000;
-  const batches=reuse?[]:await Promise.allSettled(['',...new Set([...personalTopics().map(t=>t[0]),...discoverCategories])].filter(c=>!hiddenCategories.has(c)).map(c=>api('videos',{...common,...(c?{videoCategoryId:c}:{})})));
+  // Render the first usable chart as soon as it arrives, without waiting
+  // for all categories, fresh search, details or channel avatars.
+  const chartPreview = !force && !homeVideos.length && category==='All';
+  let previewShown=false;
+  const batches=reuse?[]:await Promise.allSettled(['',...new Set([...personalTopics().map(t=>t[0]),...discoverCategories])].filter(c=>!hiddenCategories.has(c)).map(async c=>{
+   const response=await api('videos',{...common,...(c?{videoCategoryId:c}:{})});
+   if(chartPreview&&!previewShown&&generation===discoveryGeneration&&category==='All'&&tab==='home'&&!manualRefreshBusy){
+    const preview=(response.items||[]).filter(x=>x.status?.embeddable!==false).map(normalize);
+    if(preview.length){
+     homeVideos=freshMix(preview);
+     if(homeList().length){previewShown=true;renderManualHome()}
+    }
+   }
+   return response;
+  }));
   if(generation!==discoveryGeneration)return [];
   let items=reuse?discoveryPool.slice():uniqueAdd([],batches.flatMap(b=>b.status==='fulfilled'?(b.value.items||[]).filter(x=>x.status?.embeddable!==false).map(normalize):[]));
   const topics=personalTopics().filter(([c])=>!hiddenCategories.has(c));
@@ -1642,10 +1748,22 @@ $('sleepButton').onclick=()=>toggleSleepPanel($('sleepPanel').hidden);
 $('sleepDone').onclick=()=>toggleSleepPanel(false);
 $('sleepSelect').onchange=e=>{setSleep(e.target.value);toggleSleepPanel(false)};
 $('miniSleep').onclick=()=>{navigate('watch');toggleSleepPanel(true)};
+function setPlayerOptions(open){
+ const dock=$('playerDock'),button=$('playerOptionsToggle');
+ dock.classList.toggle('options-open',open);
+ button.setAttribute('aria-expanded',String(open));
+ if(!open)toggleSleepPanel(false);
+}
+$('playerOptionsToggle').onclick=()=>setPlayerOptions(!$('playerDock').classList.contains('options-open'));
+window.addEventListener('keydown',event=>{
+ if(event.key==='Escape'&&$('playerDock').classList.contains('options-open')&&!isFullScreen()){
+  setPlayerOptions(false);$('playerOptionsToggle').focus();
+ }
+});
 function updateDock(){
  const mini=!!activeVideo&&tab!=='watch',youtube=!!activeVideo&&!activeVideo.local;if(mini||!youtube)setQuick(false);$('vynaaRecToggle').hidden=!youtube;
  $('playerDock').hidden=!activeVideo;$('playerDock').classList.toggle('mini',mini);$('playerDock').classList.toggle('youtube-dock',youtube);
- $('miniControls').hidden=!mini;$('miniTools').hidden=!mini;$('watchControls').hidden=mini;if(mini)applyMiniSide(miniSide);if(mini||!activeVideo)toggleSleepPanel(false);renderSleep();
+ $('miniControls').hidden=!mini;$('miniTools').hidden=!mini;$('watchControls').hidden=mini;if(mini)applyMiniSide(miniSide);if(mini||!activeVideo)setPlayerOptions(false);renderSleep();
  $('miniHint').textContent='ចុចពង្រីក Player';document.body.classList.toggle('with-mini',mini);document.body.classList.toggle('with-youtube-mini',mini&&youtube);syncViewMode();syncPlaybackOptions();
 }
 // Reserve precisely the dock's height so the last list items are never covered.
@@ -1809,7 +1927,7 @@ function play(v,options={}){
  const reuseYT=!!old&&!old.local&&!v.local&&ytReady&&ytPlayer;
  const reuseLocal=!!old?.local&&!!v.local&&!!nativeMedia;
  if(!reuseYT&&!reuseLocal)releasePlayer();
- activeVideo=v;if(!same)smartWatch={id:v.id,last:null,seconds:0,level:0};else smartWatch.last=null;relatedLimit=12;recMode='all';$('miniTitle').textContent=v.title;$('comments').open=false;$('commentFeed').replaceChildren();
+ activeVideo=v;if(!same)setPlayerOptions(false);if(!same)smartWatch={id:v.id,last:null,seconds:0,level:0};else smartWatch.last=null;relatedLimit=12;recMode='all';$('miniTitle').textContent=v.title;$('comments').open=false;$('commentFeed').replaceChildren();
  renderWatch();if(!v.local){ensureDiscovery();ensureWatchStats(v)}
  if(v.local){
   if(same&&restart&&nativeMedia){nativeMedia.currentTime=Math.min(startSeconds,Math.max(0,(nativeMedia.duration||0)-.1));if(!nativeMedia.paused)whBegin(v);tryPlayNative(nativeMedia)}
@@ -1832,8 +1950,20 @@ document.addEventListener('visibilitychange',()=>{
   if(ytReady&&ytPlayer)try{ytPlayer.pauseVideo()}catch{}
  }else if(activeVideo?.local&&pendingNext)tickCountdown();
 });
-function renderWatchChannel(){const v=activeVideo;if(!v)return;$('watchChannel').replaceChildren();if(v.local)$('watchChannel').append(avatar(v),el('strong','',v.channel||'My device'));else{const channelButton=btn('',null,()=>openChannel(v),'channel-open');channelButton.append(avatar(v),el('strong','',v.channel||'Channel'));$('watchChannel').append(channelButton)}if(!v.local){$('watchChannel').append(subscriptionControls(v));const a=el('a','small link','Open on YouTube');a.href=watchURL(v);a.target='_blank';a.rel='noopener noreferrer';$('watchChannel').append(a)}}
-function renderWatch(){const v=activeVideo;$('watchTitle').textContent=v.title;$('watchMeta').textContent=[v.views!=null?count(v.views)+' views':'',date(v.published),v.local?'Local video':'YouTube'].filter(Boolean).join(' · ');renderWatchChannel();$('watchStatus').textContent=v.local?'Stored on this device. Audio mode and lock-screen controls depend on your browser.':'ចុចរឿងបន្ទាប់ក្នុងបញ្ជីខាងក្រោម ដើម្បីចាក់ក្នុង VynaaKH។ ពេលបង្រួម វីដេអូនៅតែចាក់ក្នុងផ្ទាំងតូច។ ចុចពង្រីកដើម្បីមើលធំវិញ។';$('description').textContent=v.description||'No description available.';$('commentCount').textContent=v.comments!=null?count(v.comments):'';renderWatchActions();renderRelated()}
+function renderWatchChannel(){
+ const v=activeVideo;if(!v)return;
+ const root=$('watchChannel'),links=$('watchExternalLinks');root.replaceChildren();links.replaceChildren();
+ if(v.local){root.append(avatar(v),el('strong','',v.channel||'My device'));return}
+ const channelButton=btn('',null,()=>openChannel(v),'channel-open');
+ const label=el('span','watch-channel-label');label.append(el('strong','',v.channel||'Channel'));
+ channelButton.append(avatar(v),label);root.append(channelButton);
+ const sub=subscriptionControls(v),subscriber=sub.querySelector('.channel-count'),external=sub.querySelector('.subscribe-external');
+ if(subscriber)label.append(subscriber);
+ if(external)links.append(external);
+ if(sub.childElementCount)root.append(sub);
+ const a=el('a','small link','Open on YouTube');a.href=watchURL(v);a.target='_blank';a.rel='noopener noreferrer';links.append(a);
+}
+function renderWatch(){const v=activeVideo;$('watchTitle').textContent=v.title;$('watchMeta').textContent=[v.views!=null?count(v.views)+' views':'',date(v.published),v.local?'Local video':'YouTube'].filter(Boolean).join(' · ');renderWatchChannel();$('watchStatus').textContent=v.local?'Stored on this device. Audio mode and lock-screen controls depend on your browser.':'';$('description').textContent=v.description||'No description available.';$('commentCount').textContent=v.comments!=null?count(v.comments):'';renderWatchActions();renderRelated()}
 const watchStatsCache=new Map(),watchStatsPending=new Map();
 async function ensureWatchStats(v){
  if(!v||v.local||!key)return;
@@ -1843,7 +1973,7 @@ async function ensureWatchStats(v){
  if(!pending){pending=(async()=>{let video=v;try{const r=await api('videos',{part:'statistics',id:v.id});const stats=r.items?.[0]?.statistics;if(stats)video={...v,likeCount:stats.likeCount,views:stats.viewCount,comments:stats.commentCount}}catch{}try{[video]=await avatars([video])}catch{}return video})();watchStatsPending.set(v.id,pending)}
  try{const video=await pending;watchStatsCache.set(v.id,{t:Date.now(),video});if(watchStatsCache.size>100)watchStatsCache.delete(watchStatsCache.keys().next().value);if(activeVideo?.id===v.id){Object.assign(activeVideo,video);renderWatchActions();renderWatchChannel()}}finally{watchStatsPending.delete(v.id)}
 }
-function renderWatchActions(){const v=activeVideo;if(!v)return;let liked=likes.includes(v.id)&&!dislikes.includes(v.id),a=$('watchActions');a.replaceChildren();const like=btn((liked?'Liked':'Like')+(!v.local&&v.likeCount!=null?' · '+count(v.likeCount):''),'like',()=>{const next=liked?likes.filter(x=>x!==v.id):[...likes,v.id];if(storage.write('likes',next)){likes=next;if(!liked&&!v.local){saveV15('dislikesV1',dislikes.filter(id=>id!==v.id));const x=compactVideo(v);if(x)saveV15('likedVideosV1',[x,...likedVideos.filter(y=>y.id!==v.id)].slice(0,500))}if(liked)saveV15('likedVideosV1',likedVideos.filter(x=>x.id!==v.id));smartRecord(v,'like',liked?0:5);refreshFeedback();renderWatchActions();toast(liked?'Like removed':'Liked on this device')}},'action'+(liked?' on':''));like.setAttribute('aria-pressed',String(liked));a.append(like);$('watchLikeNote').textContent=v.local?'':(v.likeCount!=null?'ចំនួន Like សាធារណៈពី YouTube':'ចំនួន Like មិនអាចបង្ហាញ')+' · ការចុច Like នៅទីនេះរក្សាទុកក្នុង VynaaKH';if(!v.local){const dislike=btn(dislikes.includes(v.id)?'Disliked':'Dislike',null,()=>toggleDislike(v),'action'+(dislikes.includes(v.id)?' on':''));dislike.setAttribute('aria-pressed',String(dislikes.includes(v.id)));a.append(dislike,btn(watchLater.some(x=>x.id===v.id)?'Later ✓':'Watch Later','history',()=>toggleLater(v),'action'),btn('+ Playlist',null,()=>openPlaylistDialog(v),'action'));a.append(btn('Share','share',()=>shareVideo(v),'action'),btn(isSaved(v)?'Saved':'Save','bookmark',()=>toggleSave(v),'action'+(isSaved(v)?' on':'')),btn(localBySource.has(v.id)?'Download more':'Download','download',()=>requestDownload(v),'action'+(localBySource.has(v.id)?' on':'')));if(localBySource.has(v.id))a.append(btn('Play Offline','play',()=>play(localBySource.get(v.id).find(x=>!isAudioFile(x))||localBySource.get(v.id)[0]),'action on'))}else a.append(btn('Download file','download',()=>saveBlob(v.blob,v.title),'action'))}
+function renderWatchActions(){const v=activeVideo;if(!v)return;let liked=likes.includes(v.id)&&!dislikes.includes(v.id),a=$('watchActions');a.replaceChildren();const like=btn((liked?'Liked':'Like')+(!v.local&&v.likeCount!=null?' · '+count(v.likeCount):''),'like',()=>{const next=liked?likes.filter(x=>x!==v.id):[...likes,v.id];if(storage.write('likes',next)){likes=next;if(!liked&&!v.local){saveV15('dislikesV1',dislikes.filter(id=>id!==v.id));const x=compactVideo(v);if(x)saveV15('likedVideosV1',[x,...likedVideos.filter(y=>y.id!==v.id)].slice(0,500))}if(liked)saveV15('likedVideosV1',likedVideos.filter(x=>x.id!==v.id));smartRecord(v,'like',liked?0:5);refreshFeedback();renderWatchActions();toast(liked?'Like removed':'Liked on this device')}},'action'+(liked?' on':''));like.setAttribute('aria-pressed',String(liked));a.append(like);$('watchLikeNote').textContent=v.local?'':(v.likeCount!=null?'ចំនួន Like សាធារណៈពី YouTube':'ចំនួន Like មិនអាចបង្ហាញ')+' · ការចុច Like នៅទីនេះរក្សាទុកក្នុង VynaaKH';if(!v.local){const dislike=btn(dislikes.includes(v.id)?'Disliked':'Dislike',null,()=>toggleDislike(v),'action'+(dislikes.includes(v.id)?' on':''));dislike.setAttribute('aria-pressed',String(dislikes.includes(v.id)));a.append(dislike);a.append(btn('Share','share',()=>shareVideo(v),'action'),btn(isSaved(v)?'Saved':'Save','bookmark',()=>toggleSave(v),'action'+(isSaved(v)?' on':'')),btn(localBySource.has(v.id)?'Download more':'Download','download',()=>requestDownload(v),'action'+(localBySource.has(v.id)?' on':'')));a.append(btn(watchLater.some(x=>x.id===v.id)?'Later ✓':'Watch Later','history',()=>toggleLater(v),'action'),btn('+ Playlist',null,()=>openPlaylistDialog(v),'action'));if(localBySource.has(v.id))a.append(btn('Play Offline','play',()=>play(localBySource.get(v.id).find(x=>!isAudioFile(x))||localBySource.get(v.id)[0]),'action on'))}else a.append(btn('Download file','download',()=>saveBlob(v.blob,v.title),'action'))}
 async function shareVideo(v){try{if(navigator.share)await navigator.share({title:v.title,url:watchURL(v)});else if(navigator.clipboard){await navigator.clipboard.writeText(watchURL(v));toast('Link copied')}else prompt('Copy video link:',watchURL(v))}catch(e){if(e.name!=='AbortError')prompt('Copy video link:',watchURL(v))}}
 // Channel API: upload playlists are paged; explicit search uses channelId.
 function channelIdValid(id){return typeof id==='string'&&/^UC[A-Za-z0-9_-]{22}$/.test(id)}
